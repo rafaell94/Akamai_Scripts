@@ -1,3 +1,4 @@
+import copy
 import json
 import traceback
 import logging
@@ -374,6 +375,8 @@ class Configuration:
         try:
             if self.behavior_name.lower() == "datastream":
                 self.datastream(config)
+            if self.behavior_name.lower() == "report":
+                self.lds(config)
             else:
                 self.logfile.write(str(datetime.now()) + ": " + config[
                     "propertyName"] + " .The requested behavior ir not predefined, or non was instructed\n")
@@ -410,6 +413,45 @@ class Configuration:
 
         except:
             self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " . An error occurred while trying to insert the Datastream behavior in the rule set. ----- " + traceback.format_exc() +"\n")
+
+    def lds(self, config):
+        try:
+            if config["productId"] not in ["EdgeConnect"] and not isinstance(config['productId'], dict):
+
+                rule_tree = copy.deepcopy(config["json_data"]['rules'])
+                self.look_for_rule(rule_tree)
+
+                if rule_tree == config["json_data"]['rules']:
+                    self.logfile.write(
+                        str(datetime.now()) + ": " + config["propertyName"] + " No behavior found to be modified. ----- \n")
+                    config["base_version"] = 0
+                else:
+                    config["json_data"]['rules'] = rule_tree
+                    # correct the comment for the new version
+                    config["json_data"]['comments'] = "Modifying LDS behavior"
+
+                    with open(config[config['base_version_type'] + "_json"] + ".new", 'w') as json_file:
+                        json.dump(config["json_data"], json_file)
+
+
+            else:
+                config['latest_Version_json'] = None
+                config['prod_Version_json'] = None
+                config['stg_Version_json'] = None
+                config["base_version"] = 0
+                self.logfile.write(str(datetime.now()) + ": " + config[
+                    "propertyName"] + " . Either the behavior is not present, or the product is not supported.\n")
+
+        except:
+            self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " . An error occurred while trying to modify the LDS behavior in the rule set. ----- " + traceback.format_exc() +"\n")
+
+    def look_for_rule(self, rules):
+
+        for behavior in rules["behaviors"]:
+            if behavior["name"] == "report" and not behavior["options"]["logReferer"]:
+                behavior["options"]["logReferer"] = True
+        for child in rules['children']:
+            self.look_for_rule(child)
 
     def create_new_configuration_versions(self):
         try:
