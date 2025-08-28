@@ -1,4 +1,6 @@
 /venv/
 /logs/
-*.xml
+akam.iml
+misc.xml
 *.iml
+*.xml
