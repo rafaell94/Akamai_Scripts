@@ -96,56 +96,6 @@ class Configuration:
             self.logfile.write(str(datetime.now()) + ":  Fetching groups API CALL Failed. ----- " + ex +"\n")
 
     def get_properties_in_group(self, group):
-        try:
-            counter = 0
-            while counter < self.retries:
-                self.logfile.write(str(datetime.now()) + ":  Fetching properties in group " + group["groupName"] +". Attempt #" + str(counter + 1) + " of " + str(self.retries) + " \n")
-                counter += 1
-                response = None
-                #if self.debug:
-                   # if group["groupName"] == "Rafa Lab Testing":
-                        #response = self.prop.get_properties_in_group(group)
-                    #else:
-                     #   counter = 4
-                #else:
-                response = self.prop.get_properties_in_group(group)
-
-                if not isinstance(response, Exception) and response is not None:
-                    json_result = response.json()
-                    if response.status_code == 200:
-                        counter = 4
-                        if "properties" in json_result and "items" in json_result["properties"]:
-                            properties = json_result["properties"]["items"]
-                            if properties is not None:
-                                for config in properties:
-                                    if self.debug:
-                                        if self.max > 0 and config["productionVersion"] is not None:
-                                            self.prepare_conf(config["propertyName"], config["accountId"],
-                                                              config["contractId"],
-                                                              config["groupId"], config["propertyId"],
-                                                              config["latestVersion"],
-                                                              config["productionVersion"], config["stagingVersion"])
-                                            self.max = self.max - 1;
-                                    else:
-                                        self.prepare_conf(config["propertyName"], config["accountId"],
-                                                          config["contractId"],
-                                                          config["groupId"], config["propertyId"],
-                                                          config["latestVersion"],
-                                                          config["productionVersion"], config["stagingVersion"])
-                            else:
-                                self.logfile.write(str(datetime.now()) + ": No properties found in group " + group["groupName"] + "\n")
-                        else:
-                            self.logfile.write(str(datetime.now()) + ": No properties found in group. -1 " + group["groupName"] + "\n")
-                    else:
-                        self.logfile.write(str(datetime.now()) + ": Error occurred fetching the properties in the group " + group["groupName"] + "\n")
-                elif response is None:
-                    self.logfile.write(str(datetime.now()) + ":  Debug mode activated \n")
-                else:
-                    ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
-        except Exception as e:
-            ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
-            self.logfile.write(str(datetime.now()) + ":  Fetching properties in group API CALL Failed. ----- " + ex +"\n")
-
     def get_configuration_list(self, filepath):
         try:
             if (path.exists(filepath)):

@@ -68,7 +68,7 @@ class Connection:
                     result = self.openapiObj['request'].put(urljoin(self.openapiObj['baseurl'], url), headers=pheaders,
                                                             data=pdata)
                 counter += 1
-                if result.status_code == 200 or result.status_code == 201 or counter >= max_attempts:
+                if result.status_code == 200 or result.status_code == 201 or result.status_code == 202 or counter >= max_attempts:
                     keepGoing = False
             return result
         except:
