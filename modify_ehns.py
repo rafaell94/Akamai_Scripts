@@ -21,12 +21,12 @@ from pathlib import Path
 @dataclass
 class Row:
     ehn: str
-    old_slot: str
-    new_slot: str
+    old_data: str
+    new_data: str
 
 class EHN_updater:
 
-    def __init__(self, csv_path, ehn_path, ehn_key, email, comments, max_threads: int = 7, retries: int = 3 ):
+    def __init__(self, csv_path, ehn_path, ehn_key, email, comments, max_threads: int = 7, retries: int = 3, update_field = "slotNumber" ):
         try:
             self.ehn = EHN("/Users/rlopezso/.edgerc", ehn_key)
             #self.contracts = Contracts("/Users/rlopezso/.edgerc", ehn_key)
@@ -37,10 +37,11 @@ class EHN_updater:
             self.email = email
             self.max_threads = max_threads
             self.retries = retries
+            self.update_field = update_field
 
             # logging / artifact folders
             ts = str(datetime.now().timestamp())
-            self.workspace = "logs" + "/" + ts
+            self.workspace = "data/logs" + "/" + ts
 
             if not os.path.exists(self.workspace):
                 os.makedirs(self.workspace)
@@ -52,6 +53,7 @@ class EHN_updater:
             self.get_rows_from_csv(csv_path)
             #self.contracts_list = self.getContracts()
             #self.certificates =  self.getCertificates()
+            
         except Exception as e:
             ex = "".join(traceback.format_exception(None, e, e.__traceback__))
             self._log(f"An error occurred initializing EHN updater ----- {ex}")
@@ -64,12 +66,12 @@ class EHN_updater:
 
             with open(filepath, newline="", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
-                required = ["ehn", "old slot", "new slot"]
+                required = ["ehn", "old data", "new data"]
                 headers = [h.strip().lower() for h in (reader.fieldnames or [])]
                 if headers != required:
                     raise ValueError(f"CSV must contain exactly these headers (in order): {required}")
                 for r in reader:
-                    self.rows.append(Row(ehn=r["ehn"].strip(), old_slot=r["old slot"].strip(), new_slot=r["new slot"].strip()))
+                    self.rows.append(Row(ehn=r["ehn"].strip(), old_data=r["old data"].strip(), new_data=r["new data"].strip()))
 
         except Exception as e:
             ex = "".join(traceback.format_exception(None, e, e.__traceback__))
@@ -103,20 +105,24 @@ class EHN_updater:
                     ext = tldextract.extract(row.ehn)
                     record = ext.subdomain  # gsfatsvdgf-eee.sfdfs.fsdf-asd
                     zone = f"{ext.domain}.{ext.suffix}"  # edgekey.net
-
+                    
                     response = self.ehn.get_edge_hostname_by_name(zone, record, False)
-
                     if not isinstance(response, Exception):
                         json_result = response.json()
                         if response.status_code == 200:
                             attempt = 4
                         if response is not None and response.status_code == 200:
-                            if self.is_change_valid(row, json_result["slotNumber"]):
-                                if "dnsSerial" in json_result:
-                                    json_result["dnsSerial"] = int(row.new_slot)
-                                if "slotNumber" in json_result:
-                                    json_result["slotNumber"] = int(row.new_slot)
+                            if self.is_change_valid(row, json_result[self.update_field]):
+                                if  self.update_field in json_result:
+                                    if self.update_field == "slotNumber" or self.update_field == "dnsSerial" or self.update_field == "ttl":
+                                        json_result[self.update_field] = int(row.new_data)
+
+                                        if self.update_field != "ttl" and "dnsSerial" in json_result:
+                                            json_result["dnsSerial"] = int(row.new_data)
+                                    else:
+                                        json_result[self.update_field] = row.new_data
                                     json_result["comments"] = self.comments
+                                
                                 self.update_ehn_helper2(zone,record, json_result)
                             self._log(f": " + row.ehn + " Getting ----- " + str(
                                     response.status_code) + " - " + response.reason + "\n")
@@ -129,23 +135,23 @@ class EHN_updater:
 
 
 
-                    self._log(f"Processed ehn={row.ehn} old={row.old_slot} new={row.new_slot}")
+                    self._log(f"Processed ehn={row.ehn} old={row.old_data} new={row.new_data}")
                     return
                 except Exception as inner:
                     attempt += 1
                     if attempt >= self.retries:
                         msg = f"{type(inner).__name__}: {inner}"
                         self._log(
-                            f"FAILED after {self.retries} attempts: ehn={row.ehn} old={row.old_slot} new={row.new_slot} -> {msg}"
+                            f"FAILED after {self.retries} attempts: ehn={row.ehn} old={row.old_data} new={row.new_data} -> {msg}"
                         )
                     else:
                         self._log(
-                            f"Retry {attempt}/{self.retries} for ehn={row.ehn} old={row.old_slot} new={row.new_slot}: {inner}"
+                            f"Retry {attempt}/{self.retries} for ehn={row.ehn} old={row.old_data} new={row.new_data}: {inner}"
                         )
         except Exception as e:
             ex = "".join(traceback.format_exception(None, e, e.__traceback__))
             self._log(
-                f"Unexpected error in _process_row_helper for ehn={row.ehn} old={row.old_slot} new={row.new_slot} ----- {ex}"
+                f"Unexpected error in _process_row_helper for ehn={row.ehn} old={row.old_data} new={row.new_data} ----- {ex}"
             )
 
     def update_ehn_helper2(self, zone, record, body):
@@ -154,7 +160,8 @@ class EHN_updater:
             while attempt < self.retries:
                 try:
                     response = self.ehn.update_edge_hostname(zone, record, self.email, json.dumps(body))
-
+                    print(response.status_code)
+                    print(response.text)
                     if not isinstance(response, Exception):
                         json_result = response.json()
                         if response.status_code == 200:
@@ -189,92 +196,94 @@ class EHN_updater:
             self._log(
                 f"Unexpected error in _process_row_helper for update_ehn_helper2 ----- {ex}"
             )
-
-    def getContracts(self):
-        try:
-            attempt = 0
-            while attempt < self.retries:
-                try:
-                    response = self.contracts.get_contracts()
-                    print(response.json)
-                    print(response.status_code)
-                    if not isinstance(response, Exception):
-                        json_result = response.json()
-                        if response.status_code == 200:
-                            attempt = 4
-                        if response is not None and (response.status_code == 200 or response.status_code == 202):
-                            self._log(f"Contracts Fetched ----- " + str(response.status_code) + " - " + response.reason + "\n")
-                            return json_result
-                        else:
-                            self._log(f":  Getting Contracts ----- " + json.dumps(json_result) + "\n")
-                    else:
-                        ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
-                        print("There was an error on the Contracts API call" + ex)
-                        self._log(f":  Getting Contracts API CALL Failed ----- " + ex + "\n")
-                    return None
-                except Exception as inner:
-                    attempt += 1
-                    if attempt >= self.retries:
-                        msg = f"{type(inner).__name__}: {inner}"
-                        self._log(
-                            f"FAILED after {self.retries} attempts: contracts -> {msg}"
-                        )
-                    else:
-                        self._log(
-                            f"Retry {attempt}/{self.retries} for contracts: {inner}"
-                        )
-        except Exception as e:
-            ex = "".join(traceback.format_exception(None, e, e.__traceback__))
-            self._log(
-                f"Unexpected error in contracts fetch ----- {ex}"
-            )
-
-    def getCertificates(self):
-        try:
-            certs = {}
-            for contract in self.contracts_list:
+    """
+        def getContracts(self):
+            try:
                 attempt = 0
                 while attempt < self.retries:
                     try:
-                        response = self.cps.get_active_certificates(contract)
-
+                        response = self.contracts.get_contracts()
+                        print(response.json)
+                        print(response.status_code)
                         if not isinstance(response, Exception):
                             json_result = response.json()
                             if response.status_code == 200:
                                 attempt = 4
                             if response is not None and (response.status_code == 200 or response.status_code == 202):
                                 self._log(f"Contracts Fetched ----- " + str(response.status_code) + " - " + response.reason + "\n")
-                                merged = {"enrollments": certs.get("enrollments", []) + json_result.get("enrollments", [])}
-                                if certs:
-                                    certs = merged
-                                else:
-                                    certs = json_result
+                                return json_result
                             else:
-                                self._log(f":  Getting Certs ----- " + json.dumps(json_result) + "\n")
+                                self._log(f":  Getting Contracts ----- " + json.dumps(json_result) + "\n")
                         else:
                             ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
-                            print("There was an error on the Certs API call" + ex)
-                            self._log(f":  Getting Certs API CALL Failed ----- " + ex + "\n")
-                        return certs
+                            print("There was an error on the Contracts API call" + ex)
+                            self._log(f":  Getting Contracts API CALL Failed ----- " + ex + "\n")
+                        return None
                     except Exception as inner:
                         attempt += 1
                         if attempt >= self.retries:
                             msg = f"{type(inner).__name__}: {inner}"
                             self._log(
-                                f"FAILED after {self.retries} attempts: certs -> {msg}"
+                                f"FAILED after {self.retries} attempts: contracts -> {msg}"
                             )
                         else:
                             self._log(
-                                f"Retry {attempt}/{self.retries} for certs: {inner}"
+                                f"Retry {attempt}/{self.retries} for contracts: {inner}"
                             )
-        except Exception as e:
-            ex = "".join(traceback.format_exception(None, e, e.__traceback__))
-            self._log(
-                f"Unexpected error in certs fetch ----- {ex}"
-            )
+            except Exception as e:
+                ex = "".join(traceback.format_exception(None, e, e.__traceback__))
+                self._log(
+                    f"Unexpected error in contracts fetch ----- {ex}"
+                )
 
-    def is_change_valid(self, row, old_slot):
-        if old_slot == int(row.old_slot):
+        def getCertificates(self):
+            try:
+                certs = {}
+                for contract in self.contracts_list:
+                    attempt = 0
+                    while attempt < self.retries:
+                        try:
+                            response = self.cps.get_active_certificates(contract)
+
+                            if not isinstance(response, Exception):
+                                json_result = response.json()
+                                if response.status_code == 200:
+                                    attempt = 4
+                                if response is not None and (response.status_code == 200 or response.status_code == 202):
+                                    self._log(f"Contracts Fetched ----- " + str(response.status_code) + " - " + response.reason + "\n")
+                                    merged = {"enrollments": certs.get("enrollments", []) + json_result.get("enrollments", [])}
+                                    if certs:
+                                        certs = merged
+                                    else:
+                                        certs = json_result
+                                else:
+                                    self._log(f":  Getting Certs ----- " + json.dumps(json_result) + "\n")
+                            else:
+                                ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
+                                print("There was an error on the Certs API call" + ex)
+                                self._log(f":  Getting Certs API CALL Failed ----- " + ex + "\n")
+                            return certs
+                        except Exception as inner:
+                            attempt += 1
+                            if attempt >= self.retries:
+                                msg = f"{type(inner).__name__}: {inner}"
+                                self._log(
+                                    f"FAILED after {self.retries} attempts: certs -> {msg}"
+                                )
+                            else:
+                                self._log(
+                                    f"Retry {attempt}/{self.retries} for certs: {inner}"
+                                )
+            except Exception as e:
+                ex = "".join(traceback.format_exception(None, e, e.__traceback__))
+                self._log(
+                    f"Unexpected error in certs fetch ----- {ex}"
+                )
+    """
+    def is_change_valid(self, row, old_data):
+        if (self.update_field == "slotNumber" or self.update_field == "dnsSerial" or self.update_field == "ttl" ) and old_data == int(row.old_data):
+            return True
+        elif old_data == row.old_data:
             return True
         else:
             return False
@@ -349,7 +358,7 @@ def print_set(this_set):
 # Example CLI usage
 # --------------
 if __name__ == "__main__":
-    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="MLF-317 -> EHN migration to an SNI only slot", max_threads=4, retries=2)
+    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="Change Product", max_threads=4, retries=2)
     #print(sp.contracts_list)
     #print(sp.certificates)
     sp.update_ehn()

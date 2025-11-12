@@ -21,12 +21,14 @@ class EHN:
         try:
             # Executes the request
             pheaders = {'Content-Type': 'application/json-patch+json','Accept': 'application/json-patch+json'}
+
             return self.con.execute_request("patch", '/hapi-internal/v1/dns-zones/' + zone + '/edge-hostnames/' + record + "?comments=" + comments + "&statusUpdateEmail=" + statusUpdateEmail , True, pheaders, pdata)
         except Exception as e:
             return e
 
     def update_edge_hostname(self, zone, record, statusUpdateEmail, data):
         try:
+            #print(data)
             # Executes the request
             headers = {'Content-Type': 'application/json'}
             return self.con.execute_request("put", '/hapi-internal/v1/dns-zones/' + zone + '/edge-hostnames/' + record + "?statusUpdateEmail=" + statusUpdateEmail , True, headers, data)
