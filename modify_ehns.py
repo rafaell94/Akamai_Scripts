@@ -28,9 +28,9 @@ class EHN_updater:
 
     def __init__(self, csv_path, ehn_path, ehn_key, email, comments, max_threads: int = 7, retries: int = 3 ):
         try:
-            self.ehn = EHN(ehn_path, ehn_key)
-            #self.contracts = Contracts("/Users/rlopezso/.edgerc", "1-6JHGX:1-8BYUX")
-            #self.cps = Cps("/Users/rlopezso/.edgerc", "1-6JHGX:1-8BYUX")
+            self.ehn = EHN("/Users/rlopezso/.edgerc", ehn_key)
+            #self.contracts = Contracts("/Users/rlopezso/.edgerc", ehn_key)
+            #self.cps = Cps("/Users/rlopezso/.edgerc", ehn_key)
 
             self.rows: List[Row] = []
             self.comments = comments
@@ -62,11 +62,10 @@ class EHN_updater:
                 self._log(f"Error opening file {filepath}. It does not exist")
                 return
 
-            with open(filepath, newline="", encoding="utf-8-sig") as f:
+            with open(filepath, newline="", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 required = ["ehn", "old slot", "new slot"]
                 headers = [h.strip().lower() for h in (reader.fieldnames or [])]
-                print(headers)
                 if headers != required:
                     raise ValueError(f"CSV must contain exactly these headers (in order): {required}")
                 for r in reader:
@@ -161,7 +160,7 @@ class EHN_updater:
                         if response.status_code == 200:
                             attempt = 4
                         if response is not None and (response.status_code == 200 or response.status_code == 202):
-                            with open("updated_ehns.txt", "a", encoding="utf-8") as f:
+                            with open("data/output/updated_ehns.txt", "a", encoding="utf-8") as f:
                                 f.write(record + "." + zone + "\n")
                                 f.flush()
                                 os.fsync(f.fileno())
@@ -350,17 +349,17 @@ def print_set(this_set):
 # Example CLI usage
 # --------------
 if __name__ == "__main__":
-    sp = EHN_updater(csv_path="ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-ASYSV:1-5G3LB", email="rlopezso@akamai.com", comments="MLF-317 VIP to SNI slot migration", max_threads=4, retries=2)
+    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="MLF-317 -> EHN migration to an SNI only slot", max_threads=4, retries=2)
     #print(sp.contracts_list)
     #print(sp.certificates)
     sp.update_ehn()
     sp.logfile.flush()
     os.fsync(sp.logfile.fileno())
-    csv_hosts = read_csv_hostnames("ehns.csv")
-    updated_exists = Path("updated_ehns.txt")
+    csv_hosts = read_csv_hostnames("data/input/ehns.csv")
+    updated_exists = Path("data/output/updated_ehns.txt")
 
     if updated_exists.is_file():
-        txt_hosts = read_txt_hostnames("updated_ehns.txt")
+        txt_hosts = read_txt_hostnames("data/output/updated_ehns.txt")
         failed = sorted(csv_hosts - txt_hosts)
 
         if txt_hosts:

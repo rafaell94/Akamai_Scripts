@@ -10,7 +10,7 @@ def main(args):
         #activate_stg("1-1CLC")
         #activate_only_stg("1-1CLC", "logs/1613496459.141837/configurations_data.pkl")
         #activate_prod("logs/1613666333.080718/configurations_data.pkl", "jgiovann@akamai.com", "Osezua.Avbuluimen@ny.email.gs.com", "1-1CLC")
-        activate_prod("logs/1613676268.237914/configurations_data.pkl", "jgiovann@akamai.com", "Osezua.Avbuluimen@ny.email.gs.com", "1-1CLC")
+        activate_prod("data/logs/1613676268.237914/configurations_data.pkl", "jgiovann@akamai.com", "Osezua.Avbuluimen@ny.email.gs.com", "1-1CLC")
         end_time = time.time()
         elapsed_time = end_time - start_time
         minutes, seconds = divmod(elapsed_time, 60)

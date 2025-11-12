@@ -1,6 +1,13 @@
+#Individual files
+.DS_Store
+
+#Folders
 /venv/
-/logs/
-akam.iml
-misc.xml
+data/logs/*
+.idea/*
+data/output/*
+logs/*
+
+#Extensions
 *.iml
 *.xml
