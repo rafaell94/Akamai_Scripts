@@ -19,12 +19,19 @@ class Property:
             return e
 
     # this function gets the actual json, executes the http request.
-    def get_config_rules(self, version, config):
+    def get_config_rules(self, version, config, isJSON):
         try:
             # perfomrs the http request
-            response = self.con.execute_request("get", "/papi/v1/properties/" + config["propertyId"] +
+            if isJSON:
+                response = self.con.execute_request("get", "/papi/v1/properties/" + config["propertyId"] +
                                                 "/versions/" + str(version) + "/rules?contractId=" + config["contractId"]
                                                 + "&groupId=" + config["groupId"], True)
+            else:
+                pheaders = {'Accept': 'text/xml'}
+                response = self.con.execute_request("get", "/papi/v1/properties/" + config["propertyId"] +
+                                                    "/versions/" + str(version) + "/rules?contractId=" + config[
+                                                        "contractId"]
+                                                    + "&groupId=" + config["groupId"], True, pheaders)
             return response
         except Exception as e:
             return e

@@ -28,9 +28,9 @@ class EHN_updater:
 
     def __init__(self, csv_path, ehn_path, ehn_key, email, comments, max_threads: int = 7, retries: int = 3, update_field = "slotNumber" ):
         try:
-            self.ehn = EHN("/Users/rlopezso/.edgerc", ehn_key)
-            #self.contracts = Contracts("/Users/rlopezso/.edgerc", ehn_key)
-            #self.cps = Cps("/Users/rlopezso/.edgerc", ehn_key)
+            self.ehn = EHN(ehn_path, ehn_key)
+            #self.contracts = Contracts(ehn_path, ehn_key)
+            #self.cps = Cps(ehn_path, ehn_key)
 
             self.rows: List[Row] = []
             self.comments = comments
@@ -174,7 +174,7 @@ class EHN_updater:
                             self._log(f":  Updated EHN ----- " + str(
                                     response.status_code) + " - " + response.reason + "\n")
                         else:
-                            self._log(f":  Getting ----- " + json.dumps(json_result) + "\n")
+                            self._log(f":  Error Response  ----- " + json.dumps(json_result) + "\n")
                     else:
                         ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
                         print("There was an error on the API call" + ex)
@@ -358,7 +358,7 @@ def print_set(this_set):
 # Example CLI usage
 # --------------
 if __name__ == "__main__":
-    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="Change Product", max_threads=4, retries=2)
+    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="Change Product", max_threads=4, retries=2, update_field="productId")
     #print(sp.contracts_list)
     #print(sp.certificates)
     sp.update_ehn()

@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 import os
 import pickle
+from xml.dom import minidom
 
 class Configuration:
 
@@ -33,7 +34,7 @@ class Configuration:
                 self.max = 20
                 self.retries = 4
                 self.max_threads = max_threads
-                self.config_json_folder = "logs/" + str(datetime.now().timestamp())
+                self.config_json_folder = "data/logs/" + str(datetime.now().timestamp())
                 self.obj_destination = self.config_json_folder + "/" + 'configurations_data.pkl'
 
                 if not os.path.exists(self.config_json_folder):
@@ -96,6 +97,63 @@ class Configuration:
             self.logfile.write(str(datetime.now()) + ":  Fetching groups API CALL Failed. ----- " + ex +"\n")
 
     def get_properties_in_group(self, group):
+        try:
+            counter = 0
+            while counter < self.retries:
+                self.logfile.write(str(datetime.now()) + ":  Fetching properties in group " + group[
+                    "groupName"] + ". Attempt #" + str(counter + 1) + " of " + str(self.retries) + " \n")
+                counter += 1
+                response = None
+                # if self.debug:
+                # if group["groupName"] == "Rafa Lab Testing":
+                # response = self.prop.get_properties_in_group(group)
+                # else:
+                #   counter = 4
+                # else:
+                response = self.prop.get_properties_in_group(group)
+
+                if not isinstance(response, Exception) and response is not None:
+                    json_result = response.json()
+                    if response.status_code == 200:
+                        counter = 4
+                        if "properties" in json_result and "items" in json_result["properties"]:
+                            properties = json_result["properties"]["items"]
+                            if properties is not None:
+                                for config in properties:
+                                    if self.debug:
+                                        if self.max > 0 and config["productionVersion"] is not None:
+                                            self.prepare_conf(config["propertyName"], config["accountId"],
+                                                              config["contractId"],
+                                                              config["groupId"], config["propertyId"],
+                                                              config["latestVersion"],
+                                                              config["productionVersion"], config["stagingVersion"])
+                                            self.max = self.max - 1;
+                                    else:
+                                        self.prepare_conf(config["propertyName"], config["accountId"],
+                                                          config["contractId"],
+                                                          config["groupId"], config["propertyId"],
+                                                          config["latestVersion"],
+                                                          config["productionVersion"], config["stagingVersion"])
+                            else:
+                                self.logfile.write(str(datetime.now()) + ": No properties found in group " + group[
+                                    "groupName"] + "\n")
+                        else:
+                            self.logfile.write(str(datetime.now()) + ": No properties found in group. -1 " + group[
+                                "groupName"] + "\n")
+                    else:
+                        self.logfile.write(
+                            str(datetime.now()) + ": Error occurred fetching the properties in the group " + group[
+                                "groupName"] + "\n")
+                elif response is None:
+                    self.logfile.write(str(datetime.now()) + ":  Debug mode activated \n")
+                else:
+                    ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
+        except Exception as e:
+            ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
+            self.logfile.write(
+                str(datetime.now()) + ":  Fetching properties in group API CALL Failed. ----- " + ex + "\n")
+
+
     def get_configuration_list(self, filepath):
         try:
             if (path.exists(filepath)):
@@ -200,17 +258,23 @@ class Configuration:
             ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
             self.logfile.write(str(datetime.now()) + ": Error fetching property versions for configuration." + config["propertyName"] + " ----- " + ex + "\n")
 
-    def get_rules(self):
+    def get_rules(self,isJSON=True):
         try:
             if self.configurations is not None:
                 # start multithreading execution
                 with ThreadPoolExecutor(max_workers=self.max_threads) as executor:
                     # tqdm helps printing the progress bar
                     # the function get_property is iterated by the groups list
-                    list(tqdm(executor.map(self.get_rules_helper, self.configurations, timeout=2000),
+                    if isJSON:
+                        list(tqdm(executor.map(self.get_rules_helper, self.configurations, timeout=2000),
                               total=len(self.configurations),
                               desc="Fetching configuration rules for each config",
                               unit_scale=True))
+                    else:
+                        list(tqdm(executor.map(self.get_rules_helper_xml, self.configurations, timeout=2000),
+                                  total=len(self.configurations),
+                                  desc="Fetching configuration rules for each config",
+                                  unit_scale=True))
             else:
                 self.logfile.write(str(datetime.now()) + ": There are no configurations to fetch the json\n")
         except:
@@ -219,13 +283,15 @@ class Configuration:
     def get_rules_helper(self, config):
         try:
             # Lets get the configuration rules for the prod version
+
             if config[config["base_version_type"]] != 0:
                 counter = 0
                 complete_conf_rules = None
                 while counter < self.retries:
                     self.logfile.write(str(datetime.now()) + ": " + config["propertyName"]  + " Getting configuration rules for v" + str(config[config["base_version_type"]] ) + ". Attempt #" + str(counter+1) + " of " + str(self.retries) + " \n")
                     counter += 1
-                    response = self.prop.get_config_rules(config[config["base_version_type"]] , config)
+                    response = self.prop.get_config_rules(config[config["base_version_type"]] , config, True)
+
 
                     if not isinstance(response, Exception):
                         json_result = response.json()
@@ -233,13 +299,12 @@ class Configuration:
                             counter = 4
 
                         rules = {}
-
                         if response is not None and response.status_code == 200:
                             config["is_secure"] = json_result["rules"]["options"]["is_secure"]
-                            filepath = self.config_json_folder + "/" + config["propertyName"] + "_" + str(config[config["base_version_type"]]) + ".json"
+                            filepath = self.config_json_folder + "/" + config["propertyName"] + "_" + str(config[config["base_version_type"]])
                             config[config["base_version_type"] + '_json'] = filepath
                             rules=json_result
-                            with open(filepath, 'w') as json_file:
+                            with open(filepath + ".json", 'w') as json_file:
                                 json.dump(rules, json_file)
 
                             if self.behavior_unique:
@@ -269,6 +334,54 @@ class Configuration:
         except Exception as e:
             ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
             self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " Getting . An error occurred while fetchign the config json. ----- " + ex+ "\n")
+
+    def get_rules_helper_xml(self, config):
+        try:
+            # Lets get the configuration rules for the prod version
+
+            if config[config["base_version_type"]] != 0:
+                counter = 0
+                complete_conf_rules = None
+                while counter < self.retries:
+                    self.logfile.write(str(datetime.now()) + ": " + config["propertyName"]  + " Getting configuration rules for v" + str(config[config["base_version_type"]] ) + ". Attempt #" + str(counter+1) + " of " + str(self.retries) + " \n")
+                    counter += 1
+                    response = self.prop.get_config_rules(config[config["base_version_type"]], config, False)
+
+
+                    if not isinstance(response, Exception):
+                        result = response.text
+                        if response.status_code == 200:
+                            counter = self.retries
+
+                        rules = {}
+                        if response is not None and response.status_code == 200:
+                            xml_str = response.text or ""
+                            try:
+                                pretty_xml = minidom.parseString(xml_str).toprettyxml(indent="  ")
+                            except Exception as e:
+                                # Log why parsing failed + small snippet of content
+                                self.logfile.write(
+                                    f"{datetime.now()}: WARN pretty print failed: {e}. "
+                                    f"First 300 chars: {xml_str[:300]!r}\n"
+                                )
+                                pretty_xml = xml_str  # fallback to raw text
+                            filepath = self.config_json_folder + "/" + config["propertyName"] + "_" + str(config[config["base_version_type"]])
+                            with open(filepath + ".xml", "w") as xml_file:
+                                xml_file.write(pretty_xml)
+
+                            self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " Getting ----- " + str(response.status_code) + " - " + response.reason + "\n")
+                        else:
+                            self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " Getting ----- " + response.text + "\n")
+                    else:
+                        ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
+                        self.logfile.write(str(datetime.now()) + ": " + config[
+                            "propertyName"] + " Getting API CALL Failed ----- " + ex + "\n")
+            else:
+                self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " Getting . There is no version to be fetched\n")
+        except Exception as e:
+            ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
+            self.logfile.write(str(datetime.now()) + ": " + config["propertyName"] + " Getting . An error occurred while fetchign the config xml. ----- " + ex+ "\n")
+
 
     def read_modify_config(self):
         try:

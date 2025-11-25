@@ -166,17 +166,19 @@ def create_report():
 
 def main(args):
     global data
-    prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
-    #prop = Property("/Users/rlopezso/.edgerc", "1-6JHGX")
+    #prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
+    prop = Property("/Users/rlopezso/.edgerc", "F-AC-2470816:1-5G3LB")
     activations = []
     #Bulk fetchign configs
-    data = Configuration("",prop,activations, True)
+    data = Configuration("",prop,activations, True, None, 3)
     #List fetching configs
     #data = Configuration("/Users/rlopezso/PycharmProjects/akam/venv/include/list", prop, activations)
-    data.get_rules()
-    audit_config()
+    #data.get_rules(True)
+    data.get_rules(False)
+    #audit_config()
+    print(len(data.configurations))
     #print(data.configurations)
-    create_report()
+    #create_report()
 
 
 main('')
