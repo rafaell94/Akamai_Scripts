@@ -1,0 +1,1148 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Under the Redirect rule add the following two redirect:\nUnder the Redirect rule add the following two redirect:\n/staging/pnc/business/onlinebanking/creditcard/Business_Change_Request_Form.pdf \n\n/content/dam/pnc-com/pdf/CustomerService/Business_Change_Request_Form.pdf\n\nand \n/staging/pnc/business/onlinebanking/creditcard/Business_Change_Request_Form_Increase.pdf\n\n/content/dam/pnc-com/pdf/CustomerService/Business_Change_Request_Form_with_Certification.pdf",
+  "contractId": "ctr_M-1L1VMP5",
+  "etag": "d6d52dacbb82f096a78a94acb16f1c7643c698a3",
+  "groupId": "grp_249716",
+  "propertyId": "prp_537537",
+  "propertyName": "pncmc_qa_web",
+  "propertyVersion": 16,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "netStorage": {
+            "cpCode": 28135,
+            "downloadDomainName": "pncfinancial.download.akamai.com"
+          },
+          "originType": "NET_STORAGE",
+          "useUniqueCacheKey": false
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "createdDate": 1530221322000,
+            "description": "content-qa.pncmc.com",
+            "id": 724790,
+            "name": "content-qa.pncmc.com",
+            "products": [
+              "Alta"
+            ]
+          }
+        }
+      },
+      {
+        "name": "caching",
+        "options": {
+          "behavior": "MAX_AGE",
+          "mustRevalidate": false,
+          "ttl": "7d"
+        }
+      },
+      {
+        "name": "allowPost",
+        "options": {
+          "allowWithoutContentLength": false,
+          "enabled": true
+        }
+      },
+      {
+        "name": "report",
+        "options": {
+          "logAcceptLanguage": true,
+          "logCookies": "OFF",
+          "logCustomLogField": false,
+          "logEdgeIP": false,
+          "logHost": true,
+          "logReferer": true,
+          "logUserAgent": true,
+          "logXForwardedFor": false
+        }
+      },
+      {
+        "name": "cacheKeyQueryParams",
+        "options": {
+          "behavior": "IGNORE_ALL"
+        }
+      },
+      {
+        "name": "http2",
+        "options": {
+          "enabled": ""
+        }
+      },
+      {
+        "name": "allowTransferEncoding",
+        "options": {
+          "enabled": true
+        }
+      },
+      {
+        "name": "prefreshCache",
+        "options": {
+          "enabled": true,
+          "prefreshval": 90
+        }
+      },
+      {
+        "name": "httpStrictTransportSecurity",
+        "options": {
+          "enable": true,
+          "includeSubDomains": true,
+          "maxAge": "SIX_MONTHS",
+          "preload": false,
+          "redirect": true,
+          "redirectStatusCode": 301
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 447725,
+                "downloadDomainName": "crisiscomm.download.akamai.com",
+                "g2oToken": null
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "30s"
+            }
+          },
+          {
+            "name": "rewriteUrl",
+            "options": {
+              "behavior": "REMOVE",
+              "keepQueryString": true,
+              "match": "/crisis/",
+              "matchMultiple": false
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/crisis*",
+                "/crisis/",
+                "/crisis/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin: /crisis/"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1109832,
+                "downloadDomainName": "pncmo.download.akamai.com",
+                "g2oToken": null
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "30s"
+            }
+          },
+          {
+            "name": "rewriteUrl",
+            "options": {
+              "behavior": "PREPEND",
+              "keepQueryString": false,
+              "targetPathPrepend": "/QA/"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": {
+                  "currentCapacity": 383,
+                  "limit": 750,
+                  "limitType": "account"
+                },
+                "createdDate": 1604928956000,
+                "description": "pncmo",
+                "id": 1110215,
+                "name": "pncmo",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/myoffers*",
+                "/myoffers",
+                "/myoffres/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin: PNCMO"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1352193,
+                "downloadDomainName": "pnc-dct.download.akamai.com",
+                "g2oToken": null
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "30s"
+            }
+          },
+          {
+            "name": "rewriteUrl",
+            "options": {
+              "behavior": "REPLACE",
+              "keepQueryString": false,
+              "match": "/staging/pnc/apps/branchapps/",
+              "matchMultiple": false,
+              "targetPath": "/QA/branchapps/"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": {
+                  "currentCapacity": 412,
+                  "limit": 1000,
+                  "limitType": "account"
+                },
+                "createdDate": 1677018234000,
+                "description": "DCT - contetnt-qa.pnc.com",
+                "id": 1441154,
+                "name": "DCT - contetnt-qa.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/staging/pnc/apps/branchapps/index.html",
+                "/staging/pnc/apps/branchapps/app-links-styles.css",
+                "/staging/pnc/apps/branchapps/Assets/*",
+                "/staging/pnc/apps/branchapps/WorkplaceBanking/*",
+                "/staging/pnc/apps/branchapps/fonts/*",
+                "/staging/pnc/apps/branchapps/ConsumerNational/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin: DCT"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "gzipResponse",
+            "options": {
+              "behavior": "ALWAYS"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "responseHeader",
+            "options": {
+              "headerName": "Content-Type",
+              "matchCaseSensitiveValue": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcardName": false,
+              "matchWildcardValue": true,
+              "values": [
+                "text/html*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Last Mile Acceleration"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "NEVER"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "requestHeader",
+                "options": {
+                  "headerName": "User-Agent",
+                  "matchCaseSensitiveValue": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": true,
+                  "values": [
+                    "*MSIE 5*Mac*",
+                    "*MSIE 4*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Old IE browsers"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "NEVER"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "requestHeader",
+                "options": {
+                  "headerName": "User-Agent",
+                  "matchCaseSensitiveValue": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": true,
+                  "values": [
+                    "*Mozilla/4*"
+                  ]
+                }
+              },
+              {
+                "name": "requestHeader",
+                "options": {
+                  "headerName": "User-Agent",
+                  "matchCaseSensitiveValue": false,
+                  "matchOperator": "IS_NOT_ONE_OF",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": true,
+                  "values": [
+                    "*(compatible;*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Old Mozilla browsers"
+          }
+        ],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Config Manager Legacy: Disable LMA for Old Browsers"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "setVariable",
+            "options": {
+              "extractLocation": "CLIENT_REQUEST_HEADER",
+              "headerName": "Origin",
+              "transform": "NONE",
+              "valueSource": "EXTRACT",
+              "variableName": "PMUSER_CORS"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "{{user.PMUSER_CORS}}",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_ORIGIN"
+                }
+              },
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "GET,POST",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_METHODS"
+                }
+              },
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "true",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_CREDENTIALS"
+                }
+              },
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "BUST"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "matchVariable",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "variableName": "PMUSER_CORS",
+                  "variableValues": [
+                    "*.pncriverarchcap.com",
+                    "*.pncartsalive.com",
+                    "*.pnclegacyproject.com",
+                    "*.pncbrandbusters.com",
+                    "*.sccfunding.com",
+                    "*.steelfund.com",
+                    "*.pnccommunityinvolvement.com",
+                    "*.pncwired.com",
+                    "*.pnconcampus.com",
+                    "*.resourceloans.com",
+                    "*.thetoweratpncplaza.com",
+                    "*.assetbasedlendinguk.com",
+                    "*.pncsites.com",
+                    "*.sisforsavings.com",
+                    "*.pncbanksisforsavings.com",
+                    "*.pncbusinesscredit.ca",
+                    "*.pncerieview.com",
+                    "*.pncriverarch.com",
+                    "*.riverarchcapital.com",
+                    "*.pncriverarcapital.com",
+                    "*.riverarchcap.com",
+                    "*.pncgrowupgreat.com",
+                    "*.pnccrezcaconexito.com",
+                    "*.pncpointofview.com",
+                    "*.pncpov.com",
+                    "*.2014donedeal.com",
+                    "*.2015donedeal.com",
+                    "*.2016donedeal.com",
+                    "*.pncmezzanine.com",
+                    "*.assetbasedfinance.co.uk",
+                    "*.executivecardbenfits.com",
+                    "*.pncbusinesscredit.co.uk",
+                    "*.assetbasedlendinguk.co.uk",
+                    "*pnc.com*",
+                    "*pncbank.com*",
+                    "*pncint.com*"
+                  ]
+                }
+              },
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/live/pnc/dot/AkiMediaPlayer/*",
+                    "/staging/pnc/personal/onlinebanking/vw/json/*",
+                    "live/pnc/personal/onlinebanking/vw/json/*",
+                    "/local/pnc/dot/AkiMediaPlayer/*",
+                    "/staging/pnc/dot/AkiMediaPlayer/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Default CORS Policy"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "{{user.PMUSER_CORS}}",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_ORIGIN"
+                }
+              },
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "GET,POST",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_METHODS"
+                }
+              },
+              {
+                "name": "modifyOutgoingResponseHeader",
+                "options": {
+                  "action": "MODIFY",
+                  "avoidDuplicateHeaders": false,
+                  "newHeaderValue": "true",
+                  "standardModifyHeaderName": "ACCESS_CONTROL_ALLOW_CREDENTIALS"
+                }
+              },
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "BUST"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/live/pnc/dot/AkiMediaPlayer/*",
+                    "/staging/pnc/personal/onlinebanking/vw/json/*",
+                    "/live/pnc/personal/onlinebanking/vw/json/*",
+                    "/local/pnc/dot/AkiMediaPlayer/*",
+                    "/staging/pnc/dot/AkiMediaPlayer/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Default CORS Policy - path match"
+          }
+        ],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "content-qa.pncmc.com"
+              ]
+            }
+          },
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "Origin",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Response headers"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "ACL deny if IP is not in \"PNC Rate Control Whitelist\" Network List",
+                      "xml": "\t<match:request.type value=\"CLIENT_REQ\">\n\t\t<match:client.ip value=\"127.0.0.1 ::1\" result=\"false\">\n\t\t\t<match:request.method value=\"AKAMAI_TRANSLATE\" result=\"false\">\n\n\t\t\t\t<!-- If connecting IP is not in the Whitelist below, then deny access -->\n\t\t\t\t<match:client.ip2 check-ips=\"connecting\" list-names=\"NL_11223_PNCGEOBLACKLIST\" result=\"false\">\n\t\t\t\t\t<auth:acl.deny>access-denied</auth:acl.deny>\n\t\t\t\t</match:client.ip2>\n\n\t\t\t</match:request.method>\n\t\t</match:client.ip>\n\t</match:request.type>"
+                    },
+                    "templateUuid": "1795b544-039f-48e3-b52d-4fd48efce3de",
+                    "uuid": "216ee65e-c219-4472-956c-c74414c29ee6"
+                  }
+                ],
+                "children": [],
+                "comments": "Whitelisting \"PNC Rate Control Whitelist\" Network List, and a few Akamai test IPs:\n23.79.238.10 - Cambridge VPN\n72.246.199.10 - San Mateo VPN\n23.79.232.10 - Costa Rica VPN\n88.221.208.10 - Munich VPN\n23.79.238.29 - Cracker\n80.67.64.10 - ACT\n",
+                "criteria": [
+                  {
+                    "name": "clientIp",
+                    "options": {
+                      "matchOperator": "IS_NOT_ONE_OF",
+                      "useHeaders": false,
+                      "values": [
+                        "23.79.238.10",
+                        "72.246.199.10",
+                        "23.79.232.10",
+                        "88.221.208.10",
+                        "80.67.64.10",
+                        "23.79.238.29"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "IP ACL Whitelist",
+                "templateLink": "/platformtoolkit/service/ruletemplate/36496317/1?accountId=1-HTO8D&gid=74015&ck=16.6.1",
+                "uuid": "0e1c2ee4-eee1-4c90-a835-8569802a01f4"
+              }
+            ],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/crisis/staging/*"
+                  ]
+                }
+              },
+              {
+                "name": "advancedImMatch",
+                "options": {
+                  "matchOn": "ANY_IM",
+                  "matchOperator": "IS_NOT"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "protect /crisis/staging/*",
+            "uuid": "4c473190-31c3-4c75-bdfd-6eae34109a0c"
+          }
+        ],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "dummy.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "DELETE CL",
+        "uuid": "5c699474-3872-4ea8-a3a8-c684e5f00974"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "30d"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "FROM_VALUE",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false,
+              "ttl": "1h"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/staging/pnc/ofdretailbanking/glassbox/detector-dom.min.js",
+                "/staging/pnc/wsp/creditCardApp/glassbox/detector-dom.min.js"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Cache Glassbox js"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "deliveryqa-staging.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/en/personal-banking/banking/services/make-the-most-of-your-money.html",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/staging/pnc/microsite/Processes/PNC_Fees-and-Process.html"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Staging Path (QA) - PNC_Fees-and-Process"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "deliveryqa-staging.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/content/dam/pnc-com/pdf/CustomerService/Business_Change_Request_Form.pdf",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/staging/pnc/business/onlinebanking/creditcard/Business_Change_Request_Form.pdf"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Staging Path (QA) - Business Change Request"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "deliveryqa-staging.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/content/dam/pnc-com/pdf/CustomerService/Business_Change_Request_Form_with_Certification.pdf",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/staging/pnc/business/onlinebanking/creditcard/Business_Change_Request_Form_Increase.pdf"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Staging Path (QA) - Business Change Increase"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "deliveryqa-staging.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/content/dam/pnc-com/pdf/personal/Checking/Direct-Deposit-Enrollment-Form.pdf",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/staging/pnc/SmartAccess/pdfs/SmartAccessDirectDepositForm.pdf"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Staging Path (QA) - SmartAccessDirectDepositForm"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "www.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/en/personal-banking/banking/services/make-the-most-of-your-money.html",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/live/pnc/microsite/Processes/PNC_Fees-and-Process.html"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Live Path (Prod) - PNC_Fees-and-Process"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "www.pnc.com",
+                  "destinationPath": "OTHER",
+                  "destinationPathOther": "/content/dam/pnc-com/pdf/personal/Checking/Direct-Deposit-Enrollment-Form.pdf",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/live/pnc/SmartAccess/pdfs/SmartAccessDirectDepositForm.pdf"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Live Path (Prod) -SmartAccessDirectDepositForm"
+          }
+        ],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Redirects"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "Server",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "responseHeader",
+            "options": {
+              "headerName": "Server",
+              "matchCaseSensitiveValue": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcardName": false,
+              "matchWildcardValue": false,
+              "values": [
+                "Apache"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Remove Server Header if it is Apache"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-Content-Type-Options",
+              "newHeaderValue": "nosniff",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Add Header"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "24h"
+            }
+          },
+          {
+            "name": "imageManager",
+            "options": {
+              "advanced": true,
+              "apiReferenceTitle": "",
+              "applyBestFileType": true,
+              "cloudWrapperEnabled": false,
+              "cpCodeOriginal": {
+                "cpCodeLimits": {
+                  "currentCapacity": 441,
+                  "limit": 750,
+                  "limitType": "account"
+                },
+                "createdDate": 1591269596000,
+                "description": "Pristine - content-qa.pncmc.com",
+                "id": 1054065,
+                "name": "Pristine - content-qa.pncmc.com",
+                "products": [
+                  "Fresca"
+                ]
+              },
+              "cpCodeTransformed": {
+                "cpCodeLimits": {
+                  "currentCapacity": 440,
+                  "limit": 750,
+                  "limitType": "account"
+                },
+                "createdDate": 1591269606000,
+                "description": "Derivative - content-qa.pncmc.com",
+                "id": 1054066,
+                "name": "Derivative - content-qa.pncmc.com",
+                "products": [
+                  "Fresca"
+                ]
+              },
+              "enabled": true,
+              "policyToken": "pncmc_qa_web",
+              "resize": false,
+              "settingsTitle": "",
+              "superCacheRegion": "US",
+              "trafficTitle": "",
+              "useExistingPolicySet": false
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Enable Scale for Mobile to serve the best available size for the requesting device. (Careful testing is highly recommended.) Enable Use Best File Type to serve the image format that works best for the requesting client. To configure breakpoint widths, derivative image quality, and artistic transformations, save and activate this configuration; then, create policies for this policy set via either Image and Video Manager Policy Manager or the OPEN Image and Video Manager API.",
+        "criteria": [
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "jpg",
+                "gif",
+                "jpeg",
+                "png",
+                "imviewer"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Image and Video Manager (Images)"
+      }
+    ],
+    "comments": "Typo correcting my home Ip address to test.",
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "uuid": "default",
+    "variables": [
+      {
+        "description": "",
+        "hidden": false,
+        "name": "PMUSER_CORS",
+        "sensitive": false,
+        "value": ""
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/behaviors/9",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "NetStorage `Origin Server` ignores the query parameters forwarded to it. You should set the &quot;Keep the query parameters&quot; option in `Modify Outgoing Request Path` to &quot;No&quot;. This will enhance the cacheability and offload.",
+      "errorLocation": "#/rules/children/0/behaviors/2",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_features"
+    },
+    {
+      "detail": "To ensure files compress correctly, you should use the `Last Mile Acceleration (Gzip Compression)` behavior within the Content Type match.",
+      "errorLocation": "#/rules/children/3/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "To ensure files compress correctly, you should use the `Last Mile Acceleration (Gzip Compression)` behavior within the Content Type match.",
+      "errorLocation": "#/rules/children/4/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "To ensure files compress correctly, you should use the `Last Mile Acceleration (Gzip Compression)` behavior within the Content Type match.",
+      "errorLocation": "#/rules/children/4/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "The behaviors and matches enclosed within a `Client IP` match will only be executed by the Akamai edge server that receives the client request. If the request is forwarded to another Akamai server, the matches and behaviors enclosed will be ignored. If you are unsure about how this will affect your property please contact your Akamai Technical representative.",
+      "errorLocation": "#/rules/children/6/children/0/children/0/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.onlyonedge"
+    }
+  ]
+}

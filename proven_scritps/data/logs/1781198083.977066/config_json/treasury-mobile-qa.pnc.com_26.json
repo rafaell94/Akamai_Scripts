@@ -1,0 +1,1212 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Update Custom Certificate Authority Set to Akamai store",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "2f18619c6094b3b3b79e66754569551128ff82ff",
+  "groupId": "grp_249461",
+  "propertyId": "prp_1141756",
+  "propertyName": "treasury-mobile-qa.pnc.com",
+  "propertyVersion": 26,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "servicelink-app-cmd-origin-qa.pnc.com",
+            "treasury-mobile-qa4.pnc.com",
+            "treasury-mobile-origin-qa4.pnc.com",
+            "treasury-mobile-qa2.pnc.com",
+            "treasury-mobile-origin-qa2.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "cmd_qa_treasury-mobile-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+          "originSni": true,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "useUniqueCacheKey": false,
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "cpCodeLimits": null,
+            "createdDate": 1736373650000,
+            "description": "treasury-mobile-qa4.pnc.com",
+            "id": 1756346,
+            "name": "treasury-mobile-qa4.pnc.com",
+            "products": [
+              "Fresca"
+            ]
+          }
+        }
+      },
+      {
+        "name": "siteShield",
+        "options": {
+          "ssmap": {
+            "hasMixedHosts": false,
+            "name": "PNC SiteShield - QA Main (s3908.akamaiedge.net)",
+            "src": "PREVIOUS_MAP",
+            "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+            "value": "s3908.akamaiedge.net"
+          }
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "treasury-mobile-qa4.pnc.com",
+                "servicelink-app-cmd-origin-qa.pnc.com",
+                "treasury-mobile-origin-qa4.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "cmd_qa_treasury-mobile-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+              "http2Enabled": false,
+              "httpPort": 80,
+              "httpsPort": 443,
+              "ipVersion": "IPV4",
+              "minTlsVersion": "DYNAMIC",
+              "originCertificate": "",
+              "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive"
+              ],
+              "tlsVersionTitle": "",
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "useUniqueCacheKey": false,
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": {
+                  "currentCapacity": 188,
+                  "limit": 1000,
+                  "limitType": "account"
+                },
+                "createdDate": 1736373650000,
+                "description": "treasury-mobile-qa4.pnc.com",
+                "id": 1756346,
+                "name": "treasury-mobile-qa4.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "cookieName": "DCID",
+                  "extractLocation": "COOKIE",
+                  "transform": "NONE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_DCID"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "treasury-mobile-qa4.pnc.com",
+                        "treasury-mobile-origin-qa4.pnc.com",
+                        "servicelink-app-cmd-origin-qa.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "cmd_qa_treasury-mobile-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "treasury-mobile-origin-qa4.pnc.com",
+                        "treasury-mobile-qa4.pnc.com",
+                        "servicelink-app-cmd-origin-qa.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "cmd_qa_treasury-mobile-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_DCID_TABLE",
+                      "variableValue": "161.150.146.243=CA1~161.150.147.243=CA2"
+                    }
+                  },
+                  {
+                    "name": "customBehavior",
+                    "options": {
+                      "behaviorId": "cbe_114685786"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "Site Persistence Cookie"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Site Persistence"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "treasury-mobile-qa4.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "treasury-mobile-qa4.pnc.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "servicelink-app-cmd-origin-qa.pnc.com",
+                "treasury-mobile-qa2.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "cmd_qa_treasury-mobile-qa2.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+              "http2Enabled": false,
+              "httpPort": 80,
+              "httpsPort": 443,
+              "ipVersion": "IPV4",
+              "minTlsVersion": "DYNAMIC",
+              "originCertificate": "",
+              "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive"
+              ],
+              "tlsVersionTitle": "",
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "useUniqueCacheKey": false,
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": {
+                  "currentCapacity": 533,
+                  "limit": 1000,
+                  "limitType": "account"
+                },
+                "createdDate": 1751919665000,
+                "description": "treasury-mobile-qa2.pnc.com",
+                "id": 1852360,
+                "name": "treasury-mobile-qa2.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "cookieName": "DCID",
+                  "extractLocation": "COOKIE",
+                  "transform": "NONE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_DCID"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "servicelink-app-cmd-origin-qa.pnc.com",
+                        "treasury-mobile-qa2.pnc.com",
+                        "treasury-mobile-origin-qa2.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "cmd_qa_treasury-mobile-qa2.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "servicelink-app-cmd-origin-qa.pnc.com",
+                        "treasury-mobile-qa2.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "cmd_qa_treasury-mobile-qa2.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_DCID_TABLE",
+                      "variableValue": "161.150.146.243=CA1~161.150.147.243=CA2"
+                    }
+                  },
+                  {
+                    "name": "customBehavior",
+                    "options": {
+                      "behaviorId": "cbe_114685786"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "Site Persistence Cookie"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Site Persistence"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "treasury-mobile-qa2.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "treasury-mobile-qa2.pnc.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "enhancedAkamaiProtocol",
+            "options": {
+              "display": ""
+            }
+          },
+          {
+            "name": "http2",
+            "options": {
+              "enabled": ""
+            }
+          },
+          {
+            "name": "allowTransferEncoding",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "removeVary",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "sureRoute",
+            "options": {
+              "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+              "enableCustomKey": false,
+              "enabled": true,
+              "forceSslForward": false,
+              "raceStatTtl": "30m",
+              "srDownloadLinkTitle": "",
+              "testObjectUrl": "/akamai/sureroute-test-object.html",
+              "toHostStatus": "INCOMING_HH",
+              "type": "CUSTOM_MAP"
+            }
+          },
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ALWAYS"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Compresses content to improve performance of clients with slow connections. Applies Last Mile Acceleration to requests when the returned object supports gzip compression.",
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/*",
+                    "application/javascript",
+                    "application/x-javascript",
+                    "application/x-javascript*",
+                    "application/json",
+                    "application/x-json",
+                    "application/*+json",
+                    "application/*+xml",
+                    "application/text",
+                    "application/vnd.microsoft.icon",
+                    "application/vnd-ms-fontobject",
+                    "application/x-font-ttf",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/xmlfont/eot",
+                    "application/xml",
+                    "font/opentype",
+                    "font/otf",
+                    "font/eot",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible Objects"
+          }
+        ],
+        "comments": "Improves the performance of delivering objects to end users. Behaviors in this rule are applied to all requests as appropriate.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "LESSER",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "1d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for CSS and JavaScript objects that are cached on the edge server. Because these object types are dynamic, the TTL is brief.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "css",
+                    "js"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "CSS and JavaScript"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "7d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for images, music, and similar objects that are cached on the edge server. Because these object types are static, the TTL is long.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "aif",
+                    "aiff",
+                    "au",
+                    "avi",
+                    "bin",
+                    "bmp",
+                    "cab",
+                    "carb",
+                    "cct",
+                    "cdf",
+                    "class",
+                    "doc",
+                    "dcr",
+                    "dtd",
+                    "exe",
+                    "flv",
+                    "gcf",
+                    "gff",
+                    "gif",
+                    "grv",
+                    "hdml",
+                    "hqx",
+                    "ico",
+                    "ini",
+                    "jpeg",
+                    "jpg",
+                    "mov",
+                    "mp3",
+                    "nc",
+                    "pct",
+                    "pdf",
+                    "png",
+                    "ppc",
+                    "pws",
+                    "swa",
+                    "swf",
+                    "txt",
+                    "vbs",
+                    "w32",
+                    "wav",
+                    "wbmp",
+                    "wml",
+                    "wmlc",
+                    "wmls",
+                    "wmlsc",
+                    "xsd",
+                    "zip",
+                    "pict",
+                    "tif",
+                    "tiff",
+                    "mid",
+                    "midi",
+                    "ttf",
+                    "eot",
+                    "woff",
+                    "woff2",
+                    "otf",
+                    "svg",
+                    "svgz",
+                    "webp",
+                    "jxr",
+                    "jar",
+                    "jp2"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Static Objects"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "TUNNEL_ORIGIN"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default downstream caching behavior for uncacheable object types. Instructs the edge server to pass Cache-Control and/or Expire headers from the origin to the client.",
+            "criteria": [
+              {
+                "name": "cacheability",
+                "options": {
+                  "matchOperator": "IS_NOT",
+                  "value": "CACHEABLE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Uncacheable Responses"
+          }
+        ],
+        "comments": "Controls caching, which offloads traffic away from the origin. Most objects types are not cached. However, the child rules override this behavior for certain subsets of requests.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Offload"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "allowPost",
+                "options": {
+                  "allowWithoutContentLength": false,
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "POST"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "POST"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowPut",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "PUT"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "PUT"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowPatch",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "PATCH"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "PATCH"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowOptions",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "OPTIONS"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "OPTIONS"
+          }
+        ],
+        "criteria": [],
+        "criteriaMustSatisfy": "any",
+        "name": "Method Permitted"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "httpStrictTransportSecurity",
+            "options": {
+              "enable": true,
+              "includeSubDomains": false,
+              "maxAge": "SIX_MONTHS",
+              "preload": false,
+              "redirect": true,
+              "redirectStatusCode": 301
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "HSTS"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Added forward request header X-AKAMAI set to true, to indicate to origin the request came from Akamai, and include TLS protocol version and cipher string used when client connects to Akamai Edge server.",
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "denyAccess",
+            "options": {
+              "enabled": true,
+              "reason": "datapower-path-deny"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/nonxml/dph1.gfb/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Protect Datapower Path"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "denyAccess",
+            "options": {
+              "enabled": true,
+              "reason": "nondisplay-cmdc14-internal-host-VUF-43908880"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/nonxml/dph1.gfb/dph.gfb.cib8/",
+                "/nonxml/dph1.gfb/"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "v21 VUF Path match - display control"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      }
+    ],
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "variables": [
+      {
+        "description": "Placeholder for DC-IP/Cookie Value table",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "Reference Number for input inspection",
+        "hidden": false,
+        "name": "PMUSER_REFERENCENUMBER",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "Reference Number valid boolean",
+        "hidden": false,
+        "name": "PMUSER_REFNUMMATCH",
+        "sensitive": false,
+        "value": "false"
+      },
+      {
+        "description": "",
+        "hidden": false,
+        "name": "PMUSER_DCID",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "extract for dfm_logic",
+        "hidden": false,
+        "name": "PMUSER_REFERENCE_NUMBER",
+        "sensitive": false,
+        "value": ""
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/0/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/0/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/1/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/1/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/1/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/1/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "The OPTIONS request will always be passed to the origin (and the origin's response back to the client) with no intermediate caching of the response.",
+      "errorLocation": "#/rules/children/4/children/3/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.options_with_webdav"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/children/5/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/6/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

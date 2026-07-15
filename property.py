@@ -1,4 +1,5 @@
 import json
+from logging import config
 import traceback
 
 from connection import Connection
@@ -6,8 +7,8 @@ from connection import Connection
 
 class Property:
 
-    def __init__(self, edgerc, key):
-        self.con = Connection(edgerc, key)
+    def __init__(self, edgerc, key, section="default"):
+        self.con = Connection(edgerc, key, section)
 
     def get_property_versions(self, config_name):
         try:
@@ -138,7 +139,6 @@ class Property:
         except Exception as e:
             return e
 
-
     def get_group_cpcodes_products(self, config):
         try:
             # perfomrs the http request
@@ -148,11 +148,47 @@ class Property:
         except Exception as e:
             return e
 
+    def create_property(self, config):
+        try:
+            print("1")
+            # Executes the request
+            pheaders = {'Content-Type': 'application/json', 'PAPI-Use-Prefixes': 'true'}
+            pdata = json.dumps({
+                "propertyName": config['propertyName'],
+                "productId": config['productId'],
+                "ruleFormat": "latest",
+                "useHostnameBucket": False
+                })
+            url = "/papi/v1/properties?contractId=" + config['contractId'] + "&groupId=" + config['groupId']
+            response = self.con.execute_request("post", url, True, pheaders, pdata)
+            print(response.status_code)
+            print(response.text)
+            return response
+        except Exception as e:
+            return e
+        
 
+    def clone_property(self, config, version, propertyIdSource):
+        try:
+            # Executes the request
+            pheaders = {'Content-Type': 'application/json', 'PAPI-Use-Prefixes': 'true'}
+            pdata = json.dumps({
+                "propertyName": config['propertyName'],
+                "productId": config['productId'],
+                "ruleFormat": "latest",
+                "useHostnameBucket": False,
+                "cloneFrom": {
+                    "copyHostnames": False,
+                    "version": version,
+                    "propertyId": propertyIdSource
+                }
+                })
+            url = "/papi/v1/properties?contractId=" + config['contractId'] + "&groupId=" + config['groupId']
+            response = self.con.execute_request("post", url, True, pheaders, pdata)
 
-
-
-
+            return response
+        except Exception as e:
+            return e
 
 
 

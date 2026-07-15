@@ -167,7 +167,7 @@ def create_report():
 def main(args):
     global data
     #prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
-    prop = Property("/Users/rlopezso/.edgerc", "F-AC-2470816:1-5G3LB")
+    prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True, None, 3)

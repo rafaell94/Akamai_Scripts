@@ -1,0 +1,4585 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "remove comodo trust CA from SFG Gateway File Transfer",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "90bb0fa965b9bc03e860751b638eac7d31d2069d",
+  "groupId": "grp_249511",
+  "propertyId": "prp_538349",
+  "propertyName": "tsc_qa_web",
+  "propertyVersion": 161,
+  "ruleFormat": "latest",
+  "rules": {
+    "advancedOverride": "<!-- Override method POST to GET if we are going fwd to Netstorage server  -->\n<match:metadata-stage value=\"client-request\">\n\t<match:request.method value=\"POST\">\n\t\t<match:variable name=\"AKA_PM_ORIGIN_TYPE\" value=\"netstorage\" result=\"true\">\n\t\t\t<edgeservices:modify-outgoing-request.change-method>GET</edgeservices:modify-outgoing-request.change-method>\n\t\t\t<network:pconn.forward>\n\t\t\t\t<status>off</status>\n\t\t\t</network:pconn.forward>\n\t\t</match:variable>\n\t</match:request.method>\n</match:metadata-stage>",
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customValidCnValues": [
+            "{{Forward Host Header}}",
+            "{{Origin Hostname}}",
+            "www.treasury-qa4.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "pwo_qa_www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "useUniqueCacheKey": false,
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "id": 414321
+          }
+        }
+      },
+      {
+        "name": "enhancedAkamaiProtocol",
+        "options": {
+          "display": ""
+        }
+      },
+      {
+        "name": "allowPost",
+        "options": {
+          "allowWithoutContentLength": false,
+          "enabled": true
+        }
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Prevent True Client IP Spoofing",
+          "xml": "<!-- [BEGIN] Prevent True Client IP Spoofing -->\n<match:request.type value=\"CLIENT_REQ\">\n  <match:request.header name=\"CNP-TRUE-CLIENTIP\">\n    <edgeservices:modify-incoming-request.remove-header>\n      <name>CNP-TRUE-CLIENTIP</name>\n    </edgeservices:modify-incoming-request.remove-header>\n  </match:request.header>\n</match:request.type>\n<!-- [END] Prevent True Client IP Spoofing -->"
+        },
+        "uuid": "8369d915-932f-4753-ac19-eaf693c24e4e"
+      },
+      {
+        "name": "dnsPrefresh",
+        "options": {
+          "delay": "5m",
+          "enabled": true,
+          "timeout": "2h"
+        },
+        "uuid": "8476cc2f-60b7-4833-b57d-b26a811abe2e"
+      },
+      {
+        "name": "dnsAsyncRefresh",
+        "options": {
+          "enabled": true,
+          "timeout": "2h"
+        }
+      },
+      {
+        "name": "realUserMonitoring",
+        "options": {
+          "enabled": false
+        }
+      },
+      {
+        "name": "caching",
+        "options": {
+          "behavior": "NO_STORE"
+        }
+      },
+      {
+        "name": "report",
+        "options": {
+          "cookies": [
+            "DCID"
+          ],
+          "customLogField": "ref={{builtin.AK_REFERENCE_ID}};",
+          "logAcceptLanguage": true,
+          "logCookies": "SOME",
+          "logCustomLogField": true,
+          "logEdgeIP": true,
+          "logHost": true,
+          "logReferer": true,
+          "logUserAgent": true,
+          "logXForwardedFor": true
+        }
+      },
+      {
+        "name": "datastream",
+        "options": {
+          "collectMidgressTraffic": false,
+          "logEnabled": true,
+          "logStreamName": [
+            "94885"
+          ],
+          "logStreamTitle": "",
+          "samplingPercentage": 100,
+          "streamType": "LOG"
+        }
+      },
+      {
+        "name": "sureRoute",
+        "options": {
+          "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+          "enableCustomKey": false,
+          "enabled": true,
+          "forceSslForward": true,
+          "raceStatTtl": "30m",
+          "srDownloadLinkTitle": "",
+          "testObjectUrl": "/portal/shared/akamai/sureroute-test-object.html",
+          "toHostStatus": "INCOMING_HH",
+          "type": "CUSTOM_MAP"
+        }
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Send User-Agent on SureRoute requests",
+          "xml": "<!-- [BEGIN] Send User-Agent on SureRoute requests -->\n<match:request.type value=\"SR_TESTOBJECT\"> \n  <match:request.header name=\"User-Agent\">\n    <edgeservices:modify-incoming-request.remove-header>\n      <name>User-Agent</name>\n    </edgeservices:modify-incoming-request.remove-header>\n  </match:request.header>\n  <edgeservices:modify-incoming-request.add-header>\n   <name>User-Agent</name> \n   <value>Akamai-SureRoute-UA</value> \n   <status>on</status> \n </edgeservices:modify-incoming-request.add-header>\n</match:request.type>\n<!-- [END] Send User-Agent on SureRoute requests -->"
+        },
+        "uuid": "d9e00d22-82df-48a1-9352-69253fbeba4a"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Force SureRoute parent to user header data",
+          "xml": "<!-- [BEGIN] Force SureRoute parent to use header data -->\n<forward:cache-parent.sureroute2.force-origin-ip-from-edge>on</forward:cache-parent.sureroute2.force-origin-ip-from-edge>\n<!-- [END] Force SureRoute parent to use header data -->"
+        },
+        "uuid": "8346792c-f27d-46af-957c-bca075c1251d"
+      },
+      {
+        "name": "prefetch",
+        "options": {
+          "enabled": false
+        }
+      },
+      {
+        "name": "persistentConnection",
+        "options": {
+          "enabled": true,
+          "timeout": "299s"
+        },
+        "uuid": "ef986d53-2b51-40ed-a1b5-f9d6d51f211b"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Prevent Pragma / Debug Information",
+          "xml": "<!-- [BEGIN] Prevent Pragma / Debug Information -->\n<match:request.type value=\"CLIENT_REQ\">\n  <!-- unless Cookie: cnp_akpragma_allowed exists -->\n  <match:request.cookie name=\"cnp_akpragma_allowed\" result=\"false\">\n    <edgeservices:modify-incoming-request.regexp-header>\n      <name>Pragma</name>\n      <value>#akamai-x-#xxxxxx-x-#ig</value>\n    </edgeservices:modify-incoming-request.regexp-header>\n  </match:request.cookie>\n</match:request.type>\n<!-- [END] Prevent Pragma / Debug Information -->"
+        },
+        "uuid": "d53a700f-d15b-46a5-bcd2-18da3e4c13de"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Enable POST retry to show maintenance page (NetStorage)",
+          "xml": "<forward:availability.retry-post.status>on</forward:availability.retry-post.status>\n<forward:availability.retry-post.only-on-req-abort>off</forward:availability.retry-post.only-on-req-abort>"
+        },
+        "uuid": "73bdb6e1-609d-4c8e-b126-6c0480dacb08"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Enable inspect-response-body so we can parse for Error Reference #",
+          "xml": "<edgeservices:inspect-response-body.status>on</edgeservices:inspect-response-body.status>"
+        },
+        "uuid": "55531d05-f27a-4d30-ad5b-e9b079f98f65"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Edgescape header",
+          "xml": "<edgeservices:edgescape.status>on</edgeservices:edgescape.status>\n<edgeservices:edgescape.edgescape-pro>on</edgeservices:edgescape.edgescape-pro>"
+        },
+        "uuid": "3d83934e-5a76-4839-be36-fc911f24ccc3"
+      },
+      {
+        "name": "allowTransferEncoding",
+        "options": {
+          "enabled": true
+        }
+      },
+      {
+        "name": "httpStrictTransportSecurity",
+        "options": {
+          "enable": true,
+          "includeSubDomains": false,
+          "maxAge": "ONE_YEAR",
+          "preload": false,
+          "redirect": true,
+          "redirectStatusCode": 301
+        }
+      },
+      {
+        "name": "siteShield",
+        "options": {
+          "ssmap": {
+            "hasMixedHosts": false,
+            "name": "PNC SiteShield - QA Main (s3908.akamaiedge.net)",
+            "src": "PREVIOUS_MAP",
+            "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+            "value": "s3908.akamaiedge.net"
+          }
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "breadcrumbs",
+                "options": {
+                  "enabled": true,
+                  "loggingEnabled": true,
+                  "optMode": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "queryStringParameter",
+                "options": {
+                  "matchCaseSensitiveName": true,
+                  "matchOperator": "DOES_NOT_EXIST",
+                  "matchWildcardName": false,
+                  "parameterName": "ak-bc"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Breadcrumbs Midgress Logging"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa1.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              },
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "id": 489778
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa1.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa1.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa2.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              },
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "id": 490817
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "comments": "corrected hostname match, was matching on qa1, not qa2.",
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa2.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa2.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa3.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              },
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "id": 489779
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa3.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa3.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}",
+                    "www.treasury-qa4.pnc.com"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              },
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "createdDate": 1452411485000,
+                    "description": "TSC-GF-QA4 treasury-qa4.pnc.com",
+                    "id": 414321,
+                    "name": "TSC-GF-QA4 treasury-qa4.pnc.com",
+                    "products": [
+                      "Fresca",
+                      "Alta"
+                    ]
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa4.pnc.com",
+                    "www.treasury.qa4.pncbank.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa4.pnc.com - Default"
+          }
+        ],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Origins"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "cpCodeLimits": {
+                      "currentCapacity": 515,
+                      "limit": 1000,
+                      "limitType": "account"
+                    },
+                    "createdDate": 1632850755000,
+                    "description": "www.treasury-qa1.pnc.com - Spanish",
+                    "id": 1239773,
+                    "name": "www.treasury-qa1.pnc.com - Spanish",
+                    "products": [
+                      "Fresca"
+                    ]
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa1.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa1.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "cpCodeLimits": {
+                      "currentCapacity": 514,
+                      "limit": 1000,
+                      "limitType": "account"
+                    },
+                    "createdDate": 1632850808000,
+                    "description": "www.treasury-qa2.pnc.com - Spanish",
+                    "id": 1239775,
+                    "name": "www.treasury-qa2.pnc.com - Spanish",
+                    "products": [
+                      "Fresca"
+                    ]
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa2.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa2.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "cpCodeLimits": {
+                      "currentCapacity": 511,
+                      "limit": 1000,
+                      "limitType": "account"
+                    },
+                    "createdDate": 1632850982000,
+                    "description": "www.treasury-qa3.pnc.com - Spanish",
+                    "id": 1239779,
+                    "name": "www.treasury-qa3.pnc.com - Spanish",
+                    "products": [
+                      "Fresca"
+                    ]
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa3.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa3.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "cpCode",
+                "options": {
+                  "enableDefaultContentProviderCode": false,
+                  "value": {
+                    "cpCodeLimits": {
+                      "currentCapacity": 512,
+                      "limit": 1000,
+                      "limitType": "account"
+                    },
+                    "createdDate": 1632850903000,
+                    "description": "www.treasury-qa4.pnc.com - Spanish",
+                    "id": 1239777,
+                    "name": "www.treasury-qa4.pnc.com - Spanish",
+                    "products": [
+                      "Fresca"
+                    ]
+                  }
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa4.pnc.com",
+                    "www.treasury.qa4.pncbank.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "www.treasury-qa4.pnc.com"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "requestCookie",
+            "options": {
+              "cookieName": "pinacle_lang",
+              "matchCaseSensitiveName": true,
+              "matchCaseSensitiveValue": true,
+              "matchOperator": "IS",
+              "matchWildcardName": false,
+              "matchWildcardValue": false,
+              "value": "es"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Spanish Content"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "gzipResponse",
+            "options": {
+              "behavior": "ALWAYS"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "contentType",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcard": true,
+              "values": [
+                "text/html*",
+                "text/css*",
+                "application/x-javascript*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Content Compression"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "31d"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/acweb/css/*",
+                "/acweb/js/*",
+                "/AdminAdvantage/resources/css/*",
+                "/AdminAdvantage/resources/js/*",
+                "/ArpStm/css/*",
+                "/clientadmin/shared/images/*",
+                "/clientadmin/shared/js/*",
+                "/clientadmin/shared/style/*",
+                "/Disbursements/css/*",
+                "/Disbursements/images/*",
+                "/Disbursements/javascript/*",
+                "/favicon.ico",
+                "/HCA/calendar/calendar.js",
+                "/HCA/calendar/calendar-setup.js",
+                "/HCA/calendar/calendar-system.css",
+                "/HCA/calendar/lang/calendar-en.js",
+                "/HCA/css/*",
+                "/HCA/images/*",
+                "/HCA/js/*",
+                "/idp/brand/pinacle/css/*",
+                "/idp/brand/pinacle/images/*",
+                "/idp/brand/pinacle/js/*",
+                "/idp/dwr/engine.js",
+                "/idp/dwr/interface/FCLogout.js",
+                "/idp/service/js/*",
+                "/idp/shared/images/*",
+                "/idp/shared/js/*",
+                "/idp/shared/style/*",
+                "/images/*",
+                "/js/*",
+                "/paymentsen/jQuery/*",
+                "/paymentsen/service/img/*",
+                "/paymentsen/service/js/*",
+                "/PNSWeb/resources/css/*",
+                "/PNSWeb/resources/standard/css/*",
+                "/PNSWeb/resources/standard/img/*",
+                "/portal/brand/pinacle/images/*",
+                "/portal/dwr/engine.js",
+                "/portal/dwr/interface/AjaxSessionManager.js",
+                "/portal/dwr/interface/PingRequests.js",
+                "/portal/dwr/interface/PortletDisplayHelper.js",
+                "/portal/dwr/util.js",
+                "/PSSMC/css/*",
+                "/PSSMC/image/*",
+                "/PSSMC/img/*",
+                "/PSSMC/js/*",
+                "/PWWWireWeb/resources/css/*",
+                "/PWWWireWeb/resources/jquery/*",
+                "/PWWWireWeb/resources/js/*",
+                "/PWWWireWeb/resources/plugins/datatable/js/*",
+                "/PWWWireWeb/resources/plugins/formatCurrency/js/*",
+                "/PWWWireWeb/resources/plugins/progress-bar/js/*",
+                "/PWWWireWeb/resources/plugins/tooltip/js/*",
+                "/reporting/ir/images/*",
+                "/reporting/ir/js/*",
+                "/reporting/jquery/*",
+                "/reporting/portlet/css/*",
+                "/reporting/portlet/js/*",
+                "/rids/Pit/rids/RIDS/0/vJxL3/proxy-pdev.pncbank.com/usr/env6/data/icons/Logo.gif",
+                "/rids/Pit/rids/RIDS/0/vJxL3/proxy-pdev.pncbank.com/usr/env6/html/dynamic_html/isc.css",
+                "/RTXWeb/css/*",
+                "/RTXWeb/js/*",
+                "/service/images/*",
+                "/TSCIODWeb/css/*",
+                "/TSCIODWeb/dwr/engine.js",
+                "/TSCIODWeb/images/*",
+                "/TSCIODWeb/js/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Static Content"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "1d"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/pinacle/*",
+                "/coreauth/*",
+                "/portal/service/*",
+                "/portal/brand/*",
+                "/portal/shared/*"
+              ]
+            }
+          },
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "js",
+                "png",
+                "jpg",
+                "gif",
+                "css",
+                "ttf",
+                "eot",
+                "svg",
+                "woff",
+                "woff2",
+                "otf"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Static Content - Portal"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "CACHE_CONTROL",
+              "cacheControlDirectives": "",
+              "defaultTtl": "31d",
+              "enhancedRfcSupport": false,
+              "honorMustRevalidate": false,
+              "honorPrivate": false,
+              "mustRevalidate": false
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "css",
+                "js",
+                "gif"
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/BankVisibility/*",
+                "/CustomerVisibility/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Static Content (Honor CC)"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "300s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "FROM_VALUE",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false,
+              "ttl": "300s"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/content/shared/js/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Static Content - Glassbox"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "1d"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/chapel/*"
+              ]
+            }
+          },
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "js"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Static Cache - FX"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "1d"
+            }
+          },
+          {
+            "name": "prefreshCache",
+            "options": {
+              "enabled": true,
+              "prefreshval": 90
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/ux/*",
+                "/demoux/*"
+              ]
+            }
+          },
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "js",
+                "png",
+                "jpg",
+                "gif",
+                "css",
+                "scss",
+                "ttf",
+                "eot",
+                "svg",
+                "woff",
+                "woff2",
+                "mp4"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Static Cache - Commercial Experience"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "downstreamCache",
+            "options": {
+              "behavior": "TUNNEL_ORIGIN"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "cacheability",
+            "options": {
+              "matchOperator": "IS_NOT",
+              "value": "CACHEABLE"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Dynamic Content"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": false
+            }
+          },
+          {
+            "name": "prefetchable",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "bmp",
+                "css",
+                "gif",
+                "ico",
+                "jpeg",
+                "jpg",
+                "js",
+                "png"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Prefetching"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "BYPASS_CACHE"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/selfenrollment/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Cache Headers for /selfenrollment"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "readTimeout",
+            "options": {
+              "firstByteTimeout": "350s",
+              "value": "350s"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "add /portal/DetailedEntitlementView*\nadd path /HCACL/*",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/acweb/*",
+                "/PWWWireWeb/*",
+                "/HCA/*",
+                "/analytics/*",
+                "/rids/*",
+                "/CustomerVisibility/processCustomerUserRole*",
+                "/portal/DetailedEntitlementView*",
+                "/HCACL/*",
+                "/ir/elockbox/submit.htm",
+                "/ir/elockbox/downloadFile.htm",
+                "/prarpt/*",
+                "/scan/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Extended Read Timeout"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa1.pnc.com_ha_gf0.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "DCID",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "TSC_NSC"
+                }
+              },
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa1.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "NSC-QA1"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa2.pnc.com_ha_gf0.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "DCID",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "TSC_NSC"
+                }
+              },
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa2.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "NSC-QA2"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "pwo_qa_www.treasury-qa3.pnc.com_ha_gf0.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "DCID",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "TSC_NSC"
+                }
+              },
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa3.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "NSC-QA3"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "advanced",
+                "options": {
+                  "description": "Set DCID Cookie",
+                  "xml": "<!-- Check if we hit cache or went forward -->\n\t<assign:variable>\n\t\t<name>INCACHE</name>\n\t\t<value>false</value>\n\t</assign:variable>\n\t<match:metadata-stage value=\"cache-hit\">\n\t\t<assign:variable>\n\t\t\t<name>INCACHE</name>\n\t\t\t<value>true</value>\n\t\t</assign:variable>\n\t</match:metadata-stage>\n\n\n\t<!-- [BEGIN] Session Persistence Logic -->\n\t<!-- Only set the persistence cookie when the origin is contacted -->\n\t<match:forward.server-type value=\"CUSTOMER_ORIGIN\">\n\t\t<!-- Only set the persistence cookie in the client-response stage -->\n\t\t<match:metadata-stage value=\"client-response\">\n\t\t\t<!-- Don't set the persistence cookie if the origin already did -->\n\t\t\t<match:response.header name=\"Set-Cookie\" name-wildcard=\"off\" value=\"DCID=*\" value-case=\"off\" value-wildcard=\"on\" result=\"false\">\n\n\t       <!-- The IP to datacenter ID lookup table -->\n\n        <!-- [BEGIN] New origins added on PNC-54\n                161.150.125.148=TSCAQA1_NSC\n                161.150.125.149=TSCAQA2_NSC\n                161.150.125.150=TSCAQA3_NSC\n                161.150.125.151=TSCAQA4_NSC\n-->\n        <assign:variable>\n          <name>ELBC_IPDCTABLE</name>\n          <value>161.150.125.183=TSC_NSC~161.150.125.200=TSC_NSC~161.150.125.234=TSC_NSC~161.150.125.217=TSC_NSC~161.150.125.148=TSCAQA1_NSC~161.150.125.149=TSCAQA2_NSC~161.150.125.150=TSCAQA3_NSC~161.150.125.151=TSCAQA4_NSC</value>\n        </assign:variable>\n\n\t\t\t\t<!-- Determine the datacenter ID for the forward IP we went to -->\n\t\t\t\t<assign:variable>\n\t\t\t\t\t<name>ELBC_DCID</name>\n\t\t\t\t\t<value>%(ELBC_IPDCTABLE)</value>\n\t\t\t\t\t<transform>\n\t\t\t\t\t\t<extract-param>\n\t\t\t\t\t\t\t<name>%(AK_FORWARD_IP)</name>\n\t\t\t\t\t\t\t<separator>~</separator>\n\t\t\t\t\t\t\t<case-sensitive>off</case-sensitive>\n\t\t\t\t\t\t</extract-param>\n\t\t\t\t\t</transform>\n\t\t\t\t</assign:variable>\n\n\t\t\t\t<!-- If datacenter ID was found in the table -->\n\t\t\t\t<match:variable name=\"ELBC_DCID\" value=\"?*\" value-wildcard=\"on\">\n\t\t\t\t\t<!-- REMOVED: and Cookie sent by the browser is different than current datacenter \n\t\t\t\t\t<match:request.cookie name=\"DCID\" name-case=\"off\" result=\"false\" value=\"%(ELBC_DCID)\" value-case=\"off\"> -->\n\n\t\t\t\t\t<!-- Only set Persistence if it's not being served from cache -->\n\t\t\t\t\t<match:variable name=\"INCACHE\" value=\"false\">\n\t\t\t\t\t\t<match:response.header name=\"X-Persist-DC\" result=\"false\">\n\t\t\t\t\t\t\t<!--Add the DC as a header to be used at a later time -->\n\t\t\t\t\t\t\t<edgeservices:modify-outgoing-response.add-header>\n\t\t\t\t\t\t\t\t<status>on</status>\n\t\t\t\t\t\t\t\t<name>X-Persist-DC</name>\n\t\t\t\t\t\t\t\t<value>%(ELBC_DCID)</value>\n\t\t\t\t\t\t\t\t<edge-only>off</edge-only>\n\t\t\t\t\t\t\t</edgeservices:modify-outgoing-response.add-header>\n\t\t\t\t\t\t</match:response.header>\n\t\t\t\t\t</match:variable>\n\t\t\t\t\t<!--</match:request.cookie>-->\n\t\t\t\t</match:variable>\n\n\t\t\t</match:response.header>\n\t\t</match:metadata-stage>\n\t</match:forward.server-type>\n\n\t<!--Still in client-response, check whether DCID has been set already, else, set it -->\n\t<match:metadata-stage value=\"client-response\">\n\t\t<match:response.header name=\"Set-Cookie\" name-wildcard=\"off\" value=\"DCID=*\" value-case=\"off\" value-wildcard=\"on\" result=\"false\">\n\n\t\t\t<match:variable name=\"ELBC_DCID\" value=\"?*\" value-wildcard=\"on\">\n\t\t\t\t<assign:variable>\n\t\t\t\t\t<name>Head_DataID</name>\n\t\t\t\t\t<value>%(ELBC_DCID)</value>\n\t\t\t\t</assign:variable>\n\t\t\t</match:variable>\n\n\t\t\t<!--If there's a header called X-Persist-DC at any point, use it to set the cookie appropriately. Extract into HEAD_DCID var and then use.-->\n\t\t\t<match:response.header name=\"X-Persist-DC\" result=\"true\">\n\t\t\t\t<!--Extract the DC value from X-Persist-DC header -->\n\t\t\t\t<assign:extract-value>\n\t\t\t\t\t<variable-name>Head_DataID</variable-name>\n\t\t\t\t\t<location>Response_Header</location>\n\t\t\t\t\t<location-id>X-Persist-DC</location-id>\n\t\t\t\t\t<location-id-prefix-match>off</location-id-prefix-match>\n\t\t\t\t</assign:extract-value>\n\t\t\t\t<edgeservices:modify-outgoing-response.remove-header>\n\t\t\t\t\t<name>X-Persist-DC</name>\n\t\t\t\t\t<status>on</status>\n\t\t\t\t\t<edge-only>on</edge-only>\n\t\t\t\t</edgeservices:modify-outgoing-response.remove-header>\n\t\t\t</match:response.header>\n\n\t\t\t<!-- Only set the Cookie if it's not being served from cache -->\n\t\t\t<match:variable name=\"INCACHE\" value=\"false\">\n\t\t\t\t<match:variable name=\"Head_DataID\">\n\n\t\t\t\t\t<!-- Set the new cookie to anything under the digital property. Expires after 20 min. Extracted from X-Persist-DC -->\n\t\t\t\t\t<edgeservices:cookie.set-fixed>\n\t\t\t\t\t\t<status>on</status>\n\t\t\t\t\t\t<domain>.%(AK_HOSTHEADER)</domain>\n\t\t\t\t\t\t<expires>20m</expires>\n\t\t\t\t\t\t<name>DCID</name>\n\t\t\t\t\t\t<path>/</path>\n\t\t\t\t\t\t<secure>on</secure>\n\t\t\t\t\t\t<value>%(Head_DataID)</value>\n\t\t\t\t\t\t<httponly>on</httponly>\n\t\t\t\t\t</edgeservices:cookie.set-fixed>\n\t\t\t\t</match:variable>\n\t\t\t</match:variable>\n\t\t</match:response.header>\n\t</match:metadata-stage>\n\n\t<!-- [END] Session Persistence Logic -->"
+                },
+                "uuid": "f3719ec3-0113-4a0b-89ea-6e0b9dae1f7f"
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence Cookie",
+            "uuid": "f89e28bf-4fa0-49a8-a15b-a20f1892a13c"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "www.treasury-qa1.pnc.com",
+                "www.treasury-qa2.pnc.com",
+                "www.treasury-qa3.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Session Persistence (QA1, QA2, QA3)",
+        "uuid": "e9ad5301-24c9-4b64-a2cc-dd960237dfed"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "PersistCookieName",
+                  "headerValue": "DCID",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "WLB Origin"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_www.treasury-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_www.treasury-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/idp/*",
+                    "/portal/*",
+                    "/CEWeb/*",
+                    "/RCWeb/*",
+                    "/coreauth-xm-inner/*",
+                    "/coreauth/*",
+                    "/dosbsaapi/*",
+                    "/dosbsa/*",
+                    "/ppd-bsa/*",
+                    "/CCDBSAWeb/*",
+                    "/CEBSAGateway/*",
+                    "/PPSBSAWeb/*",
+                    "/PWWWireWeb*",
+                    "/pgp-*",
+                    "/ux*",
+                    "/designux*",
+                    "/demoux*",
+                    "/",
+                    "/coreauth-spg/*",
+                    "/pinacle/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence QA4 Main"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "PersistCookieName",
+                  "headerValue": "DCID_PWO",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwo-www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "WLB Origin"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwo-www.treasury-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWO",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwo-www.treasury-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWO",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/idp/*",
+                    "/portal/*",
+                    "/CEWeb/*",
+                    "/RCWeb/*",
+                    "/coreauth-xm-inner/*",
+                    "/coreauth/*",
+                    "/dosbsaapi/*",
+                    "/dosbsa/*",
+                    "/ppd-bsa/*",
+                    "/CCDBSAWeb/*",
+                    "/CEBSAGateway/*",
+                    "/PPSBSAWeb/*",
+                    "/",
+                    "/coreauth-spg/*",
+                    "/pinacle/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence QA4 PWO"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "PersistCookieName",
+                  "headerValue": "DCID_PWW",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customCertificateAuthorities": [],
+                      "customCertificates": [],
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pww-www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "COMBO",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "WLB Origin"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pww-www.treasury-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWW",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pww-www.treasury-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWW",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/PWWWireWeb*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence QA4 PWW /PWWWireWeb"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "PersistCookieName",
+                  "headerValue": "DCID_PGP",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pgp-www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "WLB Origin"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pgp-www.treasury-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PGP",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pgp-www.treasury-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PGP",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/pgp-*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence QA4 PGP "
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "PersistCookieName",
+                  "headerValue": "DCID_PWX",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwx-www.treasury-qa4.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "WLB Origin"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwx-www.treasury-qa4.pnc.com_ha_ca1.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWX",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "www.treasury-qa4.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pwo_qa_pwx-www.treasury-qa4.pnc.com_ha_ca2.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": true,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "tlsVersionTitle": "",
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "useUniqueCacheKey": false,
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "Current using two different VIP in GF0, but will be migrating to CA1 and CA2.",
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID_PWX",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "CA2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "CA2"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/ux*",
+                    "/demoux*",
+                    "/designux*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence QA4 PWX /ux /demoux /designux"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "www.treasury-qa4.pnc.com",
+                "www.treasury.qa4.pncbank.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Session Persistence QA4"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "REPLACE",
+                  "keepQueryString": true,
+                  "match": "/tmmps/",
+                  "matchMultiple": true,
+                  "targetPath": "/482150/"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/tmmps/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Change Path Segment /tmmps/"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "REPLACE",
+                  "keepQueryString": true,
+                  "match": "/tmjcr/",
+                  "matchMultiple": true,
+                  "targetPath": "/482150/"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/tmjcr/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Change Path Segment /tmjcr/"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}",
+                    "trusteer.n.trusteer.com"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "ORIGIN_HOSTNAME",
+                  "hostname": "45833.n.trusteer.com",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": true,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "NO_STORE"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Trusteer Origin"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/tmmps/*",
+                "/tmjcr/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Trusteer Routing"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}",
+                    "efxq-uat.pnc.com/"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "sfg_qa_efxq-uat.pnc.com_ha_gf0.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Set header to SFG host efxq-uat.pnc.com",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/pinaclefilexferstage",
+                    "/pinaclefilexferstage/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Path /pinaclefilexferstage"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}",
+                    "efxq.pnc.com"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "sfg_qa_efxq.pnc.com_ha_gf0.pnc-qa.com.akadns.net",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": false,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Set header to SFG host efxq.pnc.com",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/pinaclefilexfer",
+                    "/pinaclefilexfer/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Path /pinaclefilexfer"
+          }
+        ],
+        "comments": "SFG gateway only presents 1 IP address to active site.  \nNot using DCID cookie or WLB rule for single site.",
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "www.treasury-qa2.pnc.com",
+                "www.treasury-qa4.pnc.com",
+                "www.treasury.qa4.pncbank.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "SFG Gateway File Transfer"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "Setup reference error header",
+              "xml": "<edgeservices:modify-outgoing-response.add-error-reference-header>on</edgeservices:modify-outgoing-response.add-error-reference-header>\n<match:metadata-stage value=\"client-response client-done\">\n\t\t<match:response.header name=\"X-Reference-Error\">\n\t\t\t<assign:extract-value>\n\t\t\t\t<location>Response_Header</location>\n\t\t\t\t<location-id>X-Reference-Error</location-id>\n\t\t\t\t<variable-name>REFERENCE_NUMBER</variable-name>\n\t\t\t</assign:extract-value>\n\t\t</match:response.header>\n</match:metadata-stage>"
+            },
+            "uuid": "bb9a582b-883b-43d1-a611-55460dd0ada2"
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "Serve alternate from NetStorage (/maintenance/timeout/index.html)",
+                      "xml": "<forward:availability.fail-action2>\n  <status>on</status>\n  <type>serve-alternate</type>\n  <request-host>dfm-treasury-qa4.pnc.com</request-host>\n  <path>/maintenance/timeout/index.html?reference-number=%(REFERENCE_NUMBER)</path>\n</forward:availability.fail-action2>"
+                    },
+                    "uuid": "e4a8cac9-b917-4af3-bf28-d7181965b518"
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "originTimeout",
+                    "options": {
+                      "matchOperator": "ORIGIN_TIMED_OUT"
+                    }
+                  },
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "503",
+                        "504",
+                        "500",
+                        "502",
+                        "403"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "akam_failtest",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "timeout"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "Timeout Failover",
+                "uuid": "4d187f8d-503c-451f-badd-25fd4d2b2e5d"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "failAction",
+                    "options": {
+                      "actionType": "RECREATED_CO",
+                      "contentCustomPath": true,
+                      "contentHostname": "dfm-treasury-qa4.pnc.com",
+                      "contentPath": "/maintenance/outofservice/maintPage.htm",
+                      "enabled": true,
+                      "preserveQueryString": true
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "path",
+                    "options": {
+                      "matchCaseSensitive": false,
+                      "matchOperator": "MATCHES_ONE_OF",
+                      "normalize": false,
+                      "values": [
+                        "/idp/esec/login.ht",
+                        "/"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "originTimeout",
+                    "options": {
+                      "matchOperator": "ORIGIN_TIMED_OUT"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "TimeOut on Login Page"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "Serve alternate from NetStorage (/maintenance/outofservice/maintPage.html)",
+                      "xml": "<forward:availability.fail-action2>\n  <status>on</status>\n  <type>serve-alternate</type>\n  <request-host>dfm-treasury-qa4.pnc.com</request-host>\n  <path>/maintenance/outofservice/maintPage.html?reference-number=%(REFERENCE_NUMBER)</path>\n</forward:availability.fail-action2>"
+                    },
+                    "uuid": "44b4eeb3-c323-4873-b880-6b5894486fad"
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "509"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "akam_failtest",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "oos"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "OutOfService failover exclude 509",
+                "uuid": "9afe4e67-a62c-41e2-93be-81211f7e7461"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "Custom page for WAF deny errors (exclude Rate-Controls)",
+                      "xml": "<!-- Adding reference herror header -->\n\t<edgeservices:modify-outgoing-response.add-error-reference-header>on</edgeservices:modify-outgoing-response.add-error-reference-header>\n\t<!-- Fail-Action -->\n\t<match:metadata-stage value=\"client-response client-done\">\n\t\t<match:response.header name=\"X-Reference-Error\">\n\t\t\t<assign:extract-value>\n\t\t\t\t<location>Response_Header</location>\n\t\t\t\t<location-id>X-Reference-Error</location-id>\n\t\t\t\t<variable-name>Reference_NO</variable-name>\n\t\t\t</assign:extract-value>\n\t\t</match:response.header>\n\t\t<match:response.status value=\"403\" result=\"true\">\n\t\t\t<!-- Catch WAF denied errors -->\n\t\t\t<match:variable name=\"AK_FIREWALL_DENY_RULEID\" value=\"?*\" value-wildcard=\"on\">\n\n\t\t\t\t<!-- Exclude Rate Controls -->\n\t\t\t\t<match:regex string=\"%(AK_FIREWALL_DENY_RULEID)\" regex=\".*IPBLOCK-.*\" result=\"false\">\n\n\t\t\t\t\t<!-- WAF-denied error page -->\n\t\t\t\t\t<forward:availability.fail-action2>\n\t\t\t\t\t\t<status>on</status>\n\t\t\t\t\t\t<type>serve-alternate</type>\n\t\t\t\t\t\t<request-host>dfm-treasury-qa4.pnc.com</request-host>\n\t\t\t\t\t\t<path>/maintenance/error/access_denied.htm?reference-number=%(Reference_NO)</path>\n\t\t\t\t\t</forward:availability.fail-action2>\n\t\t\t\t</match:regex>\n\t\t\t</match:variable>\n\t\t</match:response.status>\n\t</match:metadata-stage>"
+                    },
+                    "uuid": "b072a50f-630e-460b-b1f6-52f422e52bcd"
+                  }
+                ],
+                "children": [],
+                "criteria": [],
+                "criteriaMustSatisfy": "any",
+                "name": "WAF denied page",
+                "uuid": "b858b353-c621-4f94-bf54-bb240c0f62f3"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "Serve alternate from NetStorage (/maintenance/outofservice/maintPage.html)",
+                      "xml": "<forward:availability.fail-action2>\n  <status>on</status>\n  <type>serve-alternate</type>\n  <request-host>dfm-treasury-qa4.pnc.com</request-host>\n  <path>/maintenance/outofservice/maintPage.html?reference-number=%(REFERENCE_NUMBER)</path>\n</forward:availability.fail-action2>"
+                    },
+                    "uuid": "81d5ef92-b5b0-4aba-b09d-be53e6442491"
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "500"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "hostname",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "dummy.pnc.com"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "path",
+                    "options": {
+                      "matchCaseSensitive": false,
+                      "matchOperator": "MATCHES_ONE_OF",
+                      "normalize": false,
+                      "values": [
+                        "/ux/auth/user/login"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Not Used",
+                "uuid": "048fe9f1-ac1c-40b3-8be7-efea5af75ee6"
+              },
+              {
+                "behaviors": [],
+                "children": [
+                  {
+                    "behaviors": [
+                      {
+                        "name": "setVariable",
+                        "options": {
+                          "transform": "NONE",
+                          "valueSource": "EXPRESSION",
+                          "variableName": "PMUSER_UX_MAINT_PAGE",
+                          "variableValue": "true"
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "criteria": [
+                      {
+                        "name": "requestCookie",
+                        "options": {
+                          "cookieName": "akam_failtest",
+                          "matchCaseSensitiveName": true,
+                          "matchCaseSensitiveValue": true,
+                          "matchOperator": "IS",
+                          "matchWildcardName": false,
+                          "matchWildcardValue": false,
+                          "value": "ux"
+                        }
+                      }
+                    ],
+                    "criteriaMustSatisfy": "all",
+                    "name": "UX OutOfService Test"
+                  },
+                  {
+                    "behaviors": [
+                      {
+                        "name": "setVariable",
+                        "options": {
+                          "transform": "NONE",
+                          "valueSource": "EXPRESSION",
+                          "variableName": "PMUSER_UX_MAINT_PAGE",
+                          "variableValue": "true"
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "criteria": [
+                      {
+                        "name": "matchResponseCode",
+                        "options": {
+                          "matchOperator": "IS_ONE_OF",
+                          "values": [
+                            "500",
+                            "503",
+                            "502"
+                          ]
+                        }
+                      },
+                      {
+                        "name": "originTimeout",
+                        "options": {
+                          "matchOperator": "ORIGIN_TIMED_OUT"
+                        }
+                      }
+                    ],
+                    "criteriaMustSatisfy": "any",
+                    "name": "UX OutOfService Trigger"
+                  },
+                  {
+                    "behaviors": [
+                      {
+                        "name": "failAction",
+                        "options": {
+                          "actionType": "RECREATED_CO",
+                          "contentCustomPath": true,
+                          "contentHostname": "dfm-treasury-qa4.pnc.com",
+                          "contentPath": "/maintenance/ux/maintenance.html",
+                          "enabled": true,
+                          "preserveQueryString": true
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "criteria": [
+                      {
+                        "name": "matchVariable",
+                        "options": {
+                          "matchCaseSensitive": true,
+                          "matchOperator": "IS_ONE_OF",
+                          "matchWildcard": false,
+                          "variableName": "PMUSER_UX_MAINT_PAGE",
+                          "variableValues": [
+                            "true"
+                          ]
+                        }
+                      }
+                    ],
+                    "criteriaMustSatisfy": "all",
+                    "name": "Serve UX OutOfService"
+                  }
+                ],
+                "criteria": [
+                  {
+                    "name": "hostname",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "www.treasury-qa2.pnc.com"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "path",
+                    "options": {
+                      "matchCaseSensitive": false,
+                      "matchOperator": "MATCHES_ONE_OF",
+                      "normalize": false,
+                      "values": [
+                        "/ux/auth/user/login"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "UX OutOfService failover"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "html",
+                    "htm",
+                    "ht"
+                  ]
+                }
+              },
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/",
+                    "/ux/auth/user/login"
+                  ]
+                }
+              },
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/html*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Human Page Failover",
+            "uuid": "cde9c51f-b317-4351-a283-6208a410f4ec"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "cacheKeyHostname": "ORIGIN_HOSTNAME",
+                  "compress": true,
+                  "customValidCnValues": [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                  ],
+                  "enableTrueClientIp": true,
+                  "forwardHostHeader": "REQUEST_HOST_HEADER",
+                  "hostname": "168.0.0.155",
+                  "http2Enabled": false,
+                  "httpPort": 80,
+                  "httpsPort": 443,
+                  "ipVersion": "IPV4",
+                  "minTlsVersion": "DYNAMIC",
+                  "originCertificate": "",
+                  "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                  "originSni": true,
+                  "originType": "CUSTOMER",
+                  "ports": "",
+                  "standardCertificateAuthorities": [
+                    "akamai-permissive"
+                  ],
+                  "tlsVersionTitle": "",
+                  "trueClientIpClientSetting": false,
+                  "trueClientIpHeader": "True-Client-IP",
+                  "useUniqueCacheKey": false,
+                  "verificationMode": "CUSTOM"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Bad forward connection for testing a time out.",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/idp/esec/login.ht",
+                    "/"
+                  ]
+                }
+              },
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "akam_failtest",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "login_timeout"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "TimeOut Login Page Test"
+          },
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_UX_MAINT_PAGE",
+                      "variableValue": "true"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "on /maintenance/ux/ path reset the ux variable, losing variable state on new forward request.",
+                "criteria": [
+                  {
+                    "name": "path",
+                    "options": {
+                      "matchCaseSensitive": false,
+                      "matchOperator": "MATCHES_ONE_OF",
+                      "normalize": false,
+                      "values": [
+                        "/maintenance/ux/*"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "ux/maintenance/ux/ forward path"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "netStorage": {
+                        "cpCode": 1616166,
+                        "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+                      },
+                      "originType": "NET_STORAGE",
+                      "useUniqueCacheKey": false
+                    }
+                  },
+                  {
+                    "name": "caching",
+                    "options": {
+                      "behavior": "MAX_AGE",
+                      "mustRevalidate": false,
+                      "ttl": "5m"
+                    }
+                  },
+                  {
+                    "name": "rewriteUrl",
+                    "options": {
+                      "behavior": "REPLACE",
+                      "keepQueryString": false,
+                      "match": "/maintenance/",
+                      "matchMultiple": true,
+                      "targetPath": "/www.treasury-qa.pncbank.com/maintenance/"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchCaseSensitive": true,
+                      "matchOperator": "IS_NOT_ONE_OF",
+                      "matchWildcard": false,
+                      "variableName": "PMUSER_UX_MAINT_PAGE",
+                      "variableValues": [
+                        "true"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Default Netstorage"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "netStorage": {
+                        "cpCode": 1616166,
+                        "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+                      },
+                      "originType": "NET_STORAGE",
+                      "useUniqueCacheKey": false
+                    }
+                  },
+                  {
+                    "name": "caching",
+                    "options": {
+                      "behavior": "MAX_AGE",
+                      "mustRevalidate": false,
+                      "ttl": "5m"
+                    }
+                  },
+                  {
+                    "name": "rewriteUrl",
+                    "options": {
+                      "behavior": "REPLACE",
+                      "keepQueryString": false,
+                      "match": "/maintenance/",
+                      "matchMultiple": true,
+                      "targetPath": "/Qa/wildcard.treasury-qa4.pnc.com/maintenance/"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchCaseSensitive": true,
+                      "matchOperator": "IS_ONE_OF",
+                      "matchWildcard": false,
+                      "variableName": "PMUSER_UX_MAINT_PAGE",
+                      "variableValues": [
+                        "true"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "ux Netstorage"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "advanced",
+                    "options": {
+                      "description": "Include Reference # in the error page",
+                      "xml": "<match:uri.query-string name-case=\"off\" name=\"reference-number\">\n<match:uri.ext value=\"html htm\">\n  <assign:extract-value>\n    <location>Query_String</location>\n    <location-id>reference-number</location-id>\n    <variable-name>REFERENCE_NUMBER</variable-name>\n  </assign:extract-value>\n  <assign:variable>\n    <name>REFERENCE_NUMBER</name>\n    <value>%(REFERENCE_NUMBER)</value>\n  </assign:variable>\n  <edgecomputing:processor>\n    <value>akamaizer</value>\n    <allow-akamaizer>on</allow-akamaizer>\n    <status>on</status>\n  </edgecomputing:processor>\n <edgecomputing:akamaizer.tag-filter>\n    <!-- Overwrite the basic incident number with the passed in parameter -->\n    <rule>/1234/$(REFERENCE_NUMBER)/</rule>\n    <scope>page</scope>\n    <flags>g</flags>\n    <onmatch>stop</onmatch>\n    <type>include</type>\n  </edgecomputing:akamaizer.tag-filter>\n</match:uri.ext>\n</match:uri.query-string>"
+                    },
+                    "uuid": "6f225689-4937-4d39-8795-65ce8db97d90"
+                  },
+                  {
+                    "name": "cacheError",
+                    "options": {
+                      "enabled": true,
+                      "preserveStale": true,
+                      "ttl": "30s"
+                    }
+                  },
+                  {
+                    "name": "cacheKeyQueryParams",
+                    "options": {
+                      "behavior": "IGNORE_ALL"
+                    }
+                  },
+                  {
+                    "name": "downstreamCache",
+                    "options": {
+                      "behavior": "BUST"
+                    }
+                  }
+                ],
+                "children": [
+                  {
+                    "behaviors": [
+                      {
+                        "name": "setVariable",
+                        "options": {
+                          "extractLocation": "QUERY_STRING",
+                          "queryParameterName": "reference-number",
+                          "transform": "URL_DECODE",
+                          "valueSource": "EXTRACT",
+                          "variableName": "PMUSER_REFERENCENUMBER"
+                        }
+                      }
+                    ],
+                    "children": [
+                      {
+                        "behaviors": [
+                          {
+                            "name": "setVariable",
+                            "options": {
+                              "transform": "NONE",
+                              "valueSource": "EXPRESSION",
+                              "variableName": "PMUSER_REFNUMMATCH",
+                              "variableValue": "true"
+                            }
+                          }
+                        ],
+                        "children": [],
+                        "criteria": [
+                          {
+                            "name": "regularExpression",
+                            "options": {
+                              "caseSensitive": true,
+                              "matchString": "{{user.PMUSER_REFERENCENUMBER}}",
+                              "regex": "^[a-f0-9\\.]{17,31}$"
+                            }
+                          },
+                          {
+                            "name": "matchVariable",
+                            "options": {
+                              "matchOperator": "IS_EMPTY",
+                              "variableName": "PMUSER_REFERENCENUMBER"
+                            }
+                          }
+                        ],
+                        "criteriaMustSatisfy": "any",
+                        "name": "Check Input"
+                      },
+                      {
+                        "behaviors": [
+                          {
+                            "name": "denyAccess",
+                            "options": {
+                              "enabled": true,
+                              "reason": "default-deny-bad-reference-number"
+                            }
+                          }
+                        ],
+                        "children": [],
+                        "criteria": [
+                          {
+                            "name": "matchVariable",
+                            "options": {
+                              "matchCaseSensitive": true,
+                              "matchOperator": "IS_ONE_OF",
+                              "matchWildcard": false,
+                              "variableName": "PMUSER_REFNUMMATCH",
+                              "variableValues": [
+                                "false"
+                              ]
+                            }
+                          }
+                        ],
+                        "criteriaMustSatisfy": "all",
+                        "name": "Block if false"
+                      }
+                    ],
+                    "criteria": [
+                      {
+                        "name": "path",
+                        "options": {
+                          "matchCaseSensitive": false,
+                          "matchOperator": "MATCHES_ONE_OF",
+                          "normalize": false,
+                          "values": [
+                            "/maintenance/error/access_denied.htm",
+                            "/maintenance/outofservice/maintPage.html",
+                            "/maintenance/timeout/index.html"
+                          ]
+                        }
+                      }
+                    ],
+                    "criteriaMustSatisfy": "all",
+                    "name": "Reference Number Input Validation"
+                  },
+                  {
+                    "behaviors": [
+                      {
+                        "name": "customBehavior",
+                        "options": {
+                          "behaviorId": "cbe_196766152"
+                        }
+                      }
+                    ],
+                    "children": [],
+                    "criteria": [
+                      {
+                        "name": "requestMethod",
+                        "options": {
+                          "matchOperator": "IS",
+                          "value": "POST"
+                        }
+                      }
+                    ],
+                    "criteriaMustSatisfy": "all",
+                    "name": "POST to GET"
+                  }
+                ],
+                "criteria": [],
+                "criteriaMustSatisfy": "any",
+                "name": "Serve /maintenance from NetStorage",
+                "uuid": "64891725-b92c-47c0-990a-a9b5c749885b"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "dfm-treasury-qa4.pnc.com"
+                  ]
+                }
+              },
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/maintenance/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "NetStorage Select",
+            "uuid": "5bd071e3-5c27-4868-a781-e79d6e0604c4"
+          }
+        ],
+        "comments": "Added path exclusion for API interface to not get the 200 OK human readable page.",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/HCACL/api/documentStatusCheck",
+                "/HCACL/api/documentStatusCheck/*",
+                "/ux/services/*",
+                "/demoux/services/*",
+                "/glassbox/*",
+                "/thickclient/*",
+                "/scan/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Site Failover",
+        "uuid": "b9ef9c75-533c-408b-9317-b1a95e8d72ca"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "allowPut",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestMethod",
+            "options": {
+              "matchOperator": "IS",
+              "value": "PUT"
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/ux/*",
+                "/demoux/*",
+                "/ccd-web/*",
+                "/pps-web/*",
+                "/ipp/*",
+                "/pinacle/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Allow Put Methods"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "allowDelete",
+            "options": {
+              "allowBody": false,
+              "enabled": true
+            }
+          },
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "allowDelete",
+                "options": {
+                  "allowBody": true,
+                  "enabled": true
+                }
+              },
+              {
+                "name": "allHttpInCacheHierarchy",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/ux/services/payees",
+                    "/ux/services/payments",
+                    "/ux/services/mypayees",
+                    "/ux/services/payments/reject",
+                    "/pinacle/apx/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Allow Delete Body"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "requestMethod",
+            "options": {
+              "matchOperator": "IS",
+              "value": "HTTP_DELETE"
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/ux/*",
+                "/demoux/*",
+                "/ccd-web/*",
+                "/ipp/*",
+                "/pinacle/apx/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Allow Delete Methods"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1616166,
+                "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "5m"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/www.treasury.pncbank.com/browser_warning/pinacle/*",
+                "/www.treasury-qa.pncbank.com/browser_warning/tls1_0/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "request for /www.treasury.pncbank.com/browser_warning/PINACLE/*"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1616166,
+                "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "7d"
+            }
+          },
+          {
+            "name": "cacheKeyQueryParams",
+            "options": {
+              "behavior": "IGNORE_ALL"
+            }
+          },
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "ADD",
+              "customHeaderName": "X-Robots-Tag",
+              "headerValue": "noindex, nofollow",
+              "standardAddHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "PREPEND",
+                  "keepQueryString": false,
+                  "targetPathPrepend": "/www.treasury-qa.pncbank.com_rnd/"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa1.pnc.com",
+                    "www.treasury-qa3.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "QA1-QA3 Netstorage folder"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "PREPEND",
+                  "keepQueryString": false,
+                  "targetPathPrepend": "/www.treasury-qa.pncbank.com_preprod/"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa2.pnc.com",
+                    "www.treasury-qa4.pnc.com",
+                    "www.treasury.qa4.pncbank.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "QA2-QA4 Netstorage folder"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "denyAccess",
+                "options": {
+                  "enabled": false,
+                  "reason": "undesired-referer"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "matchAdvanced",
+                "options": {
+                  "closeXml": "</match:request.header>",
+                  "description": "Verify Referer header",
+                  "openXml": "<match:request.header value=\"https://%(AK_HOSTHEADER)/*\" result=\"false\" name=\"Referer\" value-case=\"off\" value-wildcard=\"on\" name-wildcard=\"off\" >"
+                },
+                "uuid": "9e7cfe9a-c876-4b40-815d-ad72d3f984af"
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Only Allow Specific Referrer",
+            "uuid": "8ca3fdb7-9b75-4792-b12e-10c1a7882540"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "www.treasury-qa1.pnc.com",
+                "www.treasury-qa4.pnc.com",
+                "www.treasury-qa2.pnc.com",
+                "www.treasury-qa3.pnc.com",
+                "www.treasury.qa4.pncbank.com"
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/content/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Serve paths from Netstorage",
+        "uuid": "30ea68ce-821f-4019-9b9e-0d2337ef7740"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "visitorPrioritization",
+                "options": {
+                  "allowedUserCookieEnabled": false,
+                  "allowedUserCookieManagementTitle": "",
+                  "cloudletPolicy": {
+                    "id": 207181,
+                    "name": "pwo_qa_web_treasury_qa1"
+                  },
+                  "enabled": true,
+                  "userIdentificationByCookie": false,
+                  "userIdentificationByHeaders": false,
+                  "userIdentificationByIp": false,
+                  "userIdentificationByParams": false,
+                  "userIdentificationTitle": "",
+                  "waitingRoomCacheTtl": 5,
+                  "waitingRoomCookieAdvanced": false,
+                  "waitingRoomCookieDuration": 120,
+                  "waitingRoomCookieEnabled": true,
+                  "waitingRoomCookieLabel": "pwoqa1web",
+                  "waitingRoomCookieManagementTitle": "",
+                  "waitingRoomDirectory": "/QA/www.treasury-qa1.pnc.com",
+                  "waitingRoomManagementTitle": "",
+                  "waitingRoomNetStorage": {
+                    "cpCode": 1616166,
+                    "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+                  },
+                  "waitingRoomStatusCode": 429,
+                  "waitingRoomUseCpCode": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa1.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "VP - www.treasury-qa1.pnc.com"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "visitorPrioritization",
+                "options": {
+                  "allowedUserCookieEnabled": false,
+                  "allowedUserCookieManagementTitle": "",
+                  "cloudletPolicy": {
+                    "id": 207183,
+                    "name": "pwo_qa_web_treasury_qa2"
+                  },
+                  "enabled": true,
+                  "userIdentificationByCookie": false,
+                  "userIdentificationByHeaders": false,
+                  "userIdentificationByIp": false,
+                  "userIdentificationByParams": false,
+                  "userIdentificationTitle": "",
+                  "waitingRoomCacheTtl": 5,
+                  "waitingRoomCookieAdvanced": false,
+                  "waitingRoomCookieDuration": 120,
+                  "waitingRoomCookieEnabled": true,
+                  "waitingRoomCookieLabel": "pwoqa2web",
+                  "waitingRoomCookieManagementTitle": "",
+                  "waitingRoomDirectory": "/QA/www.treasury-qa2.pnc.com",
+                  "waitingRoomManagementTitle": "",
+                  "waitingRoomNetStorage": {
+                    "cpCode": 1616166,
+                    "downloadDomainName": "pnc-pwo-qa.download.akamai.com"
+                  },
+                  "waitingRoomStatusCode": 429,
+                  "waitingRoomUseCpCode": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "hostname",
+                "options": {
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "www.treasury-qa2.pnc.com"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "VP - www.treasury-qa2.pnc.com"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/idp/esec/login.ht"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "VP - Waiting Room"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "Override LMA for edge-edge",
+              "xml": "<edgeservices:lma.edge-edge>on</edgeservices:lma.edge-edge>"
+            },
+            "uuid": "900d37ec-55e8-4e05-b8cc-5aa4eb977a05"
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "cgi",
+                "css",
+                "js",
+                "ht",
+                "jsp",
+                "EMPTY_STRING"
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/",
+                "/*/"
+              ]
+            }
+          },
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "dummy.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Content Compression Override",
+        "uuid": "217af4af-56cf-46d7-b12f-e96fce6c005e"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "DELETE",
+              "standardDeleteHeaderName": "PRAGMA"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "matchAdvanced",
+            "options": {
+              "closeXml": "</match:request.type>",
+              "description": "",
+              "openXml": "<match:request.type value=\"CLIENT_REQ\">"
+            },
+            "uuid": "f79ab43e-79cb-4732-bdf2-7b5a49f54d8b"
+          },
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "css",
+                "js"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Remove Pragma for css js",
+        "uuid": "f3138077-5115-44ed-84ab-3062598dc009"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "Vary",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "gzipResponse",
+            "options": {
+              "behavior": "NEVER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "matchAdvanced",
+            "options": {
+              "closeXml": "</match:request.type>",
+              "description": "",
+              "openXml": "<match:request.type value=\"CLIENT_REQ\">"
+            },
+            "uuid": "2957e20e-16e6-40bb-9ef7-1f8278b53833"
+          },
+          {
+            "name": "contentType",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcard": true,
+              "values": [
+                "application/*",
+                "text/xml*"
+              ]
+            }
+          },
+          {
+            "name": "contentType",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_NOT_ONE_OF",
+              "matchWildcard": true,
+              "values": [
+                "application/x-javascript*"
+              ]
+            }
+          },
+          {
+            "name": "userAgent",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcard": true,
+              "values": [
+                "*MSIE*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "MSIE: Remove Vary",
+        "uuid": "c29f98ec-e0ef-44db-8542-7b847fd393fd"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "",
+              "xml": "<cache:downstream-ttl>\n  <cache-bust-exception>\n  <status>on</status>\n  <content-type>image/ text/html none message/ application/x-javascript text/css</content-type>\n  </cache-bust-exception>\n</cache:downstream-ttl>"
+            },
+            "uuid": "258e82ec-ab93-41e1-bbac-cbcd4cd42036"
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestProtocol",
+            "options": {
+              "value": "HTTPS"
+            }
+          },
+          {
+            "name": "userAgent",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcard": true,
+              "values": [
+                "*MSIE*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "MSIE: Cache Bust Exceptions",
+        "uuid": "3dae0a9c-8221-4631-8e6e-087691f48a68"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "pqcClientToEdge",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Post Quantum Cryptography"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Added forward request header X-AKAMAI set to true, to indicate to origin the request came from Akamai, and include TLS protocol version and cipher string used when client connects to Akamai Edge server.",
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingResponseHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "Server",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Remove Server: from outgoing response"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyIncomingRequestHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "CLIENT_IP",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "CLIENT_IP",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "CLIENT_IP"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "ACL deny if IP is not in \"PNC Rate Control Whitelist\" Network List",
+              "xml": "\t<match:request.type value=\"CLIENT_REQ\">\n\t\t<match:client.ip value=\"127.0.0.1 ::1\" result=\"false\">\n\t\t\t<match:request.method value=\"AKAMAI_TRANSLATE\" result=\"false\">\n\n\t\t\t\t<!-- If connecting IP is not in the Whitelist below, then deny access -->\n\t\t\t\t<match:client.ip2 check-ips=\"connecting\" list-names=\"NL_11223_PNCGEOBLACKLIST\" result=\"false\">\n\t\t\t\t\t<auth:acl.deny>access-denied</auth:acl.deny>\n\t\t\t\t</match:client.ip2>\n\n\t\t\t</match:request.method>\n\t\t</match:client.ip>\n\t</match:request.type>"
+            },
+            "templateUuid": "1795b544-039f-48e3-b52d-4fd48efce3de",
+            "uuid": "18191216-d55a-4899-ac3e-49aed220c5cb"
+          }
+        ],
+        "children": [],
+        "comments": "Whitelisting \"PNC Rate Control Whitelist\" Network List, and a few Akamai test IPs:\n23.79.238.10 - Cambridge VPN\n72.246.199.10 - San Mateo VPN\n23.79.232.10 - Costa Rica VPN\n88.221.208.10 - Munich VPN\n23.79.238.29 - Cracker\n80.67.64.10 - ACT\n",
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "dummy.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Delete CL - IP ACL Whitelist",
+        "templateLink": "/platformtoolkit/service/ruletemplate/36496317/1?accountId=1-HTO8D&gid=74017&ck=16.5.7",
+        "uuid": "6ba26421-b902-4671-9189-6a49c5e019c3"
+      }
+    ],
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "uuid": "default",
+    "variables": [
+      {
+        "description": "Used to set DCID2 cookie based on IP/",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "Reference Number for input inspection",
+        "hidden": false,
+        "name": "PMUSER_REFERENCENUMBER",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "Reference Number valid boolean",
+        "hidden": false,
+        "name": "PMUSER_REFNUMMATCH",
+        "sensitive": false,
+        "value": "false"
+      },
+      {
+        "description": "",
+        "hidden": false,
+        "name": "PMUSER_TLS",
+        "sensitive": false,
+        "value": "0"
+      },
+      {
+        "description": "set to true to serve UX maint Page",
+        "hidden": false,
+        "name": "PMUSER_UX_MAINT_PAGE",
+        "sensitive": false,
+        "value": "false"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "<strong> Important </strong>: Real User Monitoring reports are no longer available. You can continue to use RUM for Adaptive Acceleration, but we <strong>recommend switching to mPulse</strong>.",
+      "errorLocation": "#/rules/behaviors/7",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/generic_behavior_issue.rum_eol"
+    },
+    {
+      "detail": "Enabling cookie logging can lead to instances of PII or other PCI data being saved to logs in plain text. We do not recommend saving all cookies, however you may still add selected cookies you determine to be safe to save.",
+      "errorLocation": "#/rules/behaviors/9",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.cookies_logging_not_recommended"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/behaviors/21",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "If you enable Breadcrumbs, response headers delivered during a request will increase in size. If the overall size of these response headers exceeds 8 KB, an edge server will return an HTTP 502 status code. To avoid this, minimize additional data in your response headers to keep them well under this 8 KB maximum size.",
+      "errorLocation": "#/rules/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/generic_behavior_issue.enable_breadcrumbs_response_header_warning"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/3/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/4/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "`Prefetchable Objects` requires Prefetch Objects to set a base, container, or page for the container pages.",
+      "errorLocation": "#/rules/children/10/behaviors/1",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/14/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/14/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/14/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/14/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/14/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/14/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/0/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/0/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/1/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/1/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/1/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/1/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/1/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/2/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/2/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/2/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/2/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/2/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/3/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/3/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/3/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/3/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/3/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/4/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/4/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/4/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/15/children/4/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/15/children/4/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/16/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/17/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/17/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "Using `Set Variable` within a match on response information, such as origin response code, requires a thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution. If you are unsure about how this will affect your property, contact your Akamai Technical representative and test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/18/children/0/children/5/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "Using `Set Variable` within a match on response information, such as origin response code, requires a thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution. If you are unsure about how this will affect your property, contact your Akamai Technical representative and test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/18/children/0/children/5/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "Using `Set Variable` within a match on response information, such as origin response code, requires a thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution. If you are unsure about how this will affect your property, contact your Akamai Technical representative and test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/18/children/0/children/5/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "Using `Set Variable` within a match on response information, such as origin response code, requires a thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution. If you are unsure about how this will affect your property, contact your Akamai Technical representative and test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/18/children/0/children/5/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/18/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "Using an IP address for the `Origin Server` is not recommended. IP addresses may be changed or reassigned without notice which can severely impact your property or cause a DoS. Please use a properly formatted hostname instead.",
+      "errorLocation": "#/rules/children/18/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ip_address_origin"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/18/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "For best performance when using NetStorage `Origin Server`, use a `Caching` max-age over 10 minutes. If you require a max-age below 5 minutes, contact your Akamai representative.",
+      "errorLocation": "#/rules/children/18/children/2/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_features"
+    },
+    {
+      "detail": "For best performance when using NetStorage `Origin Server`, use a `Caching` max-age over 10 minutes. If you require a max-age below 5 minutes, contact your Akamai representative.",
+      "errorLocation": "#/rules/children/18/children/2/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_features"
+    },
+    {
+      "detail": "Matching on `Regex` can have a performance impact.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/18/children/2/children/3/children/0/children/0/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "For best performance when using NetStorage `Origin Server`, use a `Caching` max-age over 10 minutes. If you require a max-age below 5 minutes, contact your Akamai representative.",
+      "errorLocation": "#/rules/children/21/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_features"
+    },
+    {
+      "detail": "For NetStorage `Origin Server`, Cache Key Query Parameters needs to be set to IGNORE_ALL. NetStorage doesn't honor query strings, so it should be set to avoid duplicate cache keys for the same object.",
+      "errorLocation": "#/rules/children/21/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "To use `Post Quantum Cryptography Client to Edge`, your Client certificate needs to support transport layer security (TLS) version 1.3.",
+      "errorLocation": "#/rules/children/28/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.tls_1_3_required"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/29/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "One or more Persistent Connections: Edge to Origin behaviors may not work as expected due to Advanced behaviors or Advanced Override matching expression //network:pconn.forward. Consult your account representative or see <a href=\"/dl/property-manager/property-manager-help/csh_lookup.html?id=PM_0119\" target=\"_blank\">Advanced</a> for more information.",
+      "errorLocation": "#/rules",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/conflicting_xml"
+    },
+    {
+      "detail": "One or more Downstream Cacheability behaviors may not work as expected due to Advanced behaviors or Advanced Override matching expression //cache:downstream-ttl. Consult your account representative or see <a href=\"/dl/property-manager/property-manager-help/csh_lookup.html?id=PM_0119\" target=\"_blank\">Advanced</a> for more information.",
+      "errorLocation": "#/rules",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/conflicting_xml"
+    },
+    {
+      "detail": "One or more Site Failover behaviors may not work as expected due to Advanced behaviors or Advanced Override matching expression //forward:availability.fail-action2. Consult your account representative or see <a href=\"/dl/property-manager/property-manager-help/csh_lookup.html?id=PM_0119\" target=\"_blank\">Advanced</a> for more information.",
+      "errorLocation": "#/rules",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/conflicting_xml"
+    },
+    {
+      "detail": "One or more Control Access behaviors may not work as expected due to Advanced behaviors or Advanced Override matching expression //auth:acl.deny. Consult your account representative or see <a href=\"/dl/property-manager/property-manager-help/csh_lookup.html?id=PM_0119\" target=\"_blank\">Advanced</a> for more information.",
+      "errorLocation": "#/rules",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/conflicting_xml"
+    },
+    {
+      "detail": "This property contains <strong>advanced override metadata</strong>. This will potentially override any of the rule configurations that have been set above.",
+      "errorLocation": "#/rules",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/advanced_override_metadata_enabled"
+    }
+  ]
+}

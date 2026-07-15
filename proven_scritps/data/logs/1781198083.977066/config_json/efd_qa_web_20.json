@@ -1,0 +1,1370 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Modifying SRMap to PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "errors": [
+    {
+      "detail": "`Origin Server`: The NetStorage Account (<strong>pnc-efd-qa.download.akamai.com</strong>) cannot be used with this property because the NetStorage Account is not associated with this property's group. Please contact your Account Administrator to resolve this.",
+      "errorLocation": "#/rules/children/5/behaviors/0/options/netStorage",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/generic_behavior_issue.netstorage_group_not_available"
+    },
+    {
+      "detail": "`Visitor Prioritization Cloudlet`: The NetStorage Account (<strong>pnc-efd-qa.download.akamai.com</strong>) cannot be used with this property because the NetStorage Account is not associated with this property's group. Please contact your Account Administrator to resolve this.",
+      "errorLocation": "#/rules/children/7/behaviors/0/options/waitingRoomNetStorage",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/generic_behavior_issue.netstorage_group_not_available"
+    }
+  ],
+  "etag": "830b4fe0896d1efe3e71e80e1226c8501b310699",
+  "groupId": "grp_249473",
+  "propertyId": "prp_609849",
+  "propertyName": "efd_qa_web",
+  "propertyVersion": 20,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "equipmentfinance-qa.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "efd_equipmentfinance-qa_wlb_gfb.pnc-qa.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "cpCodeLimits": {
+              "currentCapacity": 367,
+              "limit": 750,
+              "limitType": "account"
+            },
+            "createdDate": 1585771215000,
+            "description": "equipmentfinance-qa.pnc.com",
+            "id": 951721,
+            "name": "equipmentfinance-qa.pnc.com",
+            "products": [
+              "Fresca"
+            ]
+          }
+        }
+      },
+      {
+        "name": "allowPost",
+        "options": {
+          "allowWithoutContentLength": false,
+          "enabled": true
+        }
+      },
+      {
+        "name": "persistentConnection",
+        "options": {
+          "enabled": true,
+          "timeout": "299s"
+        },
+        "uuid": "12db174f-60fb-49af-b472-04a79e7e48ee"
+      },
+      {
+        "name": "siteShield",
+        "options": {
+          "ssmap": {
+            "hasMixedHosts": false,
+            "name": "Site Shield Map - QA Contract (s3908.akamaiedge.net)",
+            "src": "FALLBACK",
+            "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+            "value": "s3908.akamaiedge.net"
+          }
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "enhancedAkamaiProtocol",
+            "options": {
+              "display": ""
+            }
+          },
+          {
+            "name": "http2",
+            "options": {
+              "enabled": ""
+            }
+          },
+          {
+            "name": "allowTransferEncoding",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "removeVary",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "sureRoute",
+            "options": {
+              "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+              "enableCustomKey": false,
+              "enabled": true,
+              "forceSslForward": false,
+              "raceStatTtl": "30m",
+              "srDownloadLinkTitle": "",
+              "testObjectUrl": "/akamai/sureroute-test-object.html",
+              "toHostStatus": "INCOMING_HH",
+              "type": "CUSTOM_MAP"
+            }
+          },
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "httpStrictTransportSecurity",
+            "options": {
+              "enable": true,
+              "includeSubDomains": false,
+              "maxAge": "SIX_MONTHS",
+              "preload": false,
+              "redirect": true,
+              "redirectStatusCode": 301
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ALWAYS"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Compresses content to improve performance of clients with slow connections. Applies Last Mile Acceleration to requests when the returned object supports gzip compression.",
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/*",
+                    "application/javascript",
+                    "application/x-javascript",
+                    "application/x-javascript*",
+                    "application/json",
+                    "application/x-json",
+                    "application/*+json",
+                    "application/*+xml",
+                    "application/text",
+                    "application/vnd.microsoft.icon",
+                    "application/vnd-ms-fontobject",
+                    "application/x-font-ttf",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/xmlfont/eot",
+                    "application/xml",
+                    "font/opentype",
+                    "font/otf",
+                    "font/eot",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible Objects"
+          }
+        ],
+        "comments": "Improves the performance of delivering objects to end users. Behaviors in this rule are applied to all requests as appropriate.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "LESSER",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "1d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for CSS and JavaScript objects that are cached on the edge server. Because these object types are dynamic, the TTL is brief.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "css",
+                    "js"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "CSS and JavaScript"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "7d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for images, music, and similar objects that are cached on the edge server. Because these object types are static, the TTL is long.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "aif",
+                    "aiff",
+                    "au",
+                    "avi",
+                    "bin",
+                    "bmp",
+                    "cab",
+                    "carb",
+                    "cct",
+                    "cdf",
+                    "class",
+                    "doc",
+                    "dcr",
+                    "dtd",
+                    "exe",
+                    "flv",
+                    "gcf",
+                    "gff",
+                    "gif",
+                    "grv",
+                    "hdml",
+                    "hqx",
+                    "ico",
+                    "ini",
+                    "jpeg",
+                    "jpg",
+                    "mov",
+                    "mp3",
+                    "nc",
+                    "pct",
+                    "pdf",
+                    "png",
+                    "ppc",
+                    "pws",
+                    "swa",
+                    "swf",
+                    "txt",
+                    "vbs",
+                    "w32",
+                    "wav",
+                    "wbmp",
+                    "wml",
+                    "wmlc",
+                    "wmls",
+                    "wmlsc",
+                    "xsd",
+                    "zip",
+                    "pict",
+                    "tif",
+                    "tiff",
+                    "mid",
+                    "midi",
+                    "ttf",
+                    "eot",
+                    "woff",
+                    "woff2",
+                    "otf",
+                    "svg",
+                    "svgz",
+                    "webp",
+                    "jxr",
+                    "jar",
+                    "jp2"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Static Objects"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "TUNNEL_ORIGIN"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default downstream caching behavior for uncacheable object types. Instructs the edge server to pass Cache-Control and/or Expire headers from the origin to the client.",
+            "criteria": [
+              {
+                "name": "cacheability",
+                "options": {
+                  "matchOperator": "IS_NOT",
+                  "value": "CACHEABLE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Uncacheable Responses"
+          }
+        ],
+        "comments": "Controls caching, which offloads traffic away from the origin. Most objects types are not cached. However, the child rules override this behavior for certain subsets of requests.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Offload"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "equipmentfinance-qa.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "efd_equipmentfinance-qa_wlb_gfb.pnc-qa.com.akadns.net",
+              "http2Enabled": false,
+              "httpPort": 80,
+              "httpsPort": 443,
+              "ipVersion": "IPV4",
+              "minTlsVersion": "DYNAMIC",
+              "originCertificate": "",
+              "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive"
+              ],
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": null,
+                "createdDate": 1585771215000,
+                "description": "equipmentfinance-qa.pnc.com",
+                "id": 951721,
+                "name": "equipmentfinance-qa.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "cookieName": "DCID",
+                  "extractLocation": "COOKIE",
+                  "transform": "NONE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_DCID"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "extractLocation": "QUERY_STRING",
+                      "queryParameterName": "DCID",
+                      "transform": "NONE",
+                      "valueSource": "EXTRACT",
+                      "variableName": "PMUSER_DCID"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "queryStringParameter",
+                    "options": {
+                      "matchCaseSensitiveName": true,
+                      "matchOperator": "EXISTS",
+                      "matchWildcardName": false,
+                      "parameterName": "DCID"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Query-string override"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "equipmentfinance-qa.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "efd_equipmentfinance-qa_ha_gf0.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": false,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "GF0"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "GF0"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "transform": "NONE",
+                  "valueSource": "EXPRESSION",
+                  "variableName": "PMUSER_DCID_TABLE",
+                  "variableValue": "161.150.124.67=GF0"
+                }
+              },
+              {
+                "name": "customBehavior",
+                "options": {
+                  "behaviorId": "cbe_114685786"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence Cookie"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "paycheckprotectionprogram-qa.pnc.com",
+                "equipmentfinance-qa.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "equipmentfinance-qa.pnc.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "equipmentfinance2-qa.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "efd_equipmentfinance2-qa_wlb_gfb.pnc-qa.com.akadns.net",
+              "http2Enabled": false,
+              "httpPort": 80,
+              "httpsPort": 443,
+              "ipVersion": "IPV4",
+              "minTlsVersion": "DYNAMIC",
+              "originCertificate": "",
+              "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive"
+              ],
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": {
+                  "currentCapacity": 366,
+                  "limit": 750,
+                  "limitType": "account"
+                },
+                "createdDate": 1585775194000,
+                "description": "equipmentfinance2-qa.pnc.com",
+                "id": 951746,
+                "name": "equipmentfinance2-qa.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "cookieName": "DCID",
+                  "extractLocation": "COOKIE",
+                  "transform": "NONE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_DCID"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "extractLocation": "QUERY_STRING",
+                      "queryParameterName": "DCID",
+                      "transform": "NONE",
+                      "valueSource": "EXTRACT",
+                      "variableName": "PMUSER_DCID"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "queryStringParameter",
+                    "options": {
+                      "matchCaseSensitiveName": true,
+                      "matchOperator": "EXISTS",
+                      "matchWildcardName": false,
+                      "parameterName": "DCID"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Query-string override"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "equipmentfinance2-qa.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "efd_equipmentfinance2-qa_ha_gf0.pnc-qa.com.akadns.net",
+                      "http2Enabled": false,
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "ipVersion": "IPV4",
+                      "minTlsVersion": "DYNAMIC",
+                      "originCertificate": "",
+                      "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+                      "originSni": false,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive"
+                      ],
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "GF0"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "GF0"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "transform": "NONE",
+                  "valueSource": "EXPRESSION",
+                  "variableName": "PMUSER_DCID_TABLE",
+                  "variableValue": "161.150.124.70=GF0"
+                }
+              },
+              {
+                "name": "customBehavior",
+                "options": {
+                  "behaviorId": "cbe_114685786"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Session Persistence Cookie"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "paycheckprotectionprogram2-qa.pnc.com",
+                "equipmentfinance2-qa.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "paycheckprotectionprogram2-qa.pnc.com"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "breakConnection",
+                    "options": {
+                      "enabled": true
+                    }
+                  },
+                  {
+                    "name": "caching",
+                    "options": {
+                      "behavior": "BYPASS_CACHE"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "akam_failtest",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "timeout"
+                    }
+                  },
+                  {
+                    "name": "hostname",
+                    "options": {
+                      "matchOperator": "IS_NOT_ONE_OF",
+                      "values": [
+                        "dfm-equipmentfinance-qa.pnc.com"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "path",
+                    "options": {
+                      "matchCaseSensitive": false,
+                      "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                      "normalize": false,
+                      "values": [
+                        "/maintenance/*"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Simulate Timeout"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "failAction",
+                    "options": {
+                      "actionType": "RECREATED_CO",
+                      "contentCustomPath": true,
+                      "contentHostname": "{{builtin.AK_HOST}}",
+                      "contentPath": "/maintenance/timeout/index.html",
+                      "enabled": true,
+                      "preserveQueryString": false
+                    }
+                  },
+                  {
+                    "name": "downstreamCache",
+                    "options": {
+                      "behavior": "BUST"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "originTimeout",
+                    "options": {
+                      "matchOperator": "ORIGIN_TIMED_OUT"
+                    }
+                  },
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "500",
+                        "503",
+                        "504"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "Timeout failover"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "failAction",
+                    "options": {
+                      "actionType": "RECREATED_CO",
+                      "contentCustomPath": true,
+                      "contentHostname": "{{builtin.AK_HOST}}",
+                      "contentPath": "/maintenance/outofservice/maintPage.html",
+                      "enabled": true,
+                      "preserveQueryString": false
+                    }
+                  },
+                  {
+                    "name": "downstreamCache",
+                    "options": {
+                      "behavior": "BUST"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "509"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "akam_failtest",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "oos"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "OutOfService failover"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "htm",
+                    "html"
+                  ]
+                }
+              },
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/",
+                    "/*/",
+                    "/*/*/",
+                    "/*/*/*/"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Path Exclusion"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "requestCookie",
+            "options": {
+              "cookieName": "akam_failtest",
+              "matchCaseSensitiveName": true,
+              "matchCaseSensitiveValue": true,
+              "matchOperator": "IS_NOT",
+              "matchWildcardName": false,
+              "matchWildcardValue": false,
+              "value": "skip"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Site Failover"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1616148,
+                "downloadDomainName": "pnc-efd-qa.download.akamai.com",
+                "g2oToken": null
+              },
+              "originType": "NET_STORAGE"
+            }
+          },
+          {
+            "name": "rewriteUrl",
+            "options": {
+              "behavior": "REPLACE",
+              "keepQueryString": false,
+              "match": "/maintenance/",
+              "matchMultiple": true,
+              "targetPath": "/QA/equipmentfinance-qa.pnc.com/maintenance/"
+            }
+          },
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "10m"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "30s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "behavior": "BUST"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "customBehavior",
+                "options": {
+                  "behaviorId": "cbe_196766152"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "POST"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "POST to GET"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/maintenance/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Serve Maintenance Page from Netstorage"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "visitorPrioritization",
+            "options": {
+              "allowedUserCookieEnabled": false,
+              "allowedUserCookieManagementTitle": "",
+              "cloudletPolicy": {
+                "id": 155269,
+                "name": "efd_qa_web"
+              },
+              "enabled": true,
+              "userIdentificationByCookie": false,
+              "userIdentificationByHeaders": false,
+              "userIdentificationByIp": false,
+              "userIdentificationByParams": false,
+              "userIdentificationTitle": "",
+              "waitingRoomCacheTtl": 5,
+              "waitingRoomCookieAdvanced": false,
+              "waitingRoomCookieDuration": 120,
+              "waitingRoomCookieEnabled": true,
+              "waitingRoomCookieLabel": "efdqaweb",
+              "waitingRoomCookieManagementTitle": "",
+              "waitingRoomDirectory": "/paycheckprotectionprogram-qa.pnc.com",
+              "waitingRoomManagementTitle": "",
+              "waitingRoomNetStorage": {
+                "cpCode": 1616148,
+                "downloadDomainName": "pnc-efd-qa.download.akamai.com",
+                "g2oToken": null
+              },
+              "waitingRoomStatusCode": 429,
+              "waitingRoomUseCpCode": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "customBehavior",
+                "options": {
+                  "behaviorId": "cbe_181887221"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "POST"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "POST to GET"
+          }
+        ],
+        "comments": "Allow Maintenance pages through VP since from NetStorage\nHaving cookie of akam_failtest while VP is turned on allows PNC to test site while not available to customer.",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/sbacli/selfserve",
+                "/sbacli/assisted"
+              ]
+            }
+          },
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "paycheckprotectionprogram2-qa.pnc.com"
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/maintenance/*"
+              ]
+            }
+          },
+          {
+            "name": "requestCookie",
+            "options": {
+              "cookieName": "akam_failtest",
+              "matchCaseSensitiveName": true,
+              "matchOperator": "DOES_NOT_EXIST",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Visitor Prioritization"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      }
+    ],
+    "comments": "The behaviors in the Default Rule apply to all requests for the property hostname(s) unless another rule overrides the Default Rule settings.",
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "uuid": "default",
+    "variables": [
+      {
+        "description": "",
+        "hidden": false,
+        "name": "PMUSER_DCID",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "mPulse",
+        "hidden": false,
+        "name": "PMUSER_MPULSE_IFRAMELESS_SNIPPET",
+        "sensitive": false,
+        "value": "true"
+      },
+      {
+        "description": "Placeholder for DC-IP/Cookie Value table",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": "127.0.0.1=GF0~127.0.0.1=GF1~127.0.0.1=GF2"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "The \"Allow All Methods on Parent Servers\" behavior must also be added for proper functionality",
+      "errorLocation": "#/rules/behaviors/2",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/generic_behavior_issue.all_methods_on_ps"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/children/0/behaviors/6",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/2/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/2/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/3/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/3/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/3/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "The input to option Alternate Hostname in This Property of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/0/children/1/behaviors/0/options/contentHostname",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The input to option Alternate Hostname in This Property of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/0/children/2/behaviors/0/options/contentHostname",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "To ensure the `Site Failover` behavior works correctly, you should use it within a match such as Response Status Code or Origin Timeout.",
+      "errorLocation": "#/rules/children/4/children/0/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/6/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

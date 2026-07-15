@@ -1,0 +1,281 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Modifying SRMap to PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "888aaa24d7687618595efc528bc38551588587b1",
+  "groupId": "grp_249451",
+  "propertyId": "prp_906481",
+  "propertyName": "aki_qa_splunk",
+  "propertyVersion": 14,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "ORIGIN_HOSTNAME",
+          "compress": true,
+          "customCertificateAuthorities": [],
+          "customCertificates": [],
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "servicelink-aki-origin-qa.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "ORIGIN_HOSTNAME",
+          "hostname": "aki_qa_servicelink-aki-qa.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "COMBO",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "True-Client-IP",
+          "useUniqueCacheKey": false,
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Origin cipher list",
+          "xml": "<security:ssl.forward-ciphers.edge-origin-status>on</security:ssl.forward-ciphers.edge-origin-status>\n<security:ssl.forward-ciphers.edge-origin-ciphers>AES256-SHA:AES128-SHA256:AES256-SHA256:AES128-GCM-SHA256:AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384</security:ssl.forward-ciphers.edge-origin-ciphers>\n"
+        },
+        "uuid": "63785804-446e-4471-9da5-ea8eb7b9cf27"
+      },
+      {
+        "name": "sureRoute",
+        "options": {
+          "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+          "enableCustomKey": false,
+          "enabled": true,
+          "forceSslForward": false,
+          "raceStatTtl": "30m",
+          "srDownloadLinkTitle": "",
+          "testObjectUrl": "/akamai/sureroute-test-object.html",
+          "toHostStatus": "INCOMING_HH",
+          "type": "CUSTOM_MAP"
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": null,
+                "createdDate": 1681320180000,
+                "description": "servicelink-aki-qa.pnc.com",
+                "id": 1458526,
+                "name": "servicelink-aki-qa.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          },
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "allowPost",
+            "options": {
+              "allowWithoutContentLength": false,
+              "enabled": true
+            }
+          },
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "siteShield",
+            "options": {
+              "ssmap": {
+                "hasMixedHosts": false,
+                "name": "Site Shield Map - QA Contract (s3908.akamaiedge.net)",
+                "src": "PREVIOUS_MAP",
+                "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+                "value": "s3908.akamaiedge.net"
+              }
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Basic Rules"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "denyAccess",
+            "options": {
+              "enabled": true,
+              "reason": "unauthorized"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "metadataStage",
+            "options": {
+              "matchOperator": "IS_NOT",
+              "value": "forward-start"
+            }
+          },
+          {
+            "name": "metadataStage",
+            "options": {
+              "matchOperator": "IS_NOT",
+              "value": "forward-request"
+            }
+          },
+          {
+            "name": "metadataStage",
+            "options": {
+              "matchOperator": "IS_NOT",
+              "value": "forward-response"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Restrict to Akamai Midgress Only"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "Force HTTPS",
+              "xml": "<!-- Force HTTPS going forward to endpoint -->\n<security:ssl.force-forward-protocol>HTTPS</security:ssl.force-forward-protocol>\n<forward:origin-server.port>443</forward:origin-server.port>\n"
+            },
+            "uuid": "dac390b5-f63b-452c-abc5-01ed96252981"
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Force HTTPS",
+        "uuid": "6f373952-2352-4580-a784-e979e5995f8d"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "PREPEND",
+                  "keepQueryString": true,
+                  "targetPathPrepend": "/nonxml/cte/aki/"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/nonxml/cte/aki/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "DataPower Path Prefix"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "modifyOutgoingRequestHeader",
+                "options": {
+                  "action": "ADD",
+                  "customHeaderName": "Authorization",
+                  "headerValue": "Splunk 7f3e43ee-317a-4bf0-938e-e4fc40456c1c",
+                  "standardAddHeaderName": "OTHER"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Splunk Authorization Header"
+          }
+        ],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Request Overrides"
+      }
+    ],
+    "comments": "",
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "uuid": "default",
+    "variables": []
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "Matching on `Metadata Stage` requires thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/1/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "Matching on `Metadata Stage` requires thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/1/criteria/1",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "Matching on `Metadata Stage` requires thorough understanding of the way Akamai Edge servers process requests, especially the order of metadata stage execution.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/1/criteria/2",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

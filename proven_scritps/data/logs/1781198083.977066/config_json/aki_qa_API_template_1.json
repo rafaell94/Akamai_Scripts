@@ -1,0 +1,1381 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Modifying SRMap to PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "cb1417008a1523b10a484878f045df4c8a5cd6be",
+  "groupId": "grp_249451",
+  "propertyId": "prp_1048594",
+  "propertyName": "aki_qa_API_template",
+  "propertyVersion": 1,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customCertificateAuthorities": [
+            {
+              "canBeCA": true,
+              "canBeLeaf": false,
+              "issuerRDNs": {
+                "C": "GB",
+                "CN": "COMODO ECC Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "notAfter": 2147471999000,
+              "notBefore": 1204761600000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+              "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+              "publicKeyAlgorithm": "EC",
+              "publicKeyFormat": "X.509",
+              "selfSigned": true,
+              "serialNumber": 4.157828386708669e+37,
+              "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+              "sigAlgName": "SHA384WITHECDSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "COMODO ECC Certification Authority",
+              "subjectRDNs": {
+                "C": "GB",
+                "CN": "COMODO ECC Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "version": 3
+            },
+            {
+              "canBeCA": true,
+              "canBeLeaf": false,
+              "issuerRDNs": {
+                "C": "GB",
+                "CN": "COMODO RSA Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "notAfter": 2147471999000,
+              "notBefore": 1263859200000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+              "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+              "publicKeyAlgorithm": "RSA",
+              "publicKeyFormat": "X.509",
+              "selfSigned": true,
+              "serialNumber": 1.019090845375821e+38,
+              "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+              "sigAlgName": "SHA384WITHRSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "COMODO RSA Certification Authority",
+              "subjectRDNs": {
+                "C": "GB",
+                "CN": "COMODO RSA Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "version": 3
+            },
+            {
+              "canBeCA": true,
+              "canBeLeaf": true,
+              "issuerRDNs": {
+                "C": "US",
+                "CN": "PNC Enterprise PKI Root CA",
+                "L": "Pittsburgh",
+                "O": "PNC Financial Services Group",
+                "OU": "Root Certificate Authority",
+                "ST": "Pennsylvania"
+              },
+              "notAfter": 1788183343000,
+              "notBefore": 1472649943000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+              "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+              "publicKeyAlgorithm": "RSA",
+              "publicKeyFormat": "X.509",
+              "selfSigned": false,
+              "serialNumber": "1739458125565877406418825161130579517952229391",
+              "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+              "sigAlgName": "SHA256WITHRSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "PNC Enterprise PKI TLS1 CA",
+              "subjectRDNs": {
+                "C": "US",
+                "CN": "PNC Enterprise PKI TLS1 CA",
+                "DC": "net",
+                "L": "Pittsburgh",
+                "O": "PNC Financial Services Group",
+                "OU": "Intermediate Certificate Authority",
+                "ST": "Pennsylvania"
+              },
+              "version": 3
+            }
+          ],
+          "customCertificates": [],
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "aki-test-api-qa.pnc.com",
+            "aki-test-api-qa-gf0.pnc.com",
+            "aki-test-api-qa-ca1.pnc.com",
+            "aki-test-api-qa-ca2.pnc.com",
+            "aki-test-api-qa-origin.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "mms_qa_aki-test-api-qa.pnc.com_wlb_gfb.pnc.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "COMBO",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive",
+            "THIRD_PARTY_AMAZON"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "useUniqueCacheKey": false,
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "cpCodeLimits": {
+              "currentCapacity": 289,
+              "limit": 1000,
+              "limitType": "account"
+            },
+            "createdDate": 1709673354000,
+            "description": "qa.aki.web-template.pnc.com",
+            "id": 1607870,
+            "name": "qa.aki.web-template.pnc.com",
+            "products": [
+              "Fresca"
+            ]
+          }
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "dnsAsyncRefresh",
+            "options": {
+              "enabled": true,
+              "timeout": "2h"
+            }
+          },
+          {
+            "name": "timeout",
+            "options": {
+              "value": "5s"
+            }
+          },
+          {
+            "name": "readTimeout",
+            "options": {
+              "firstByteTimeout": "120s",
+              "value": "120s"
+            }
+          },
+          {
+            "name": "report",
+            "options": {
+              "logAcceptLanguage": true,
+              "logCookies": "ALL",
+              "logCustomLogField": false,
+              "logEdgeIP": false,
+              "logHost": true,
+              "logReferer": true,
+              "logUserAgent": true,
+              "logXForwardedFor": false
+            }
+          },
+          {
+            "name": "httpStrictTransportSecurity",
+            "options": {
+              "enable": true,
+              "includeSubDomains": false,
+              "maxAge": "ONE_YEAR",
+              "preload": false,
+              "redirect": true,
+              "redirectStatusCode": 301
+            }
+          },
+          {
+            "name": "edgeScape",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "siteShield",
+            "options": {
+              "ssmap": {
+                "hasMixedHosts": false,
+                "name": "Site Shield Map - QA Contract (s3908.akamaiedge.net)",
+                "src": "PREVIOUS_MAP",
+                "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+                "value": "s3908.akamaiedge.net"
+              }
+            }
+          },
+          {
+            "name": "allowPost",
+            "options": {
+              "allowWithoutContentLength": false,
+              "enabled": true
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Default Basic"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481734"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481744"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481782"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481797"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481834"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_178045644"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_233754898"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_197183921"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481911"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Default Advanced"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customCertificateAuthorities": [
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": false,
+                  "issuerRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO RSA Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "notAfter": 2147471999000,
+                  "notBefore": 1263859200000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+                  "publicKeyAlgorithm": "RSA",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": true,
+                  "serialNumber": 1.019090845375821e+38,
+                  "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+                  "sigAlgName": "SHA384WITHRSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "COMODO RSA Certification Authority",
+                  "subjectRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO RSA Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "version": 3
+                },
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": false,
+                  "issuerRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO ECC Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "notAfter": 2147471999000,
+                  "notBefore": 1204761600000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+                  "publicKeyAlgorithm": "EC",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": true,
+                  "serialNumber": 4.157828386708669e+37,
+                  "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+                  "sigAlgName": "SHA384WITHECDSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "COMODO ECC Certification Authority",
+                  "subjectRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO ECC Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "version": 3
+                },
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": true,
+                  "issuerRDNs": {
+                    "C": "US",
+                    "CN": "PNC Enterprise PKI Root CA",
+                    "L": "Pittsburgh",
+                    "O": "PNC Financial Services Group",
+                    "OU": "Root Certificate Authority",
+                    "ST": "Pennsylvania"
+                  },
+                  "notAfter": 1788183343000,
+                  "notBefore": 1472649943000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+                  "publicKeyAlgorithm": "RSA",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": false,
+                  "serialNumber": "1739458125565877406418825161130579517952229391",
+                  "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+                  "sigAlgName": "SHA256WITHRSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "PNC Enterprise PKI TLS1 CA",
+                  "subjectRDNs": {
+                    "C": "US",
+                    "CN": "PNC Enterprise PKI TLS1 CA",
+                    "DC": "net",
+                    "L": "Pittsburgh",
+                    "O": "PNC Financial Services Group",
+                    "OU": "Intermediate Certificate Authority",
+                    "ST": "Pennsylvania"
+                  },
+                  "version": 3
+                }
+              ],
+              "customCertificates": [],
+              "customForwardHostHeader": "api-gw-qa.pnc.com",
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "aki-test-api-qa.pnc.com",
+                "aki-test-api-qa-gf0.pnc.com",
+                "aki-test-api-qa-ca1.pnc.com",
+                "aki-test-api-qa-ca2.pnc.com",
+                "aki-test-api-qa-origin.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "CUSTOM",
+              "hostname": "mms_qa_aki-test-api-qa.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+              "http2Enabled": false,
+              "httpPort": 80,
+              "httpsPort": 443,
+              "ipVersion": "IPV4",
+              "minTlsVersion": "DYNAMIC",
+              "originCertificate": "",
+              "originCertsToHonor": "COMBO",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive",
+                "THIRD_PARTY_AMAZON"
+              ],
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "useUniqueCacheKey": false,
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "enableDefaultContentProviderCode": false,
+              "value": {
+                "cpCodeLimits": null,
+                "createdDate": 1710901018000,
+                "description": "aki-test-qa.pnc.com",
+                "id": 1590251,
+                "name": "aki-test-qa.pnc.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "transform": "NONE",
+                  "valueSource": "EXPRESSION",
+                  "variableName": "PMUSER_DCID_TABLE",
+                  "variableValue": "161.150.0.0=GF1~161.150.0.1=GF2"
+                }
+              },
+              {
+                "name": "customBehavior",
+                "options": {
+                  "behaviorId": "cbe_114685786"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "",
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Site Persistence Cookie"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "aki-test-api-qa.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin_aki-test-api-qa.pnc.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "enhancedAkamaiProtocol",
+            "options": {
+              "display": ""
+            }
+          },
+          {
+            "name": "http2",
+            "options": {
+              "enabled": ""
+            }
+          },
+          {
+            "name": "allowTransferEncoding",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "removeVary",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "sureRoute",
+            "options": {
+              "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+              "enableCustomKey": false,
+              "enabled": true,
+              "forceSslForward": false,
+              "raceStatTtl": "30m",
+              "srDownloadLinkTitle": "",
+              "testObjectUrl": "/akamai/sureroute-test-object.html",
+              "toHostStatus": "INCOMING_HH",
+              "type": "CUSTOM_MAP"
+            }
+          },
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ALWAYS"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Compresses content to improve performance of clients with slow connections. Applies Last Mile Acceleration to requests when the returned object supports gzip compression.",
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/*",
+                    "application/javascript",
+                    "application/x-javascript",
+                    "application/x-javascript*",
+                    "application/json",
+                    "application/x-json",
+                    "application/*+json",
+                    "application/*+xml",
+                    "application/text",
+                    "application/vnd.microsoft.icon",
+                    "application/vnd-ms-fontobject",
+                    "application/x-font-ttf",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/xmlfont/eot",
+                    "application/xml",
+                    "font/opentype",
+                    "font/otf",
+                    "font/eot",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible Objects"
+          }
+        ],
+        "comments": "Improves the performance of delivering objects to end users. Behaviors in this rule are applied to all requests as appropriate.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "LESSER",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "cacheId",
+                "options": {
+                  "elements": [
+                    "origin"
+                  ],
+                  "includeValue": true,
+                  "optional": true,
+                  "rule": "INCLUDE_HEADERS"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestHeader",
+                "options": {
+                  "headerName": "origin",
+                  "matchOperator": "EXISTS",
+                  "matchWildcardName": false
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "CORs Origin Cache Key"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "1h"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for CSS and JavaScript objects that are cached on the edge server. Because these object types are dynamic, the TTL is brief.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "css",
+                    "js"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "CSS and JavaScript"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "7d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for images, music, and similar objects that are cached on the edge server. Because these object types are static, the TTL is long. If similar objects are cached, is there a path that should not be cached?",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "aif",
+                    "aiff",
+                    "au",
+                    "avi",
+                    "bin",
+                    "bmp",
+                    "cab",
+                    "carb",
+                    "cct",
+                    "cdf",
+                    "class",
+                    "doc",
+                    "dcr",
+                    "dtd",
+                    "exe",
+                    "flv",
+                    "gcf",
+                    "gff",
+                    "gif",
+                    "grv",
+                    "hdml",
+                    "hqx",
+                    "ico",
+                    "ini",
+                    "jpeg",
+                    "jpg",
+                    "mov",
+                    "mp3",
+                    "nc",
+                    "pct",
+                    "pdf",
+                    "png",
+                    "ppc",
+                    "pws",
+                    "swa",
+                    "swf",
+                    "txt",
+                    "vbs",
+                    "w32",
+                    "wav",
+                    "wbmp",
+                    "wml",
+                    "wmlc",
+                    "wmls",
+                    "wmlsc",
+                    "xsd",
+                    "zip",
+                    "pict",
+                    "tif",
+                    "tiff",
+                    "mid",
+                    "midi",
+                    "ttf",
+                    "eot",
+                    "woff",
+                    "woff2",
+                    "otf",
+                    "svg",
+                    "svgz",
+                    "webp",
+                    "jxr",
+                    "jar",
+                    "jp2"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Static Objects"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "TUNNEL_ORIGIN"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default downstream caching behavior for uncacheable object types. Instructs the edge server to pass Cache-Control and/or Expire headers from the origin to the client.",
+            "criteria": [
+              {
+                "name": "cacheability",
+                "options": {
+                  "matchOperator": "IS_NOT",
+                  "value": "CACHEABLE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Uncacheable Responses"
+          }
+        ],
+        "comments": "Controls caching, which offloads traffic away from the origin. Most objects types are not cached. However, the child rules override this behavior for certain subsets of requests.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Offload"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "extractLocation": "QUERY_STRING",
+                  "queryParameterName": "reference-number",
+                  "transform": "URL_DECODE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_REFERENCE_NUMBER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_REFNUMMATCH",
+                      "variableValue": "true"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "regularExpression",
+                    "options": {
+                      "caseSensitive": true,
+                      "matchString": "{{user.PMUSER_REFERENCE_NUMBER}}",
+                      "regex": "^[a-f0-9\\.]{17,31}$"
+                    }
+                  },
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchOperator": "IS_EMPTY",
+                      "variableName": "PMUSER_REFERENCE_NUMBER"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "Check Input"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "denyAccess",
+                    "options": {
+                      "enabled": true,
+                      "reason": "default-deny-bad-reference-number"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchCaseSensitive": true,
+                      "matchOperator": "IS_ONE_OF",
+                      "matchWildcard": false,
+                      "variableName": "PMUSER_REFNUMMATCH",
+                      "variableValues": [
+                        "false"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Block if false"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/maintenance/error/access_denied.htm",
+                    "/maintenance/outofservice/maintPage.html",
+                    "/maintenance/timeout/index.html"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Reference Number Input Validation"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "netStorage": {
+                    "cpCode": 1596868,
+                    "downloadDomainName": "aki-qa.download.akamai.com",
+                    "g2oToken": null
+                  },
+                  "originType": "NET_STORAGE",
+                  "useUniqueCacheKey": false
+                }
+              },
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "REPLACE",
+                  "keepQueryString": false,
+                  "match": "/maintenance/",
+                  "matchMultiple": true,
+                  "targetPath": "/QA/{{builtin.AK_HOST}}/maintenance/"
+                }
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "10m"
+                }
+              },
+              {
+                "name": "cacheError",
+                "options": {
+                  "enabled": true,
+                  "preserveStale": true,
+                  "ttl": "30s"
+                }
+              },
+              {
+                "name": "cacheKeyQueryParams",
+                "options": {
+                  "behavior": "IGNORE_ALL"
+                }
+              },
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "BUST"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "any",
+            "name": "Serve /maintenance/ from Netstorage"
+          }
+        ],
+        "comments": "Should be path to exclude from a path match.",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/maintenance/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Serve from Netstorage"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "allowPatch",
+                "options": {
+                  "enabled": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "PATCH"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowPut",
+                "options": {
+                  "enabled": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "PUT"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "PUT"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowDelete",
+                "options": {
+                  "enabled": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "HTTP_DELETE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "DELETE"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowOptions",
+                "options": {
+                  "enabled": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "OPTIONS"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "OPTIONS"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/apiPath/*",
+                "/api/Path2/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Method Permitted"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "denyAccess",
+            "options": {
+              "enabled": true,
+              "reason": "default-deny-by-path"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/api_path1/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Protect Path"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Added forward request header X-AKAMAI set to true, to indicate to origin the request came from Akamai, and include TLS protocol version and cipher string used when client connects to Akamai Edge server.",
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "CLIENT_IP",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "CLIENT_IP",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "CLIENT_IP remove"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "enhancedProxyDetection",
+            "options": {
+              "anonymousVpn": "",
+              "detectAnonymousVpn": true,
+              "detectAnonymousVpnAction": "ALLOW",
+              "detectHostingProvider": true,
+              "detectHostingProviderAction": "ALLOW",
+              "detectProxyOverVpn": false,
+              "detectPublicProxy": true,
+              "detectPublicProxyAction": "ALLOW",
+              "detectRelayProxy": false,
+              "detectResidentialProxy": true,
+              "detectResidentialProxyAction": "ALLOW",
+              "detectSmartDNSProxy": true,
+              "detectSmartDNSProxyAction": "ALLOW",
+              "detectTorExitNode": true,
+              "detectTorExitNodeAction": "ALLOW",
+              "detectVpnDataCenter": true,
+              "detectVpnDataCenterAction": "ALLOW",
+              "enableConfigurationMode": "ADVANCED",
+              "enabled": true,
+              "forwardHeaderEnrichment": true,
+              "hostingProvider": "",
+              "publicProxy": "",
+              "residentialProxy": "",
+              "smartDNSProxy": "",
+              "torExitNode": "",
+              "vpnDataCenter": ""
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "requestMethod",
+            "options": {
+              "matchOperator": "IS",
+              "value": "POST"
+            }
+          },
+          {
+            "name": "requestMethod",
+            "options": {
+              "matchOperator": "IS",
+              "value": "PUT"
+            }
+          },
+          {
+            "name": "requestMethod",
+            "options": {
+              "matchOperator": "IS",
+              "value": "HTTP_DELETE"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Proxy Detection (GeoGuard)"
+      }
+    ],
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "variables": [
+      {
+        "description": "Placeholder for DC-IP/Cookie Value table",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": "10.10.10.10=GF0"
+      },
+      {
+        "description": "Reference Number valid boolean, see PMUSER_REFERENCENUMBER",
+        "hidden": false,
+        "name": "PMUSER_REFNUMMATCH",
+        "sensitive": false,
+        "value": "false"
+      },
+      {
+        "description": "extract for dfm_logic and to pass on the error code to the page",
+        "hidden": false,
+        "name": "PMUSER_REFERENCE_NUMBER",
+        "sensitive": false,
+        "value": ""
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "Enabling cookie logging can lead to instances of PII or other PCI data being saved to logs in plain text. We do not recommend saving all cookies, however you may still add selected cookies you determine to be safe to save.",
+      "errorLocation": "#/rules/children/0/behaviors/3",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.cookies_logging_not_recommended"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/children/0/behaviors/4",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Cache ID Modification` within a match on `Request Header`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/4/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "Matching on `Regex` can have a performance impact.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/5/children/0/children/0/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "When your `Origin Server` is set to NetStorage, enable Cache HTTP Error Responses with a TTL of at least 30 seconds.",
+      "errorLocation": "#/rules/children/5/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "The input to option Replace with of `Modify Outgoing Request Path` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/5/children/1/behaviors/1/options/targetPath",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The OPTIONS request will always be passed to the origin (and the origin's response back to the client) with no intermediate caching of the response.",
+      "errorLocation": "#/rules/children/6/children/3/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.options_with_webdav"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/8/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "Modifying SRMap to PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "948a33c0a0a50f3112b16aabcae9012ce066de64",
+  "groupId": "grp_249488",
+  "propertyId": "prp_833297",
+  "propertyName": "lop_qa_web2",
+  "propertyVersion": 9,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "netStorage": {
+            "cpCode": 1616155,
+            "downloadDomainName": "pnc-lop-qa.download.akamai.com",
+            "g2oToken": null
+          },
+          "originType": "NET_STORAGE",
+          "useUniqueCacheKey": false
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": false,
+          "value": {
+            "cpCodeLimits": null,
+            "createdDate": 1662663720000,
+            "description": "vehicle-image-qa.pnc.com",
+            "id": 1377443,
+            "name": "vehicle-image-qa.pnc.com",
+            "products": [
+              "Fresca"
+            ]
+          }
+        }
+      },
+      {
+        "name": "siteShield",
+        "options": {
+          "ssmap": {
+            "hasMixedHosts": false,
+            "name": "Site Shield Map - QA Contract (s3908.akamaiedge.net)",
+            "src": "PREVIOUS_MAP",
+            "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+            "value": "s3908.akamaiedge.net"
+          }
+        }
+      },
+      {
+        "name": "sureRoute",
+        "options": {
+          "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+          "enableCustomKey": false,
+          "enabled": true,
+          "forceSslForward": false,
+          "raceStatTtl": "30m",
+          "srDownloadLinkTitle": "",
+          "testObjectUrl": "/akamai/sureroute-test-object.html",
+          "toHostStatus": "INCOMING_HH",
+          "type": "CUSTOM_MAP"
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "dnsAsyncRefresh",
+                "options": {
+                  "enabled": true,
+                  "timeout": "1h"
+                }
+              },
+              {
+                "name": "timeout",
+                "options": {
+                  "value": "5s"
+                }
+              },
+              {
+                "name": "readTimeout",
+                "options": {
+                  "firstByteTimeout": "120s",
+                  "value": "120s"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Optimize the connection between edge and origin.",
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Origin connectivity"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "enhancedAkamaiProtocol",
+                "options": {
+                  "display": ""
+                }
+              },
+              {
+                "name": "http2",
+                "options": {
+                  "enabled": ""
+                }
+              },
+              {
+                "name": "allowTransferEncoding",
+                "options": {
+                  "enabled": true
+                }
+              },
+              {
+                "name": "httpStrictTransportSecurity",
+                "options": {
+                  "enable": true,
+                  "includeSubDomains": true,
+                  "maxAge": "ONE_DAY",
+                  "preload": false,
+                  "redirect": true,
+                  "redirectStatusCode": 301
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Serve your website using modern and fast protocols.",
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Protocol optimizations"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ALWAYS"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Serve gzip compressed content for text-based formats.",
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "application/*javascript*",
+                    "application/*json*",
+                    "application/*xml*",
+                    "application/text*",
+                    "application/vnd-ms-fontobject",
+                    "application/vnd.microsoft.icon",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/x-font-ttf",
+                    "application/xmlfont/eot",
+                    "font/eot",
+                    "font/opentype",
+                    "font/otf",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon",
+                    "image/x-icon",
+                    "text/*",
+                    "application/octet-stream*",
+                    "application/x-font-eot*",
+                    "font/ttf",
+                    "application/font-ttf",
+                    "application/font-sfnt",
+                    "application/x-tgif"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible objects"
+          }
+        ],
+        "comments": "Control the settings related to improving the performance of delivering objects to your users.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "netStorage": {
+                "cpCode": 1616155,
+                "downloadDomainName": "pnc-lop-qa.download.akamai.com",
+                "g2oToken": null
+              },
+              "originType": "NET_STORAGE",
+              "useUniqueCacheKey": false
+            }
+          },
+          {
+            "name": "rewriteUrl",
+            "options": {
+              "behavior": "PREPEND",
+              "keepQueryString": false,
+              "targetPathPrepend": "/QA/vehicle-image-qa.pnc.com/"
+            }
+          },
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "MAX_AGE",
+              "mustRevalidate": false,
+              "ttl": "1h"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Serve from Netstorage"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      }
+    ],
+    "comments": "The Default Rule template contains all the necessary and recommended behaviors. Rules are evaluated from top to bottom and the last matching rule wins.",
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "variables": []
+  },
+  "warnings": [
+    {
+      "detail": "For NetStorage `Origin Server`, Cache Key Query Parameters needs to be set to IGNORE_ALL. NetStorage doesn't honor query strings, so it should be set to avoid duplicate cache keys for the same object.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "When your `Origin Server` is set to NetStorage, enable Cache HTTP Error Responses with a TTL of at least 30 seconds.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "`SureRoute` requires the No store option in Caching.",
+      "errorLocation": "#/rules/behaviors/3",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/children/0/children/1/behaviors/3",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "For NetStorage `Origin Server`, Cache Key Query Parameters needs to be set to IGNORE_ALL. NetStorage doesn't honor query strings, so it should be set to avoid duplicate cache keys for the same object.",
+      "errorLocation": "#/rules/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "When your `Origin Server` is set to NetStorage, enable Cache HTTP Error Responses with a TTL of at least 30 seconds.",
+      "errorLocation": "#/rules/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    }
+  ]
+}

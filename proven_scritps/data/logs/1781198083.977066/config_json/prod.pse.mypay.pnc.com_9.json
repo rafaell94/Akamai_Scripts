@@ -1,0 +1,1858 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "CTASK2781673 - decommission site api-gw-pse.pnc.com",
+  "contractId": "ctr_M-1L1VMP5",
+  "etag": "0f623887a27da59896fdbf42ef84dc89d1a96d3e",
+  "groupId": "grp_249730",
+  "propertyId": "prp_663847",
+  "propertyName": "prod.pse.mypay.pnc.com",
+  "propertyVersion": 9,
+  "ruleFormat": "v2020-03-04",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customCertificateAuthorities": [
+            {
+              "canBeCA": true,
+              "canBeLeaf": false,
+              "issuerRDNs": {
+                "C": "GB",
+                "CN": "COMODO ECC Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "notAfter": 2147471999000,
+              "notBefore": 1204761600000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+              "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+              "publicKeyAlgorithm": "EC",
+              "publicKeyFormat": "X.509",
+              "selfSigned": true,
+              "serialNumber": 4.157828386708669e+37,
+              "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+              "sigAlgName": "SHA384WITHECDSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "COMODO ECC Certification Authority",
+              "subjectRDNs": {
+                "C": "GB",
+                "CN": "COMODO ECC Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "version": 3
+            },
+            {
+              "canBeCA": true,
+              "canBeLeaf": false,
+              "issuerRDNs": {
+                "C": "GB",
+                "CN": "COMODO RSA Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "notAfter": 2147471999000,
+              "notBefore": 1263859200000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+              "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+              "publicKeyAlgorithm": "RSA",
+              "publicKeyFormat": "X.509",
+              "selfSigned": true,
+              "serialNumber": 1.019090845375821e+38,
+              "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+              "sigAlgName": "SHA384WITHRSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "COMODO RSA Certification Authority",
+              "subjectRDNs": {
+                "C": "GB",
+                "CN": "COMODO RSA Certification Authority",
+                "L": "Salford",
+                "O": "COMODO CA Limited",
+                "ST": "Greater Manchester"
+              },
+              "version": 3
+            },
+            {
+              "canBeCA": true,
+              "canBeLeaf": true,
+              "issuerRDNs": {
+                "C": "US",
+                "CN": "PNC Enterprise PKI Root CA",
+                "L": "Pittsburgh",
+                "O": "PNC Financial Services Group",
+                "OU": "Root Certificate Authority",
+                "ST": "Pennsylvania"
+              },
+              "notAfter": 1788183343000,
+              "notBefore": 1472649943000,
+              "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+              "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+              "publicKeyAlgorithm": "RSA",
+              "publicKeyFormat": "X.509",
+              "selfSigned": false,
+              "serialNumber": "1739458125565877406418825161130579517952229391",
+              "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+              "sigAlgName": "SHA256WITHRSA",
+              "subjectAlternativeNames": [],
+              "subjectCN": "PNC Enterprise PKI TLS1 CA",
+              "subjectRDNs": {
+                "C": "US",
+                "CN": "PNC Enterprise PKI TLS1 CA",
+                "DC": "net",
+                "L": "Pittsburgh",
+                "O": "PNC Financial Services Group",
+                "OU": "Intermediate Certificate Authority",
+                "ST": "Pennsylvania"
+              },
+              "version": 3
+            }
+          ],
+          "customCertificates": [],
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "mypay-origin-gf1.pnc.com",
+            "mypay-origin-gf2.pnc.com",
+            "mypay.thepaychoice.com",
+            "mypay.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "pse_prod_mypay.pnc.com_wlb_gfb.pnc.com.akadns.net",
+          "httpPort": 80,
+          "httpsPort": 443,
+          "originCertificate": "",
+          "originCertsToHonor": "COMBO",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive",
+            "THIRD_PARTY_AMAZON"
+          ],
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "value": {
+            "id": 1112043
+          }
+        }
+      },
+      {
+        "name": "allowPost",
+        "options": {
+          "allowWithoutContentLength": false,
+          "enabled": true
+        }
+      },
+      {
+        "name": "dnsAsyncRefresh",
+        "options": {
+          "enabled": true,
+          "timeout": "2h"
+        }
+      },
+      {
+        "name": "report",
+        "options": {
+          "logAcceptLanguage": true,
+          "logCookies": "ALL",
+          "logCustomLogField": false,
+          "logHost": true,
+          "logReferer": true,
+          "logUserAgent": true
+        }
+      },
+      {
+        "name": "siteShield",
+        "options": {
+          "ssmap": {
+            "hasMixedHosts": false,
+            "name": "PNC SiteShield - Prod Main (s255.akamaiedge.net)",
+            "src": "PREVIOUS_MAP",
+            "srmap": "www.pnc.com.akasrg.akamai.com",
+            "value": "s255.akamaiedge.net"
+          }
+        }
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Send User-Agent header on Sure Route object requests",
+          "xml": "<!-- [START] On SR requests: Remove original header | Create a custom one. -->\n<!-- mmorales | June 4, 2014 -->\n<match:request.type value=\"SR_TESTOBJECT\"> \n  <match:request.header name=\"User-Agent\">\n    <edgeservices:modify-incoming-request.remove-header>\n      <name>User-Agent</name>\n    </edgeservices:modify-incoming-request.remove-header>\n  </match:request.header>\n  <edgeservices:modify-incoming-request.add-header>\n   <name>User-Agent</name> \n   <value>Akamai-SureRoute-UA</value> \n   <status>on</status> \n </edgeservices:modify-incoming-request.add-header>\n</match:request.type>\n<!-- [END] On SR requests: Remove original header | Create a custom one. -->"
+        },
+        "uuid": "9537bbe1-9317-4fab-98a7-936211ddff16"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "turn off SureRoute for POST requests that contain the request header \"Expect: 100-continue\"",
+          "xml": "<match:request.method value=\"POST\">\n  <match:request.header name=\"Expect\" value=\"*100*continue*\" value-case=\"off\" value-wildcard=\"on\">\n    <forward:cache-parent.status>off</forward:cache-parent.status>\n  </match:request.header>\n</match:request.method>"
+        },
+        "uuid": "ad275069-1485-4ba9-aeb8-03df4960fc4a"
+      },
+      {
+        "name": "persistentConnection",
+        "options": {
+          "enabled": true,
+          "timeout": "299s"
+        },
+        "uuid": "1e6517c5-d8d0-446f-bea5-ff5a108a33ef"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Enable POST retry to show maintenance page (Netstorage)",
+          "xml": "<forward:availability.retry-post.status>on</forward:availability.retry-post.status>\n<forward:availability.retry-post.only-on-req-abort>off</forward:availability.retry-post.only-on-req-abort>"
+        },
+        "uuid": "8d99c135-25f6-4d53-808d-6899270bb765"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Enable inspect-response-body so we can parse for Error Reference #",
+          "xml": "<edgeservices:inspect-response-body.status>on</edgeservices:inspect-response-body.status>\n<edgeservices:inspect-response-body.limit>8KB</edgeservices:inspect-response-body.limit>"
+        },
+        "uuid": "86e5fb44-9782-4996-8f7a-588d7439f249"
+      },
+      {
+        "name": "advanced",
+        "options": {
+          "description": "Cipher Logging",
+          "xml": "<!-- [START] LDS CUSTOM FIELD -->\n<match:metadata-stage value=\"client-response client-done\">\n<assign:variable>\n<name>Cipher_Name</name>\n<value>%(AK_TLS_CIPHER_NAME)</value>\n</assign:variable>\n<match:variable name=\"AK_TLS_CIPHER_NAME\" result=\"false\">\n<assign:variable>\n<name>Cipher_Name</name>\n<value>%(AK_SSL_CIPHER_NAME)</value>\n</assign:variable>\n</match:variable>\n</match:metadata-stage>\n<reporting:lds.custom-field>CIPHER:%(Cipher_Name)</reporting:lds.custom-field>\n<!-- [END] LDS CUSTOM FIELD -->"
+        },
+        "uuid": "63671a55-7b2a-4d3e-90f8-a28e1af7a15a"
+      },
+      {
+        "name": "edgeScape",
+        "options": {
+          "enabled": true
+        }
+      },
+      {
+        "name": "customBehavior",
+        "options": {
+          "behaviorId": "cbe_178045644"
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "REQUEST_HOST_HEADER",
+              "compress": true,
+              "customCertificateAuthorities": [
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": false,
+                  "issuerRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO RSA Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "notAfter": 2147471999000,
+                  "notBefore": 1263859200000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+                  "publicKeyAlgorithm": "RSA",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": true,
+                  "serialNumber": 1.019090845375821e+38,
+                  "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+                  "sigAlgName": "SHA384WITHRSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "COMODO RSA Certification Authority",
+                  "subjectRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO RSA Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "version": 3
+                },
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": false,
+                  "issuerRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO ECC Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "notAfter": 2147471999000,
+                  "notBefore": 1204761600000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+                  "publicKeyAlgorithm": "EC",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": true,
+                  "serialNumber": 4.157828386708669e+37,
+                  "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+                  "sigAlgName": "SHA384WITHECDSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "COMODO ECC Certification Authority",
+                  "subjectRDNs": {
+                    "C": "GB",
+                    "CN": "COMODO ECC Certification Authority",
+                    "L": "Salford",
+                    "O": "COMODO CA Limited",
+                    "ST": "Greater Manchester"
+                  },
+                  "version": 3
+                },
+                {
+                  "canBeCA": true,
+                  "canBeLeaf": true,
+                  "issuerRDNs": {
+                    "C": "US",
+                    "CN": "PNC Enterprise PKI Root CA",
+                    "L": "Pittsburgh",
+                    "O": "PNC Financial Services Group",
+                    "OU": "Root Certificate Authority",
+                    "ST": "Pennsylvania"
+                  },
+                  "notAfter": 1788183343000,
+                  "notBefore": 1472649943000,
+                  "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+                  "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+                  "publicKeyAlgorithm": "RSA",
+                  "publicKeyFormat": "X.509",
+                  "selfSigned": false,
+                  "serialNumber": "1739458125565877406418825161130579517952229391",
+                  "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+                  "sigAlgName": "SHA256WITHRSA",
+                  "subjectAlternativeNames": [],
+                  "subjectCN": "PNC Enterprise PKI TLS1 CA",
+                  "subjectRDNs": {
+                    "C": "US",
+                    "CN": "PNC Enterprise PKI TLS1 CA",
+                    "DC": "net",
+                    "L": "Pittsburgh",
+                    "O": "PNC Financial Services Group",
+                    "OU": "Intermediate Certificate Authority",
+                    "ST": "Pennsylvania"
+                  },
+                  "version": 3
+                }
+              ],
+              "customCertificates": [],
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "mypay-origin-gf1.pnc.com",
+                "mypay-origin-gf2.pnc.com",
+                "mypay.thepaychoice.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "pse_prod_mypay.pnc.com_wlb_gfb.pnc.com.akadns.net",
+              "httpPort": 80,
+              "httpsPort": 443,
+              "originCertificate": "",
+              "originCertsToHonor": "COMBO",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive",
+                "THIRD_PARTY_AMAZON"
+              ],
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "value": {
+                "id": 1112043
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customCertificateAuthorities": [
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": false,
+                          "issuerRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO RSA Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "notAfter": 2147471999000,
+                          "notBefore": 1263859200000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+                          "publicKeyAlgorithm": "RSA",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": true,
+                          "serialNumber": 1.019090845375821e+38,
+                          "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+                          "sigAlgName": "SHA384WITHRSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "COMODO RSA Certification Authority",
+                          "subjectRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO RSA Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "version": 3
+                        },
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": false,
+                          "issuerRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO ECC Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "notAfter": 2147471999000,
+                          "notBefore": 1204761600000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+                          "publicKeyAlgorithm": "EC",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": true,
+                          "serialNumber": 4.157828386708669e+37,
+                          "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+                          "sigAlgName": "SHA384WITHECDSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "COMODO ECC Certification Authority",
+                          "subjectRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO ECC Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "version": 3
+                        },
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": true,
+                          "issuerRDNs": {
+                            "C": "US",
+                            "CN": "PNC Enterprise PKI Root CA",
+                            "L": "Pittsburgh",
+                            "O": "PNC Financial Services Group",
+                            "OU": "Root Certificate Authority",
+                            "ST": "Pennsylvania"
+                          },
+                          "notAfter": 1788183343000,
+                          "notBefore": 1472649943000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+                          "publicKeyAlgorithm": "RSA",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": false,
+                          "serialNumber": "1739458125565877406418825161130579517952229391",
+                          "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+                          "sigAlgName": "SHA256WITHRSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "PNC Enterprise PKI TLS1 CA",
+                          "subjectRDNs": {
+                            "C": "US",
+                            "CN": "PNC Enterprise PKI TLS1 CA",
+                            "DC": "net",
+                            "L": "Pittsburgh",
+                            "O": "PNC Financial Services Group",
+                            "OU": "Intermediate Certificate Authority",
+                            "ST": "Pennsylvania"
+                          },
+                          "version": 3
+                        }
+                      ],
+                      "customCertificates": [],
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "mypay-origin-gf1.pnc.com",
+                        "mypay-origin-gf2.pnc.com",
+                        "mypay.thepaychoice.com",
+                        "mypay.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pse_prod_mypay.pnc.com_ha_gf1.pnc.com.akadns.net",
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "originCertificate": "",
+                      "originCertsToHonor": "COMBO",
+                      "originSni": false,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive",
+                        "THIRD_PARTY_AMAZON"
+                      ],
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "GF1"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "GF1"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "origin",
+                    "options": {
+                      "cacheKeyHostname": "REQUEST_HOST_HEADER",
+                      "compress": true,
+                      "customCertificateAuthorities": [
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": false,
+                          "issuerRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO RSA Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "notAfter": 2147471999000,
+                          "notBefore": 1263859200000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIF2DCCA8CgAwIBAgIQTKr5yttjb+Af907YWwOGnTANBgkqhkiG9w0BAQwFADCB\nhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4G\nA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNV\nBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwMTE5\nMDAwMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgT\nEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMR\nQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBSU0EgQ2VydGlmaWNh\ndGlvbiBBdXRob3JpdHkwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQCR\n6FSS0gpWsawNJN3Fz0RndJkrN6N9I3AAcbxT38T6KhKPS38QVr2fcHK3YX/JSw8X\npz3jsARh7v8Rl8f0hj4K+j5c+ZPmNHrZFGvnnLOFoIJ6dq9xkNfs/Q36nGz637CC\n9BR++b7Epi9Pf5l/tfxnQ3K9DADWietrLNPtj5gcFKt+5eNu/Nio5JIk2kNrYrhV\n/erBvGy2i/MOjZrkm2xpmfh4SDBF1a3hDTxFYPwyllEnvGfDyi62a+pGx8cgoLEf\nZd5ICLqkTqnyg0Y3hOvozIFIQ2dOciqbXL1MGyiKXCJ7tKuY2e7gUYPDCUZObT6Z\n+pUX2nwzV0E8jVHtC7ZcryxjGt9XyD+86V3Em69FmeKjWiS0uqlWPc9vqv9JWL7w\nqP/0uK3pN/u6uPQLOvnoQ0IeidiEyxPx2bvhiWC4jChWrBQdnArncevPDt09qZah\nSL0896+1DSJMwBGB7FY79tOi4lu3sgQiUpWAk2nojkxl8ZEDLXB0AuqLZxUpaVIC\nu9ffUGpVRr+goyhhf3DQw6KqLCGqR84onAZFdr+CGCe01a60y1Dma/RMhnEw6abf\nFobg2P9A3fvQQoh/ozM6LlweQRGBY84YcWsr7KaKtzFcOmpH4MN5WdYgGq/yapiq\ncrxXStJLnbsQ/LBMQeXtHT1eKJ2czL+zUdqnR+WEUwIDAQABo0IwQDAdBgNVHQ4E\nFgQUu69+Aj36pvE8hI6t7jiY7NkyMtQwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB\n/wQFMAMBAf8wDQYJKoZIhvcNAQEMBQADggIBAArx1UaEt65Ru2yyTUEUAJNMnMvl\nwFTPoCWOAvn9sKIN9SCYPBMtrFaisNZ+EZLpLrqeLppysb0ZRGxhNaKatBYSaVqM\n4dc+pBroLwP0rmEdEBsqpIt6xf4FpuHA1sj+nq6PK7o9mfjYcwlYRm6mnPTXJ9OV\n2jeDchzTc+CiR5kDOF3VSXkAKRzH7JsgHAckaVd4sjn8OoSgtZx8jb8uk2Intzna\nFxiuvTwJaP+EmzzV1gsD41eeFPfR60/IvYcjt7ZJQ3mFXLrrkguhxuhoqEwWsRqZ\nCuhTLJK7oQkYdQxlqHvLI7cawiiFwxv/0Cti76R7CZGYZ4wUAc1oBmpjIXUDgIiK\nboHGhfKppC3n9KUkEEeDys30jXlYsQab5xoq2Z0B15R97QNKyvDb6KkBPvVWmcke\njkk9u+UJueBPSZI9FoJAzMxZxuY67RIuaTxslbH9qh17f4a+Hg4yRvv7E491f0yL\nS0Zj/gA0QHDBw7mh3aZw4gSzQbzpgJHqZJx64SIDqZxubw5lT2yHh17zbqD5daWb\nQOhTsiedSrnAdyGN/4fy3ryM7xfft0kL0fJuMAsaDk527RH89elWsn2/x20Kk4yl\n0MC2Hb46TpSi125sC8KKfPog88Tk5c0NqMuRkrF8hey1FGlmDoLnzc7ILaZRfyHB\nNVOFBkpdn627G190\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAkehUktIKVrGsDSTdxc9EZ3SZKzejfSNwAHG8U9/E+ioSj0t/EFa9n3Byt2F/yUsPF6c947AEYe7/EZfH9IY+Cvo+XPmT5jR62RRr55yzhaCCenavcZDX7P0N+pxs+t+wgvQUfvm+xKYvT3+Zf7X8Z0NyvQwA1onrayzT7Y+YHBSrfuXjbvzYqOSSJNpDa2K4Vf3qwbxstovzDo2a5JtsaZn4eEgwRdWt4Q08RWD8MpZRJ7xnw8outmvqRsfHIKCxH2XeSAi6pE6p8oNGN4Tr6MyBSENnTnIqm1y9TBsoilwie7SrmNnu4FGDwwlGTm0+mfqVF9p8M1dBPI1R7Qu2XK8sYxrfV8g/vOldxJuvRZnio1oktLqpVj3Pb6r/SVi+8Kj/9Lit6Tf7urj0Czr56ENCHonYhMsT8dm74YlguIwoVqwUHZwK53Hrzw7dPamWoUi9PPevtQ0iTMARgexWO/bTouJbt7IEIlKVgJNp6I5MZfGRAy1wdALqi2cVKWlSArvX31BqVUa/oKMoYX9w0MOiqiwhqkfOKJwGRXa/ghgntNWutMtQ5mv0TIZxMOmm3xaG4Nj/QN370EKIf6MzOi5cHkERgWPOGHFrK+ymircxXDpqR+DDeVnWIBqv8mqYqnK8V0rSS527EPywTEHl7R09XiidnMy/s1Hap0flhFMCAwEAAQ==",
+                          "publicKeyAlgorithm": "RSA",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": true,
+                          "serialNumber": 1.019090845375821e+38,
+                          "sha1Fingerprint": "afe5d244a8d1194230ff479fe2f897bbcd7a8cb4",
+                          "sigAlgName": "SHA384WITHRSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "COMODO RSA Certification Authority",
+                          "subjectRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO RSA Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "version": 3
+                        },
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": false,
+                          "issuerRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO ECC Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "notAfter": 2147471999000,
+                          "notBefore": 1204761600000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIICiTCCAg+gAwIBAgIQH0evqmIAcFBUTAGem2OZKjAKBggqhkjOPQQDAzCBhTEL\nMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdyZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UE\nBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09NT0RPIENBIExpbWl0ZWQxKzApBgNVBAMT\nIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMDgwMzA2MDAw\nMDAwWhcNMzgwMTE4MjM1OTU5WjCBhTELMAkGA1UEBhMCR0IxGzAZBgNVBAgTEkdy\nZWF0ZXIgTWFuY2hlc3RlcjEQMA4GA1UEBxMHU2FsZm9yZDEaMBgGA1UEChMRQ09N\nT0RPIENBIExpbWl0ZWQxKzApBgNVBAMTIkNPTU9ETyBFQ0MgQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQDR3svdcmCFYX7deSR\nFtSrYpn1PlILBs5BAH+X4QokPB0BBO490o0JlwzgdeT6+3eKKvUDYEs2ixYjFq0J\ncfRK9ChQtP6IHG4/bC8vCVlbpVsLM5niwz2J+Wos77LTBumjQjBAMB0GA1UdDgQW\nBBR1cacZSBm8nZ3qQUfflMRId5nTeTAOBgNVHQ8BAf8EBAMCAQYwDwYDVR0TAQH/\nBAUwAwEB/zAKBggqhkjOPQQDAwNoADBlAjEA7wNbeqy3eApyt4jf/7VGFAkK+qDm\nfQjGGoe9GKhzvSbKYAydzpmfz1wPMOG+FDHqAjAU9JM8SaczepBGR7NjfRObTrdv\nGDeAU/7dIOA1mjbRxwG55tzd8/8dLDoWV9mSOdY=\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEA0d7L3XJghWF+3XkkRbUq2KZ9T5SCwbOQQB/l+EKJDwdAQTuPdKNCZcM4HXk+vt3iir1A2BLNosWIxatCXH0SvQoULT+iBxuP2wvLwlZW6VbCzOZ4sM9iflqLO+y0wbp",
+                          "publicKeyAlgorithm": "EC",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": true,
+                          "serialNumber": 4.157828386708669e+37,
+                          "sha1Fingerprint": "9f744e9f2b4dbaec0f312c50b6563b8e2d93c311",
+                          "sigAlgName": "SHA384WITHECDSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "COMODO ECC Certification Authority",
+                          "subjectRDNs": {
+                            "C": "GB",
+                            "CN": "COMODO ECC Certification Authority",
+                            "L": "Salford",
+                            "O": "COMODO CA Limited",
+                            "ST": "Greater Manchester"
+                          },
+                          "version": 3
+                        },
+                        {
+                          "canBeCA": true,
+                          "canBeLeaf": true,
+                          "issuerRDNs": {
+                            "C": "US",
+                            "CN": "PNC Enterprise PKI Root CA",
+                            "L": "Pittsburgh",
+                            "O": "PNC Financial Services Group",
+                            "OU": "Root Certificate Authority",
+                            "ST": "Pennsylvania"
+                          },
+                          "notAfter": 1788183343000,
+                          "notBefore": 1472649943000,
+                          "pemEncodedCert": "-----BEGIN CERTIFICATE-----\nMIIGuTCCBKGgAwIBAgITTgAAAA+AZ3/cX2DRFAAAAAAADzANBgkqhkiG9w0BAQsF\nADCBqjELMAkGA1UEBhMCVVMxFTATBgNVBAgTDFBlbm5zeWx2YW5pYTETMBEGA1UE\nBxMKUGl0dHNidXJnaDElMCMGA1UEChMcUE5DIEZpbmFuY2lhbCBTZXJ2aWNlcyBH\ncm91cDEjMCEGA1UECxMaUm9vdCBDZXJ0aWZpY2F0ZSBBdXRob3JpdHkxIzAhBgNV\nBAMTGlBOQyBFbnRlcnByaXNlIFBLSSBSb290IENBMB4XDTE2MDgzMTEzMjU0M1oX\nDTI2MDgzMTEzMzU0M1owgfUxCzAJBgNVBAYTAlVTMRMwEQYKCZImiZPyLGQBGRYD\nbmV0MRYwFAYKCZImiZPyLGQBGRYGcG5jaW50MRQwEgYKCZImiZPyLGQBGRYEcHJv\nZDEVMBMGA1UECBMMUGVubnN5bHZhbmlhMRMwEQYDVQQHEwpQaXR0c2J1cmdoMSUw\nIwYDVQQKExxQTkMgRmluYW5jaWFsIFNlcnZpY2VzIEdyb3VwMSswKQYDVQQLEyJJ\nbnRlcm1lZGlhdGUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5MSMwIQYDVQQDExpQTkMg\nRW50ZXJwcmlzZSBQS0kgVExTMSBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCC\nAQoCggEBAMYBk1YmeAIto4eyDl01FuAI9u5AERWPHPduOJyrTH+E/JIUqGYrrl47\nAj5E3XA/Zm+j4hIj3EqjDql1IrpKdNSy3yTiL1mUkaeKB8772abu0Tpdw4P9F03F\nGLwvBV88EUY/FhbqNe+mr+dtx4OOCYjpOEMzSdvQvX7Tcq4gp50F0ZQgI42VdlDA\nMr++pFu03GYDZN/Wm/eqKIE2ES6pLIGjq6y2H/dz6z63Pox+U77MLpt1ID49xkko\n51fSsRHyTyOnxDcs7IGDD4yd8f2zBtM5RGGCV18GkjGoz6td4cFSSEKLzsZ0AS0G\nlU6fbN2y6TpTC0Cs3JaCpo4Xz8GR9rUCAwEAAaOCAYkwggGFMA4GA1UdDwEB/wQE\nAwIBhjAQBgkrBgEEAYI3FQEEAwIBADAdBgNVHQ4EFgQU8T2FWLeEIqAP2Eo92jcr\njgF6DckwQQYDVR0gBDowODA2BgorBgEEAaxXg30BMCgwJgYIKwYBBQUHAgEWGmh0\ndHA6Ly9wa2kucG5jaW50Lm5ldC9jcHMAMBkGCSsGAQQBgjcUAgQMHgoAUwB1AGIA\nQwBBMBIGA1UdEwEB/wQIMAYBAf8CAQEwHwYDVR0jBBgwFoAUN1vbX+I9jQyaRwp3\nmpYh7plmorYwUQYDVR0fBEowSDBGoESgQoZAaHR0cDovL3BraS5wbmNpbnQubmV0\nL3BraS9QTkMlMjBFbnRlcnByaXNlJTIwUEtJJTIwUm9vdCUyMENBLmNybDBcBggr\nBgEFBQcBAQRQME4wTAYIKwYBBQUHMAKGQGh0dHA6Ly9wa2kucG5jaW50Lm5ldC9w\na2kvUE5DJTIwRW50ZXJwcmlzZSUyMFBLSSUyMFJvb3QlMjBDQS5jcnQwDQYJKoZI\nhvcNAQELBQADggIBAHgE1ivki4yevy+XFkiPTingM6a2woPVAoGAeGPONc+HMzJh\n9nrUlA/Lz+w+IM7qXFb8QcVF2MSEElN2wmKVU6SecJA28vZOgJol4E14N8dGyCTB\nxHQGcq9qpv1dgtJWvwIyLQcZTrqeIzkgtOA+M3z+BZK/qenQ/rO+SenB0DLwU6yL\ngri9UOdf0YzWEMGAg6uOQJt9hmXlISrspFKZiGvMuiGJYT7mYr4Kh/90b51EL84b\nn43WmLz99qAp+AEUeopO8I3eTPKBnm53aBJ6Ah9eVYKgjKtIqDxdfMytcBC8H1aq\nRroPH64uk3TDLps2j8cg0riEpq2EZqtMMcy7DUw0mDorCc+cd3bpnV7/jfXP0RSb\nGBuirpS5YJcRTDAG7Gm7Va6/5ScdQAiApXCWcqeTBqqn+bYb+0z419HlVZ7Rlyua\n8iCiDxUMxh5Z767Nc0ecQACLVMghBYCe1Ro8Gr6BxFfvgfKUteRBDRWvcDkepD2L\nbr0wIYhdEJ8uB1TwuZddGSA2SrMkyWvywoPSz0rishGEjwvdH6zLfByDCZAE3cZx\nIJAY/Ja7h95K4+qKcz84CyZGSYhUc9FB8PBL84OeZKH4xLwKUxUhcY69TAjEvYiC\nBxya4NG2UAR6EpjsW1Tz84O9WEI4CMW49a9GUeb1MoF2pxWCl/ollXHeKf2q\n-----END CERTIFICATE-----\n",
+                          "publicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgGTViZ4Ai2jh7IOXTUW4Aj27kARFY8c9244nKtMf4T8khSoZiuuXjsCPkTdcD9mb6PiEiPcSqMOqXUiukp01LLfJOIvWZSRp4oHzvvZpu7ROl3Dg/0XTcUYvC8FXzwRRj8WFuo176av523Hg44JiOk4QzNJ29C9ftNyriCnnQXRlCAjjZV2UMAyv76kW7TcZgNk39ab96oogTYRLqksgaOrrLYf93PrPrc+jH5Tvswum3UgPj3GSSjnV9KxEfJPI6fENyzsgYMPjJ3x/bMG0zlEYYJXXwaSMajPq13hwVJIQovOxnQBLQaVTp9s3bLpOlMLQKzcloKmjhfPwZH2tQIDAQAB",
+                          "publicKeyAlgorithm": "RSA",
+                          "publicKeyFormat": "X.509",
+                          "selfSigned": false,
+                          "serialNumber": "1739458125565877406418825161130579517952229391",
+                          "sha1Fingerprint": "59f1802bb2b0ef1fc4048e14857877113e052f7e",
+                          "sigAlgName": "SHA256WITHRSA",
+                          "subjectAlternativeNames": [],
+                          "subjectCN": "PNC Enterprise PKI TLS1 CA",
+                          "subjectRDNs": {
+                            "C": "US",
+                            "CN": "PNC Enterprise PKI TLS1 CA",
+                            "DC": "net",
+                            "L": "Pittsburgh",
+                            "O": "PNC Financial Services Group",
+                            "OU": "Intermediate Certificate Authority",
+                            "ST": "Pennsylvania"
+                          },
+                          "version": 3
+                        }
+                      ],
+                      "customCertificates": [],
+                      "customValidCnValues": [
+                        "{{Origin Hostname}}",
+                        "{{Forward Host Header}}",
+                        "mypay-origin-gf1.pnc.com",
+                        "mypay-origin-gf2.pnc.com",
+                        "mypay.thepaychoice.com",
+                        "mypay.pnc.com"
+                      ],
+                      "enableTrueClientIp": true,
+                      "forwardHostHeader": "REQUEST_HOST_HEADER",
+                      "hostname": "pse_prod_mypay.pnc.com_ha_gf2.pnc.com.akadns.net",
+                      "httpPort": 80,
+                      "httpsPort": 443,
+                      "originCertificate": "",
+                      "originCertsToHonor": "COMBO",
+                      "originSni": false,
+                      "originType": "CUSTOMER",
+                      "ports": "",
+                      "standardCertificateAuthorities": [
+                        "akamai-permissive",
+                        "THIRD_PARTY_AMAZON"
+                      ],
+                      "trueClientIpClientSetting": false,
+                      "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+                      "verificationMode": "CUSTOM"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "DCID",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "GF2"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "GF2"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_DCID_TABLE",
+                      "variableValue": "161.150.116.56=GF1~161.150.40.42=GF2"
+                    }
+                  },
+                  {
+                    "name": "customBehavior",
+                    "options": {
+                      "behaviorId": "cbe_114685786"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "",
+                "criteria": [],
+                "criteriaMustSatisfy": "all",
+                "name": "Site Persistence Cookie"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Site Persistence"
+          }
+        ],
+        "comments": "",
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "mypay.pnc.com",
+                "mypay.thepaychoice.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin_mypay.pnc.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "enhancedAkamaiProtocol",
+            "options": {
+              "display": ""
+            }
+          },
+          {
+            "name": "http2",
+            "options": {
+              "enabled": ""
+            }
+          },
+          {
+            "name": "allowTransferEncoding",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "removeVary",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "sureRoute",
+            "options": {
+              "customMap": "www.pnc.com.akasrg.akamai.com",
+              "enableCustomKey": false,
+              "enabled": true,
+              "forceSslForward": false,
+              "raceStatTtl": "30m",
+              "srDownloadLinkTitle": "",
+              "testObjectUrl": "/akamai/sureroute-test-object.html",
+              "toHostStatus": "INCOMING_HH",
+              "type": "CUSTOM_MAP"
+            }
+          },
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_197183921"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ORIGIN_RESPONSE"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/html*",
+                    "text/*",
+                    "application/javascript",
+                    "application/x-javascript",
+                    "application/x-javascript*",
+                    "application/json",
+                    "application/x-json",
+                    "application/*+json",
+                    "application/*+xml",
+                    "application/text",
+                    "application/vnd.microsoft.icon",
+                    "application/vnd-ms-fontobject",
+                    "application/x-font-ttf",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/xmlfont/eot",
+                    "application/xml",
+                    "font/opentype",
+                    "font/otf",
+                    "font/eot",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible Objects"
+          }
+        ],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "LESSER",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "1d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "css",
+                    "js"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "CSS and JavaScript"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "7d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "bmp",
+                    "gif",
+                    "ico",
+                    "jpeg",
+                    "jpg",
+                    "png",
+                    "woff",
+                    "woff2",
+                    "eot",
+                    "svg",
+                    "aif",
+                    "aiff",
+                    "au",
+                    "avi",
+                    "bin",
+                    "cab",
+                    "carb",
+                    "cct",
+                    "cdf",
+                    "class",
+                    "doc",
+                    "dcr",
+                    "dtd",
+                    "exe",
+                    "flv",
+                    "gcf",
+                    "gff",
+                    "grv",
+                    "hdml",
+                    "hqx",
+                    "ini",
+                    "mov",
+                    "mp3",
+                    "nc",
+                    "pct",
+                    "pdf",
+                    "ppc",
+                    "pws",
+                    "swa",
+                    "swf",
+                    "txt",
+                    "vbs",
+                    "w32",
+                    "wav",
+                    "wbmp",
+                    "wml",
+                    "wmlc",
+                    "wmls",
+                    "wmlsc",
+                    "xsd",
+                    "zip",
+                    "pict",
+                    "tif",
+                    "tiff",
+                    "mid",
+                    "midi",
+                    "ttf",
+                    "otf",
+                    "svgz",
+                    "webp",
+                    "jxr",
+                    "jar",
+                    "jp2",
+                    "Select",
+                    "Items"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Static Content"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "TUNNEL_ORIGIN"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "cacheability",
+                "options": {
+                  "matchOperator": "IS_NOT",
+                  "value": "CACHEABLE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Uncacheable Responses"
+          }
+        ],
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Offload"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "cacheId",
+            "options": {
+              "elements": [
+                "origin"
+              ],
+              "includeValue": true,
+              "optional": true,
+              "rule": "INCLUDE_HEADERS"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "origin",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "CORs Origin Cache Key"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481963"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "breakConnection",
+                "options": {
+                  "enabled": true
+                }
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "BYPASS_CACHE"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "akam_failtest",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "timeout"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Simulate Timeout"
+          },
+          {
+            "behaviors": [],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "failAction",
+                    "options": {
+                      "actionType": "RECREATED_CO",
+                      "contentCustomPath": true,
+                      "contentHostname": "{{builtin.AK_HOST}}",
+                      "contentPath": "/maintenance/outofservice/maintPage.html?reference-number={{user.PMUSER_REFERENCE_NUMBER}}",
+                      "enabled": true,
+                      "preserveQueryString": false
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "509"
+                      ]
+                    }
+                  },
+                  {
+                    "name": "requestCookie",
+                    "options": {
+                      "cookieName": "akam_failtest",
+                      "matchCaseSensitiveName": true,
+                      "matchCaseSensitiveValue": true,
+                      "matchOperator": "IS",
+                      "matchWildcardName": false,
+                      "matchWildcardValue": false,
+                      "value": "oos"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "OutOfService Failover"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "failAction",
+                    "options": {
+                      "actionType": "RECREATED_CO",
+                      "contentCustomPath": true,
+                      "contentHostname": "{{builtin.AK_HOST}}",
+                      "contentPath": "/maintenance/timeout/index.html?reference-number={{user.PMUSER_REFERENCE_NUMBER}}",
+                      "enabled": true,
+                      "preserveQueryString": false
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "",
+                "criteria": [
+                  {
+                    "name": "originTimeout",
+                    "options": {
+                      "matchOperator": "ORIGIN_TIMED_OUT"
+                    }
+                  },
+                  {
+                    "name": "matchResponseCode",
+                    "options": {
+                      "matchOperator": "IS_ONE_OF",
+                      "values": [
+                        "500",
+                        "502",
+                        "503",
+                        "504"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "Timeout Failover"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                  "values": [
+                    "/app/*",
+                    "/api/*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Path Exclusion"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "failAction",
+                "options": {
+                  "actionType": "RECREATED_CO",
+                  "contentCustomPath": true,
+                  "contentHostname": "{{builtin.AK_HOST}}",
+                  "contentPath": "/maintenance/error/access_denied.htm?reference-number={{user.PMUSER_REFERENCE_NUMBER}}",
+                  "enabled": true,
+                  "preserveQueryString": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "matchAdvanced",
+                "options": {
+                  "closeXml": "</match:regex>\n  </match:variable>\n</match:response.status>",
+                  "description": "",
+                  "openXml": "<match:response.status value=\"403\" result=\"true\">\n   <match:variable name=\"AK_FIREWALL_DENY_RULEID\" value=\"?*\" value-wildcard=\"on\">\n      <match:regex string=\"%(AK_FIREWALL_DENY_RULEID)\" regex=\".*IPBLOCK-.*\" result=\"false\">"
+                },
+                "uuid": "6201d263-4689-4d54-b543-a12f4664b632"
+              },
+              {
+                "name": "requestCookie",
+                "options": {
+                  "cookieName": "akam_failtest",
+                  "matchCaseSensitiveName": true,
+                  "matchCaseSensitiveValue": true,
+                  "matchOperator": "IS",
+                  "matchWildcardName": false,
+                  "matchWildcardValue": false,
+                  "value": "waf"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "WAF denied page",
+            "uuid": "d51a2f25-12c9-4657-81a8-3bd0894a460e"
+          }
+        ],
+        "comments": "Set Matching Criteria to match on Human / main pages/",
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "SEC-FETCH-DEST",
+              "matchCaseSensitiveValue": true,
+              "matchOperator": "IS_ONE_OF",
+              "matchWildcardName": false,
+              "matchWildcardValue": false,
+              "values": [
+                "document"
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "values": [
+                "/",
+                "/maintenance/error/access_denied.htm",
+                "/maintenance/outofservice/maintPage.html",
+                "/maintenance/timeout/index.html"
+              ]
+            }
+          },
+          {
+            "name": "fileExtension",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "htm",
+                "html",
+                "ht"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Site Failover",
+        "uuid": "50198fa7-1b83-4de7-90ea-26bf075d8746"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "advanced",
+            "options": {
+              "description": "Setup reference error header",
+              "xml": "<edgeservices:modify-outgoing-response.add-error-reference-header>on</edgeservices:modify-outgoing-response.add-error-reference-header>"
+            },
+            "uuid": "9efc003f-42fa-4579-a76d-02c1752d9a3a"
+          },
+          {
+            "name": "setVariable",
+            "options": {
+              "extractLocation": "RESPONSE_HEADER",
+              "responseHeaderName": "X-Reference-Error",
+              "transform": "NONE",
+              "valueSource": "EXTRACT",
+              "variableName": "PMUSER_REFERENCE_NUMBER"
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "setVariable",
+                "options": {
+                  "extractLocation": "QUERY_STRING",
+                  "queryParameterName": "reference-number",
+                  "transform": "URL_DECODE",
+                  "valueSource": "EXTRACT",
+                  "variableName": "PMUSER_REFERENCENUMBER"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "setVariable",
+                    "options": {
+                      "transform": "NONE",
+                      "valueSource": "EXPRESSION",
+                      "variableName": "PMUSER_REFNUMMATCH",
+                      "variableValue": "true"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "regularExpression",
+                    "options": {
+                      "caseSensitive": true,
+                      "matchString": "{{user.PMUSER_REFERENCENUMBER}}",
+                      "regex": "^[a-f0-9\\.]{17,31}$"
+                    }
+                  },
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchOperator": "IS_EMPTY",
+                      "variableName": "PMUSER_REFERENCENUMBER"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "any",
+                "name": "Check Input"
+              },
+              {
+                "behaviors": [
+                  {
+                    "name": "denyAccess",
+                    "options": {
+                      "enabled": true,
+                      "reason": "default-deny-bad-reference-number"
+                    }
+                  }
+                ],
+                "children": [],
+                "criteria": [
+                  {
+                    "name": "matchVariable",
+                    "options": {
+                      "matchCaseSensitive": true,
+                      "matchOperator": "IS_ONE_OF",
+                      "matchWildcard": false,
+                      "variableName": "PMUSER_REFNUMMATCH",
+                      "variableValues": [
+                        "false"
+                      ]
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "Block if false"
+              }
+            ],
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "values": [
+                    "/maintenance/error/access_denied.htm",
+                    "/maintenance/outofservice/maintPage.html",
+                    "/maintenance/timeout/index.html"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Reference Number Input Validation"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "netStorage": {
+                    "cpCode": 1112074,
+                    "downloadDomainName": "pncpse.download.akamai.com",
+                    "g2oToken": null
+                  },
+                  "originType": "NET_STORAGE"
+                }
+              },
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "REPLACE",
+                  "keepQueryString": false,
+                  "match": "/maintenance/",
+                  "matchMultiple": true,
+                  "targetPath": "/Prod/mypay.pnc.com/maintenance/"
+                }
+              },
+              {
+                "name": "advanced",
+                "options": {
+                  "description": "Include Reference # in the error page",
+                  "xml": "<match:uri.query-string name-case=\"off\" name=\"reference-number\">\n<match:uri.ext value=\"html htm\">\n  <assign:extract-value>\n    <location>Query_String</location>\n    <location-id>reference-number</location-id>\n    <variable-name>REFERENCE_NUMBER</variable-name>\n  </assign:extract-value>\n  <assign:variable>\n    <name>REFERENCE_NUMBER</name>\n    <value>%(REFERENCE_NUMBER)</value>\n  </assign:variable>\n  <edgecomputing:processor>\n    <value>akamaizer</value>\n    <allow-akamaizer>on</allow-akamaizer>\n    <status>on</status>\n  </edgecomputing:processor>\n <edgecomputing:akamaizer.tag-filter>\n    <!-- Overwrite the basic incident number with the passed in parameter -->\n    <rule>/1234/$(REFERENCE_NUMBER)/</rule>\n    <scope>page</scope>\n    <flags>g</flags>\n    <onmatch>stop</onmatch>\n    <type>include</type>\n  </edgecomputing:akamaizer.tag-filter>\n</match:uri.ext>\n</match:uri.query-string>"
+                },
+                "uuid": "bfd45a32-2e66-43e9-8623-44155c72cabb"
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "10m"
+                }
+              },
+              {
+                "name": "cacheError",
+                "options": {
+                  "enabled": true,
+                  "preserveStale": true,
+                  "ttl": "30s"
+                }
+              },
+              {
+                "name": "cacheKeyQueryParams",
+                "options": {
+                  "behavior": "IGNORE_ALL"
+                }
+              },
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "BUST"
+                }
+              }
+            ],
+            "children": [
+              {
+                "behaviors": [
+                  {
+                    "name": "customBehavior",
+                    "options": {
+                      "behaviorId": "cbe_196766152"
+                    }
+                  }
+                ],
+                "children": [],
+                "comments": "",
+                "criteria": [
+                  {
+                    "name": "requestMethod",
+                    "options": {
+                      "matchOperator": "IS",
+                      "value": "POST"
+                    }
+                  }
+                ],
+                "criteriaMustSatisfy": "all",
+                "name": "POST to GET"
+              }
+            ],
+            "criteria": [],
+            "criteriaMustSatisfy": "any",
+            "name": "Serve /maintenance/ from Netstorage",
+            "uuid": "f81bfecf-e48d-4037-b2fa-b2cb26ef503f"
+          }
+        ],
+        "comments": "Should be path to exclude from a path match.",
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "values": [
+                "/maintenance/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "any",
+        "name": "Serve from Netstorage",
+        "uuid": "96efacba-08a4-49ff-bbaf-569fe8416572"
+      },
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "origin",
+                "options": {
+                  "netStorage": {
+                    "cpCode": 1112074,
+                    "downloadDomainName": "pncpse.download.akamai.com",
+                    "g2oToken": null
+                  },
+                  "originType": "NET_STORAGE"
+                }
+              },
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "REPLACE",
+                  "keepQueryString": true,
+                  "match": "/content/",
+                  "matchMultiple": true,
+                  "targetPath": "/Prod/mypay.pnc.com/content/"
+                }
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "10m"
+                }
+              },
+              {
+                "name": "cacheError",
+                "options": {
+                  "enabled": true,
+                  "preserveStale": true,
+                  "ttl": "30s"
+                }
+              },
+              {
+                "name": "cacheKeyQueryParams",
+                "options": {
+                  "behavior": "IGNORE_ALL"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Hostname (NA in Prod)"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "MATCHES_ONE_OF",
+              "values": [
+                "/content/*"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Serve Netstorage /content/*"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": false,
+              "validMode": false
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Added forward request header X-AKAMAI set to true, to indicate to origin the request came from Akamai, and include TLS protocol version and cipher string used when client connects to Akamai Edge server.",
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "CLIENT_IP",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "CLIENT_IP",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "CLIENT_IP remove"
+      }
+    ],
+    "comments": "",
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "uuid": "default",
+    "variables": [
+      {
+        "description": "Placeholder for DC-IP/Cookie Value table",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": "127.0.0.1=GF0"
+      },
+      {
+        "description": "Reference Number for input inspection",
+        "hidden": false,
+        "name": "PMUSER_REFERENCENUMBER",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "Reference Number valid boolean",
+        "hidden": false,
+        "name": "PMUSER_REFNUMMATCH",
+        "sensitive": false,
+        "value": "false"
+      },
+      {
+        "description": "",
+        "hidden": false,
+        "name": "PMUSER_DCID",
+        "sensitive": false,
+        "value": ""
+      },
+      {
+        "description": "extract for dfm_logic",
+        "hidden": false,
+        "name": "PMUSER_REFERENCE_NUMBER",
+        "sensitive": false,
+        "value": ""
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "Enabling cookie logging can lead to instances of PII or other PCI data being saved to logs in plain text. We do not recommend saving all cookies, however you may still add selected cookies you determine to be safe to save.",
+      "errorLocation": "#/rules/behaviors/4",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.cookies_logging_not_recommended"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/0/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/0/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Origin Server` within a match on `Request Cookie`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/0/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/0/children/0/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "With `Cache ID Modification` within a match on `Request Header`, the content can\u2019t be purged by URL. Contact your Akamai representative to explore alternative methods for making your content purgeable.",
+      "errorLocation": "#/rules/children/3/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_condition"
+    },
+    {
+      "detail": "The input to option Alternate Hostname in This Property of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/1/children/0/behaviors/0/options/contentHostname",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The input to option Modified Path of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/1/children/0/behaviors/0/options/contentPath",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "To ensure the `Site Failover` behavior works correctly, you should use it within a match such as Response Status Code or Origin Timeout.",
+      "errorLocation": "#/rules/children/4/children/1/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "The input to option Alternate Hostname in This Property of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/1/children/1/behaviors/0/options/contentHostname",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The input to option Modified Path of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/1/children/1/behaviors/0/options/contentPath",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The input to option Alternate Hostname in This Property of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/2/behaviors/0/options/contentHostname",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "The input to option Modified Path of `Site Failover` cannot be validated because of variable expression usage. Because of the use of variables, the value of the option is only known at runtime.",
+      "errorLocation": "#/rules/children/4/children/2/behaviors/0/options/contentPath",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/cannot_validate"
+    },
+    {
+      "detail": "To ensure the `Site Failover` behavior works correctly, you should use it within a match such as Response Status Code or Origin Timeout.",
+      "errorLocation": "#/rules/children/4/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_condition"
+    },
+    {
+      "detail": "Using `Set Variable` to extract response data requires expertise in how Akamai Edge servers process requests and execute metadata.  If you are unsure how this affects your property, contact your Akamai Technical representative, and test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/5/behaviors/1",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.extract_responses_warning"
+    },
+    {
+      "detail": "Matching on `Regex` can have a performance impact.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/5/children/0/children/0/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    },
+    {
+      "detail": "When your `Origin Server` is set to NetStorage, enable Cache HTTP Error Responses with a TTL of at least 30 seconds.",
+      "errorLocation": "#/rules/children/5/children/1/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "When your `Origin Server` is set to NetStorage, enable Cache HTTP Error Responses with a TTL of at least 30 seconds.",
+      "errorLocation": "#/rules/children/6/children/0/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/need_feature"
+    },
+    {
+      "detail": "NetStorage `Origin Server` ignores the query parameters forwarded to it. You should set the &quot;Keep the query parameters&quot; option in `Modify Outgoing Request Path` to &quot;No&quot;. This will enhance the cacheability and offload.",
+      "errorLocation": "#/rules/children/6/children/0/behaviors/1",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/incompatible_features"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/8/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

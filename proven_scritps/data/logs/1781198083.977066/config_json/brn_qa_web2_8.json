@@ -1,0 +1,926 @@
+{
+  "accountId": "act_1-HTO8D",
+  "comments": "WAFC-1608 (BRN) - General Configuration Request - Sync QA and PROD HTTP Methods - Adding Paths to enable PUT Method",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "02ff541bfbf9b30f8d39a0dc0e63226ba868a7fe",
+  "groupId": "grp_307404",
+  "propertyId": "prp_1298688",
+  "propertyName": "brn_qa_web2",
+  "propertyVersion": 8,
+  "ruleFormat": "v2021-09-22",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "ORIGIN_HOSTNAME",
+          "compress": true,
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}",
+            "servicelinkqa.pnc.com"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "brn_qa_www-qa.pncalert.com_wlb_gfb.pnc-qa.com.akadns.net",
+          "httpPort": 80,
+          "httpsPort": 443,
+          "originCertificate": "",
+          "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+          "originSni": true,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive",
+            "THIRD_PARTY_AMAZON"
+          ],
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "verificationMode": "CUSTOM"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "value": {
+            "cpCodeLimits": null,
+            "createdDate": 1765307864000,
+            "description": "www-qa.pncalert.com",
+            "id": 1932887,
+            "name": "www-qa.pncalert.com",
+            "products": [
+              "Fresca"
+            ]
+          }
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [
+          {
+            "name": "dnsAsyncRefresh",
+            "options": {
+              "enabled": true,
+              "timeout": "2h"
+            }
+          },
+          {
+            "name": "timeout",
+            "options": {
+              "value": "5s"
+            }
+          },
+          {
+            "name": "readTimeout",
+            "options": {
+              "value": "120s"
+            }
+          },
+          {
+            "name": "report",
+            "options": {
+              "logAcceptLanguage": true,
+              "logCookies": "ALL",
+              "logCustomLogField": false,
+              "logHost": true,
+              "logReferer": true,
+              "logUserAgent": true
+            }
+          },
+          {
+            "name": "httpStrictTransportSecurity",
+            "options": {
+              "enable": true,
+              "includeSubDomains": false,
+              "maxAge": "ONE_YEAR",
+              "preload": false,
+              "redirect": true,
+              "redirectStatusCode": 301
+            }
+          },
+          {
+            "name": "edgeScape",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "allowPost",
+            "options": {
+              "allowWithoutContentLength": false,
+              "enabled": true
+            }
+          },
+          {
+            "name": "siteShield",
+            "options": {
+              "ssmap": {
+                "hasMixedHosts": false,
+                "name": "PNC SiteShield - QA Main (s3908.akamaiedge.net)",
+                "src": "PREVIOUS_MAP",
+                "srmap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+                "value": "s3908.akamaiedge.net"
+              }
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Default Basic"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481734"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481744"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481782"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481797"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_178045644"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_233754898"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_197183921"
+            }
+          },
+          {
+            "name": "customBehavior",
+            "options": {
+              "behaviorId": "cbe_219481911"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Default Advanced"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "origin",
+            "options": {
+              "cacheKeyHostname": "ORIGIN_HOSTNAME",
+              "compress": true,
+              "customValidCnValues": [
+                "{{Origin Hostname}}",
+                "{{Forward Host Header}}",
+                "servicelinkqa.pnc.com"
+              ],
+              "enableTrueClientIp": true,
+              "forwardHostHeader": "REQUEST_HOST_HEADER",
+              "hostname": "brn_qa_www-qa.pncalert.com_wlb_gfb.pnc-qa.com.akadns.net",
+              "httpPort": 80,
+              "httpsPort": 443,
+              "originCertificate": "",
+              "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+              "originSni": false,
+              "originType": "CUSTOMER",
+              "ports": "",
+              "standardCertificateAuthorities": [
+                "akamai-permissive",
+                "THIRD_PARTY_AMAZON"
+              ],
+              "trueClientIpClientSetting": false,
+              "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+              "verificationMode": "CUSTOM"
+            }
+          },
+          {
+            "name": "cpCode",
+            "options": {
+              "value": {
+                "cpCodeLimits": null,
+                "createdDate": 1765307864000,
+                "description": "www-qa.pncalert.com",
+                "id": 1932887,
+                "name": "www-qa.pncalert.com",
+                "products": [
+                  "Fresca"
+                ]
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "PREPEND",
+                  "keepQueryString": true,
+                  "targetPathPrepend": "/nonxml/ETS_ingress/workforce/dynamic/pncalert/"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "This is UI traffic",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/api/v*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Path Prepend - /home/"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "rewriteUrl",
+                "options": {
+                  "behavior": "PREPEND",
+                  "keepQueryString": true,
+                  "targetPathPrepend": "/nonxml/ETS_ingress/workforce/dynamic/api/"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "This is api traffic",
+            "criteria": [
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/api/v*"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Path Prepend - /api/"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "www-qa.pncalert.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Origin_www-qa.pncalert.com"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "enhancedAkamaiProtocol",
+            "options": {
+              "display": ""
+            }
+          },
+          {
+            "name": "http2",
+            "options": {
+              "enabled": ""
+            }
+          },
+          {
+            "name": "allowTransferEncoding",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "removeVary",
+            "options": {
+              "enabled": true
+            }
+          },
+          {
+            "name": "sureRoute",
+            "options": {
+              "customMap": "PNC-Bank-National-Association-e6128.akasrg.akamai.com",
+              "enableCustomKey": false,
+              "enabled": true,
+              "forceSslForward": false,
+              "raceStatTtl": "30m",
+              "srDownloadLinkTitle": "",
+              "testObjectUrl": "/akamai/sureroute-test-object.html",
+              "toHostStatus": "INCOMING_HH",
+              "type": "CUSTOM_MAP"
+            }
+          },
+          {
+            "name": "prefetch",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "gzipResponse",
+                "options": {
+                  "behavior": "ALWAYS"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Compresses content to improve performance of clients with slow connections. Applies Last Mile Acceleration to requests when the returned object supports gzip compression.",
+            "criteria": [
+              {
+                "name": "contentType",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "matchWildcard": true,
+                  "values": [
+                    "text/*",
+                    "application/javascript",
+                    "application/x-javascript",
+                    "application/x-javascript*",
+                    "application/json",
+                    "application/x-json",
+                    "application/*+json",
+                    "application/*+xml",
+                    "application/text",
+                    "application/vnd.microsoft.icon",
+                    "application/vnd-ms-fontobject",
+                    "application/x-font-ttf",
+                    "application/x-font-opentype",
+                    "application/x-font-truetype",
+                    "application/xmlfont/eot",
+                    "application/xml",
+                    "font/opentype",
+                    "font/otf",
+                    "font/eot",
+                    "image/svg+xml",
+                    "image/vnd.microsoft.icon"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Compressible Objects"
+          }
+        ],
+        "comments": "Improves the performance of delivering objects to end users. Behaviors in this rule are applied to all requests as appropriate.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Performance"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          },
+          {
+            "name": "cacheError",
+            "options": {
+              "enabled": true,
+              "preserveStale": true,
+              "ttl": "10s"
+            }
+          },
+          {
+            "name": "downstreamCache",
+            "options": {
+              "allowBehavior": "LESSER",
+              "behavior": "ALLOW",
+              "sendHeaders": "CACHE_CONTROL_AND_EXPIRES",
+              "sendPrivate": false
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "cacheId",
+                "options": {
+                  "elements": [
+                    "origin"
+                  ],
+                  "includeValue": true,
+                  "optional": true,
+                  "rule": "INCLUDE_HEADERS"
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "CORs Origin Cache Key"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "1d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for CSS and JavaScript objects that are cached on the edge server. Because these object types are dynamic, the TTL is brief.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "css",
+                    "js"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "CSS and JavaScript"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "MAX_AGE",
+                  "mustRevalidate": false,
+                  "ttl": "7d"
+                }
+              },
+              {
+                "name": "prefreshCache",
+                "options": {
+                  "enabled": true,
+                  "prefreshval": 90
+                }
+              },
+              {
+                "name": "prefetchable",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default caching behavior for images, music, and similar objects that are cached on the edge server. Because these object types are static, the TTL is long.",
+            "criteria": [
+              {
+                "name": "fileExtension",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "IS_ONE_OF",
+                  "values": [
+                    "aif",
+                    "aiff",
+                    "au",
+                    "avi",
+                    "bin",
+                    "bmp",
+                    "cab",
+                    "carb",
+                    "cct",
+                    "cdf",
+                    "class",
+                    "doc",
+                    "dcr",
+                    "dtd",
+                    "exe",
+                    "flv",
+                    "gcf",
+                    "gff",
+                    "gif",
+                    "grv",
+                    "hdml",
+                    "hqx",
+                    "ico",
+                    "ini",
+                    "jpeg",
+                    "jpg",
+                    "mov",
+                    "mp3",
+                    "nc",
+                    "pct",
+                    "pdf",
+                    "png",
+                    "ppc",
+                    "pws",
+                    "swa",
+                    "swf",
+                    "txt",
+                    "vbs",
+                    "w32",
+                    "wav",
+                    "wbmp",
+                    "wml",
+                    "wmlc",
+                    "wmls",
+                    "wmlsc",
+                    "xsd",
+                    "zip",
+                    "pict",
+                    "tif",
+                    "tiff",
+                    "mid",
+                    "midi",
+                    "ttf",
+                    "eot",
+                    "woff",
+                    "woff2",
+                    "otf",
+                    "svg",
+                    "svgz",
+                    "webp",
+                    "jxr",
+                    "jar",
+                    "jp2"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "any",
+            "name": "Static Objects"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "downstreamCache",
+                "options": {
+                  "behavior": "TUNNEL_ORIGIN"
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Overrides the default downstream caching behavior for uncacheable object types. Instructs the edge server to pass Cache-Control and/or Expire headers from the origin to the client.",
+            "criteria": [
+              {
+                "name": "cacheability",
+                "options": {
+                  "matchOperator": "IS_NOT",
+                  "value": "CACHEABLE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "Uncacheable Responses"
+          }
+        ],
+        "comments": "Controls caching, which offloads traffic away from the origin. Most objects types are not cached. However, the child rules override this behavior for certain subsets of requests.",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Offload"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "allHttpInCacheHierarchy",
+            "options": {
+              "enabled": true
+            }
+          }
+        ],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "allowPut",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "comments": "Allowing put to announcements & alerts",
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "PUT"
+                }
+              },
+              {
+                "name": "path",
+                "options": {
+                  "matchCaseSensitive": false,
+                  "matchOperator": "MATCHES_ONE_OF",
+                  "normalize": false,
+                  "values": [
+                    "/api/v1/*",
+                    "/home/admin/alerts",
+                    "/home/admin/announcements",
+                    "/api/v1/alerts",
+                    "/api/v1/announcements",
+                    "/home/admin/links",
+                    "/api/v1/links"
+                  ]
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "PUT"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowDelete",
+                "options": {
+                  "enabled": false
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "HTTP_DELETE"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "DELETE"
+          },
+          {
+            "behaviors": [
+              {
+                "name": "allowOptions",
+                "options": {
+                  "enabled": true
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [
+              {
+                "name": "requestMethod",
+                "options": {
+                  "matchOperator": "IS",
+                  "value": "OPTIONS"
+                }
+              }
+            ],
+            "criteriaMustSatisfy": "all",
+            "name": "OPTIONS"
+          }
+        ],
+        "criteria": [],
+        "criteriaMustSatisfy": "any",
+        "name": "Method Permitted"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE",
+              "newHeaderValue": "akamai",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-VERSION",
+              "newHeaderValue": "{{builtin.AK_TLS_VERSION}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-TLS-CIPHER",
+              "newHeaderValue": "{{builtin.AK_TLS_CIPHER_NAME}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          },
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "MODIFY",
+              "avoidDuplicateHeaders": true,
+              "customHeaderName": "X-EDGE-FORWARDED-HOST",
+              "newHeaderValue": "{{builtin.AK_HOST}}",
+              "standardModifyHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "comments": "Added forward request header X-AKAMAI set to true, to indicate to origin the request came from Akamai, and include TLS protocol version and cipher string used when client connects to Akamai Edge server.",
+        "criteria": [
+          {
+            "name": "requestType",
+            "options": {
+              "matchOperator": "IS",
+              "value": "CLIENT_REQ"
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "X-EDGE"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "modifyOutgoingRequestHeader",
+            "options": {
+              "action": "DELETE",
+              "customHeaderName": "CLIENT_IP",
+              "standardDeleteHeaderName": "OTHER"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "requestHeader",
+            "options": {
+              "headerName": "CLIENT_IP",
+              "matchOperator": "EXISTS",
+              "matchWildcardName": false
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "CLIENT_IP remove"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "denyAccess",
+            "options": {
+              "enabled": true,
+              "reason": "datapower-path-deny"
+            }
+          }
+        ],
+        "children": [],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "matchCaseSensitive": false,
+              "matchOperator": "DOES_NOT_MATCH_ONE_OF",
+              "normalize": false,
+              "values": [
+                "/home/*",
+                "/api/v*",
+                "/nonxml/ETS_ingress/workforce/pncalert/*",
+                "/nonxml/ETS_ingress/workforce/dynamic/api/*"
+              ]
+            }
+          },
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "dummy.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "Path Protect - Disabled"
+      },
+      {
+        "behaviors": [
+          {
+            "name": "strictHeaderParsing",
+            "options": {
+              "strictMode": true,
+              "validMode": true
+            }
+          }
+        ],
+        "children": [],
+        "comments": "",
+        "criteria": [],
+        "criteriaMustSatisfy": "all",
+        "name": "Strict Header Parsing"
+      }
+    ],
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "variables": [
+      {
+        "description": "Placeholder for DC-IP/Cookie Value table",
+        "hidden": false,
+        "name": "PMUSER_DCID_TABLE",
+        "sensitive": false,
+        "value": "10.10.10.10=GF0"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "Enabling cookie logging can lead to instances of PII or other PCI data being saved to logs in plain text. We do not recommend saving all cookies, however you may still add selected cookies you determine to be safe to save.",
+      "errorLocation": "#/rules/children/0/behaviors/3",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.cookies_logging_not_recommended"
+    },
+    {
+      "detail": "If the redirect option in `HTTP Strict Transport Security (HSTS)` is enabled, your site must be accessible via HTTPS URLs, otherwise users will not be able to access your site.",
+      "errorLocation": "#/rules/children/0/behaviors/4",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.hsts_redirect_requires_secure"
+    },
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/children/2/behaviors/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    },
+    {
+      "detail": "The OPTIONS request will always be passed to the origin (and the origin's response back to the client) with no intermediate caching of the response.",
+      "errorLocation": "#/rules/children/5/children/2/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.options_with_webdav"
+    },
+    {
+      "detail": "Matching on `Request Type` requires thorough understanding of the way Akamai Edge servers process requests.  If you are unsure about how this will affect your property, please contact your Akamai Technical representative, and please test thoroughly on staging before activating on production.",
+      "errorLocation": "#/rules/children/6/criteria/0",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.general_warning"
+    }
+  ]
+}

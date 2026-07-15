@@ -1,0 +1,119 @@
+{
+  "accountId": "act_1-HTO8D",
+  "contractId": "ctr_V-4TWQ51Q",
+  "defaultCPCode": {
+    "cpCodeLimits": null,
+    "createdDate": 1772724415000,
+    "description": "cpcode-MzcwMzQ4MTQtMTk1",
+    "id": 1979168,
+    "name": "cpcode-MzcwMzQ4MTQtMTk1",
+    "products": [
+      "Fresca"
+    ]
+  },
+  "etag": "bfe8adaa6fa78a4e32c670c590a30cfae8c53c42",
+  "groupId": "grp_249451",
+  "propertyId": "prp_1325746",
+  "propertyName": "aki-test-two-qa.pnc.com",
+  "propertyVersion": 1,
+  "ruleFormat": "latest",
+  "rules": {
+    "behaviors": [
+      {
+        "name": "cpCode",
+        "options": {
+          "enableDefaultContentProviderCode": true
+        }
+      },
+      {
+        "name": "caching",
+        "options": {
+          "behavior": "BYPASS_CACHE"
+        }
+      },
+      {
+        "name": "origin",
+        "options": {
+          "cacheKeyHostname": "REQUEST_HOST_HEADER",
+          "compress": true,
+          "customValidCnValues": [
+            "{{Origin Hostname}}",
+            "{{Forward Host Header}}"
+          ],
+          "enableTrueClientIp": true,
+          "forwardHostHeader": "REQUEST_HOST_HEADER",
+          "hostname": "aki_qa_aki-test-two-qa.pnc.com_wlb_gfb.pnc-qa.com.akadns.net",
+          "http2Enabled": false,
+          "httpPort": 80,
+          "httpsPort": 443,
+          "ipVersion": "IPV4",
+          "minTlsVersion": "DYNAMIC",
+          "originCertificate": "",
+          "originCertsToHonor": "STANDARD_CERTIFICATE_AUTHORITIES",
+          "originSni": false,
+          "originType": "CUSTOMER",
+          "ports": "",
+          "standardCertificateAuthorities": [
+            "akamai-permissive"
+          ],
+          "tlsVersionTitle": "",
+          "trueClientIpClientSetting": false,
+          "trueClientIpHeader": "CNP-TRUE-CLIENTIP",
+          "verificationMode": "CUSTOM"
+        }
+      }
+    ],
+    "children": [
+      {
+        "behaviors": [],
+        "children": [
+          {
+            "behaviors": [
+              {
+                "name": "redirect",
+                "options": {
+                  "destinationHostname": "OTHER",
+                  "destinationHostnameOther": "aki-test-one-qa.pnc.com",
+                  "destinationPath": "SAME_AS_REQUEST",
+                  "destinationProtocol": "HTTPS",
+                  "mobileDefaultChoice": "DEFAULT",
+                  "queryString": "APPEND",
+                  "responseCode": 302
+                }
+              }
+            ],
+            "children": [],
+            "criteria": [],
+            "criteriaMustSatisfy": "all",
+            "name": "Default Redirect"
+          }
+        ],
+        "criteria": [
+          {
+            "name": "hostname",
+            "options": {
+              "matchOperator": "IS_ONE_OF",
+              "values": [
+                "aki-test-two-qa.pnc.com"
+              ]
+            }
+          }
+        ],
+        "criteriaMustSatisfy": "all",
+        "name": "aki-test-two-qa.pnc.com"
+      }
+    ],
+    "name": "default",
+    "options": {
+      "is_secure": true
+    },
+    "variables": []
+  },
+  "warnings": [
+    {
+      "detail": "If you are changing your `Origin Server` SSL Certificate Verification settings it is strongly recommended that you test on Staging before activating on Production. Failure to test on Staging may result in a service outage.",
+      "errorLocation": "#/rules/behaviors/2",
+      "type": "https://problems.luna.akamaiapis.net/papi/v0/validation/validation_message.ssl_custom_warning_test_staging"
+    }
+  ]
+}

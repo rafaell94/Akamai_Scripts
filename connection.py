@@ -10,24 +10,31 @@ class Connection:
     switchKey = None
     openapiObj = ""
 
-    def __init__(self, edgerc, key):
-        self.switchKey = key
-        self.create_openapi_request(edgerc)
+    def __init__(self, edgerc, key=None, section="default"):
+        self.create_openapi_request(edgerc, section)
+        if section == "default":
+            self.switchKey = key
+        if section == "PS":
+            self.switchKey = None
+        
 
 
     # create a conection object using edgegrid module
-    def create_openapi_request(self, edgercFile):
+    def create_openapi_request(self, edgercFile, section="default"):
         """Create http request object and signs it with Akamai EdgeGridAuth.
 
         Keyword Arguments:
         edgercFile -- .edgerc file on disk containing Akamai API credentials
+        section -- section in the .edgerc file to use (default is "default")
 
         returns dictionary
         """
         try:
             edgerc = EdgeRc(edgercFile)
-            section = 'default'
+            section = section
             baseurl = 'https://{0}'.format(edgerc.get(section, 'host'))
+            if section != "default":
+                self.switchKey = edgerc.get(section, 'account_key', fallback=None)
             s = requests.Session()
             s.auth = EdgeGridAuth.from_edgerc(edgerc, section)
             self.openapiObj = {}
