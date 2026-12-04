@@ -1,3 +1,8 @@
+"""Script that removes advanced-metadata behaviors from listed properties.
+
+Runs the Configuration pipeline in "advanced" mode to create, update and
+activate new property versions on STAGING, dumping the results to del.json.
+"""
 
 from property import Property
 from configurations import Configuration
@@ -7,6 +12,11 @@ import json
 data = None
 
 def main(args):
+    """Run the advanced-metadata removal workflow and print the elapsed time.
+
+    Args:
+        args: Unused.
+    """
     start_time = time.time()
     prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
     activations = ["STAGING"]
@@ -31,6 +41,11 @@ def main(args):
 
 
 def create_report(path):
+    """Write Behavior_Addition.csv summarizing each configuration's results.
+
+    Args:
+        path: Folder in which the CSV report is created.
+    """
     global data
     debugWriter = open(path+"/Behavior_Addition.csv", "w")
 
@@ -109,6 +124,11 @@ def create_report(path):
 
 #main('')
 def review(args):
+    """Build a review-mode Configuration for the listed properties.
+
+    Args:
+        args: Unused.
+    """
     prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
     activations = ["STAGING"]
     data = Configuration("data/input/config_list.txt", prop, activations, False, "advanced",4, True, False, False, "Log ciphers")

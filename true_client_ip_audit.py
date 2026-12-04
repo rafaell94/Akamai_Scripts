@@ -1,3 +1,8 @@
+"""Account-wide audit of True Client IP settings in origin behaviors.
+
+Walks each property's production rule tree collecting True Client IP options
+and writes the findings to TCIP_audit.csv.
+"""
 import json
 import traceback
 from adv_mdt_parsing import AdvMdtParsing
@@ -9,6 +14,12 @@ from tqdm import tqdm
 data = None
 
 def look_for_rule(configuration):
+    """Initialize the result list and scan the production rule-tree JSON.
+
+    Args:
+        configuration: Configuration dict with a 'prod_Version_json' file
+            path; receives a 'trueClientIp' list of findings.
+    """
     configuration["trueClientIp"] = []
     if configuration['prod_Version_json'] is not None:
         with open(configuration['prod_Version_json']) as file:
@@ -16,6 +27,16 @@ def look_for_rule(configuration):
         look_for_rule_helper(config["rules"], configuration)
 
 def process_behaviors(behaviors, configuration):
+    """Collect True Client IP options from each 'origin' behavior.
+
+    Records enableTrueClientIp, trueClientIpHeader and
+    trueClientIpClientSetting (defaulting to False when absent) into the
+    configuration's 'trueClientIp' list.
+
+    Args:
+        behaviors: List of behavior dicts from a rule.
+        configuration: Configuration dict with a 'trueClientIp' list.
+    """
     for behavior in behaviors:
         audit_result = {}
         if behavior["name"] == "origin":
@@ -38,11 +59,22 @@ def process_behaviors(behaviors, configuration):
                 configuration["trueClientIp"].append(audit_result)
 
 def look_for_rule_helper(rules, configuration):
+    """Recursively process all rules in the tree.
+
+    Args:
+        rules: Rule (sub)tree dict with 'behaviors' and 'children'.
+        configuration: Configuration dict passed to process_behaviors.
+    """
     process_behaviors(rules["behaviors"], configuration)
     for child in rules['children']:
         look_for_rule_helper(child, configuration)
 
 def audit_config():
+        """Run look_for_rule over all configurations with a thread pool.
+
+        Uses tqdm to display progress; prints errors with a traceback on
+        failure.
+        """
         global data
         try:
             if data.configurations is not None:
@@ -61,6 +93,7 @@ def audit_config():
             traceback.print_exc()
 
 def create_report():
+    """Write TCIP_audit.csv with per-configuration True Client IP results."""
     global data
     debugWriter = open("TCIP_audit.csv", "w")
 
@@ -112,6 +145,11 @@ def create_report():
 
 
 def main(args):
+    """Bulk-fetch account configurations, audit them and write the report.
+
+    Args:
+        args: Unused.
+    """
     global data
     prop = Property("/Users/rlopezso/.edgerc", "1-KKP3MG")
     #prop = Property("/Users/rlopezso/.edgerc", "1-6JHGX")

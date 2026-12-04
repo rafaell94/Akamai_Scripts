@@ -1,0 +1,13 @@
+group_id,cert_id,config_name,config_source,hostname,origin,sec_conf_name,sec_pol_name,
+grp_135659,304779,test.rafa.cr,,prexat1.advisor.ws.rafa.cr,fd-preprod-cs-cnbh17-dmz-shared-qa-001-wove1-bnfyehc0cugehuek.a01.azurefd.net,WealthServices_xat1,<delivery-config-####>,
+grp_135659,304779,test.rafa.cr,,xat1-dtcc-imaging.rafa.cr,xat1-dtcc-imaging.extadcqual.bnymellon.com,,,
+grp_135659,304779,test.rafa.cr,,xat1-pershingx.rafa.cr,xat1-pershingx.extadcqual.bnymellon.com,,,
+grp_135659,304779,test.rafa.cr,,xat1.nexuscomplete.ext.rafa.cr,xat1-nexuscomplete-ext.rafa.cr,,,
+grp_135659,304779,test.rafa.cr,,test.rafa.cr,xat1-pershingnexus-ext.rafa.cr,,,
+grp_135659,304779,test.rafa.cr,,xat1.pershingnexus.ext.rafael.cr,xat1-pershingnexus-ext.rafa.cr,,,
+grp_135659,304779,test.rafa.cr,,xat1.pershingnexus.ext.rafa.cr,xat1-pershingnexus-ext.rafa.cr,,,
+grp_135659,304779,test.rafa.cr,,xat123-pershingx.rafa.cr,xat1-pershingx.extadcqual.bnymellon.com,,,
+grp_135659,304779,test.rafa.cr,,xat1233-pershingx.rafa.cr,xat1-pershingx.extadcqual.bnymellon.com,,,
+grp_135659,304779,test.rafa.cr,,xat13-pershingx.rafa.cr,xat1-pershingx.extadcqual.bnymellon.com,,,
+
+

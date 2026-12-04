@@ -1,0 +1,53 @@
+
+======================================================================
+  MIGRATION REPORT — BIND → Akamai EdgeDNS
+  2026-08-20 13:50:32
+======================================================================
+
+Zones Summary:
+  Processed: 6
+  Created:   0
+  Updated:   2
+  Skipped:   3
+  Failed:    1
+
+Records:
+  Created/Updated: 64
+
+======================================================================
+Per-Zone Details:
+======================================================================
+
+~ UPDATED (2):
+  ~ reamsasset.com
+      Added (16):
+        + gv6._domainkey.reamsasset.com CNAME
+        + gv62._domainkey.reamsasset.com CNAME
+        + ppmsg20190106._domainkey.reamsasset.com TXT
+        ... and 13 more
+      Deleted (16):
+        - reamsasset.com RRSIG
+        - reamsasset.com DNSKEY
+        - 00r3tvblhp17ti6acm6tgpjgcpqjqhp1.reamsasset.com RRSIG
+        ... and 13 more
+  ~ scoutinv.com
+      Added (15):
+        + gv6._domainkey.scoutinv.com CNAME
+        + gv62._domainkey.scoutinv.com CNAME
+        + ppmsg20190106._domainkey.scoutinv.com TXT
+        ... and 12 more
+      Deleted (17):
+        - scoutinv.com DNSKEY
+        - scoutinv.com RRSIG
+        - 0pu047f9b4plglfk7p6fhpg1bb833jrl.scoutinv.com RRSIG
+        ... and 14 more
+
+⊘ SKIPPED (3):
+  ⊘ chartwellip.com
+  ⊘ dividendvaluepartners.com
+  ⊘ redwoodfamilywealth.com
+
+✗ FAILED (1):
+  ✗ carillontower.com
+
+======================================================================

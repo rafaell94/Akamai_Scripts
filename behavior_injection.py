@@ -1,3 +1,8 @@
+"""Bulk behavior-injection script that activates new property versions.
+
+Drives the Configuration pipeline to add a datastream behavior to properties
+and activate them on STAGING or PRODUCTION, writing a CSV report.
+"""
 
 from property import Property
 from configurations import Configuration
@@ -6,6 +11,11 @@ import time
 data = None
 
 def main(args):
+        """Run the production activation workflow and print the elapsed time.
+
+        Args:
+            args: Unused.
+        """
         start_time = time.time()
         #activate_stg("1-1CLC")
         #activate_only_stg("1-1CLC", "logs/1613496459.141837/configurations_data.pkl")
@@ -17,6 +27,14 @@ def main(args):
         print("The script took {:0>2}:{:05.2f}".format(int(minutes), seconds) + " (minutes:seconds.miliseconds) to complete")
 
 def activate_stg(key):
+    """Add the datastream behavior to listed properties and activate on STAGING.
+
+    Fetches rules and products, injects the behavior, creates and updates new
+    versions, activates them, saves state and writes the CSV report.
+
+    Args:
+        key: Account switch key for the Property client.
+    """
     global data
     prop = Property("/Users/rlopezso/.edgerc", key)
     activations = ["STAGING"]
@@ -34,6 +52,12 @@ def activate_stg(key):
     create_report(data.config_json_folder)
 
 def activate_only_stg(key,filepath):
+    """Activate previously created versions on STAGING from saved state.
+
+    Args:
+        key: Account switch key for the Property client.
+        filepath: Path to the pickled configurations data to resume from.
+    """
     global data
     prop = Property("/Users/rlopezso/.edgerc", key)
     activations = ["STAGING"]
@@ -44,6 +68,14 @@ def activate_only_stg(key,filepath):
     create_report(data.config_json_folder)
 
 def activate_prod(filepath, PR, customer, key):
+    """Activate previously created versions on PRODUCTION from saved state.
+
+    Args:
+        filepath: Path to the pickled configurations data to resume from.
+        PR: Peer reviewer email for the compliance record.
+        customer: Customer email for the compliance record.
+        key: Account switch key for the Property client.
+    """
     global data
     prop = Property("/Users/rlopezso/.edgerc", key)
     activations = ["PRODUCTION"]
@@ -55,6 +87,11 @@ def activate_prod(filepath, PR, customer, key):
     create_report(data.config_json_folder)
 
 def create_report(path):
+    """Write Behavior_Addition.csv summarizing each configuration's results.
+
+    Args:
+        path: Folder in which the CSV report is created.
+    """
     global data
     debugWriter = open(path+"/Behavior_Addition.csv", "w")
 

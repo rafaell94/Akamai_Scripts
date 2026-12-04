@@ -1,3 +1,9 @@
+"""Bulk-update a single field on Akamai edge hostnames (EHNs).
+
+Reads data/input/ehns.csv (columns: ehn, old data, new data), updates the configured
+field (e.g., productId, slotNumber, ttl) on each EHN via the Edge Hostname API using a
+thread pool with retries, and records successes in data/output/updated_ehns.txt.
+"""
 import csv
 import json
 import logging
@@ -20,13 +26,32 @@ from pathlib import Path
 
 @dataclass
 class Row:
+    """One CSV row: the EHN to update plus its expected old and desired new value."""
     ehn: str
     old_data: str
     new_data: str
 
 class EHN_updater:
+    """Updates a chosen field on a batch of edge hostnames read from a CSV file."""
 
     def __init__(self, csv_path, ehn_path, ehn_key, email, comments, max_threads: int = 7, retries: int = 3, update_field = "slotNumber" ):
+        """Initialize the updater, logging workspace, and row list.
+
+        Creates a timestamped folder under data/logs/ with a script.log and
+        script.txt, then loads rows from the CSV. Initialization errors are
+        caught and logged rather than raised.
+
+        Args:
+            csv_path: Path to the input CSV (ehn, old data, new data columns).
+            ehn_path: Path to the .edgerc credentials file.
+            ehn_key: Account switch key for the EHN API.
+            email: Status-update email address sent with update requests.
+            comments: Comment string stored on each updated EHN.
+            max_threads: Thread pool size for parallel updates.
+            retries: Max attempts per API call.
+            update_field: EHN JSON field to change (e.g., "slotNumber",
+                "dnsSerial", "ttl", or "productId").
+        """
         try:
             self.ehn = EHN(ehn_path, ehn_key)
             #self.contracts = Contracts(ehn_path, ehn_key)
@@ -59,6 +84,15 @@ class EHN_updater:
             self._log(f"An error occurred initializing EHN updater ----- {ex}")
 
     def get_rows_from_csv(self, filepath):
+        """Load Row objects from the CSV into self.rows.
+
+        The CSV must contain exactly the headers ["ehn", "old data", "new data"]
+        in that order; values are stripped of whitespace. Errors are logged, not
+        raised.
+
+        Args:
+            filepath: Path to the input CSV file.
+        """
         try:
             if not os.path.exists(filepath):
                 self._log(f"Error opening file {filepath}. It does not exist")
@@ -78,6 +112,11 @@ class EHN_updater:
             self._log(f"Unrecognized error while reading CSV ----- {ex}")
 
     def update_ehn(self):
+        """Process all loaded rows concurrently with a ThreadPoolExecutor.
+
+        Maps update_ehn_helper over self.rows (progress shown via tqdm) using
+        self.max_threads workers; does nothing if there are no rows.
+        """
         try:
             if not self.rows:
                 self._log("There are no rows to process")
@@ -97,6 +136,18 @@ class EHN_updater:
             self._log(f"Error occurred while processing rows ----- {ex}")
 
     def update_ehn_helper(self, row):
+        """Fetch one EHN, validate the expected old value, and trigger the update.
+
+        Splits row.ehn into record/zone via tldextract, GETs the edge hostname,
+        and if the current value of update_field matches row.old_data, sets the
+        new value (coerced to int for slotNumber/dnsSerial/ttl, with dnsSerial
+        kept in sync for non-ttl numeric fields), attaches self.comments, and
+        calls update_ehn_helper2. Retries up to self.retries times; outcomes are
+        logged rather than raised.
+
+        Args:
+            row: Row with the ehn, expected old value, and new value.
+        """
         try:
             attempt = 0
             while attempt < self.retries:
@@ -155,6 +206,17 @@ class EHN_updater:
             )
 
     def update_ehn_helper2(self, zone, record, body):
+        """PUT the modified EHN body back to the Edge Hostname API.
+
+        On HTTP 200/202, appends the full hostname to
+        data/output/updated_ehns.txt (flushed and fsynced). Retries up to
+        self.retries times; failures are logged rather than raised.
+
+        Args:
+            zone: EHN zone suffix (e.g., "edgekey.net").
+            record: EHN record name (the subdomain part).
+            body: JSON-serialized edge hostname object to submit.
+        """
         try:
             attempt = 0
             while attempt < self.retries:
@@ -281,6 +343,17 @@ class EHN_updater:
                 )
     """
     def is_change_valid(self, row, old_data):
+        """Check that the EHN's current field value matches the expected old value.
+
+        Compares as int for slotNumber/dnsSerial/ttl, otherwise as string.
+
+        Args:
+            row: Row holding the expected old value.
+            old_data: Current value of update_field from the API response.
+
+        Returns:
+            True if the current value matches row.old_data, else False.
+        """
         if (self.update_field == "slotNumber" or self.update_field == "dnsSerial" or self.update_field == "ttl" ) and old_data == int(row.old_data):
             return True
         elif old_data == row.old_data:
@@ -289,6 +362,7 @@ class EHN_updater:
             return False
 
     def _log(self, msg):
+        """Write a timestamped message to the script .txt log and logging.debug."""
         stamp = str(datetime.now())
         try:
             self.logfile.write(f"{stamp}: {msg}\n")
@@ -301,6 +375,14 @@ class EHN_updater:
             pass
 
 def normalize_hostname(host: str) -> str:
+    """Normalize a hostname: unify unicode spaces, trim, lowercase, strip dots.
+
+    Args:
+        host: Raw hostname string (may be empty).
+
+    Returns:
+        Normalized hostname, or "" for falsy input.
+    """
     if not host:
         return ""
     # Normalize unicode spaces, trim, lower, drop trailing dot, collapse ".."
@@ -311,6 +393,7 @@ def normalize_hostname(host: str) -> str:
     return host
 
 def read_txt_hostnames(file_path: str) -> set[str]:
+    """Read a text file of hostnames (one per line) into a normalized set."""
     hosts = set()
     with open(file_path, encoding="utf-8") as f:
         for line in f:
@@ -320,6 +403,19 @@ def read_txt_hostnames(file_path: str) -> set[str]:
     return hosts
 
 def read_csv_hostnames(file_path: str) -> set[str]:
+    """Read normalized hostnames from the "ehn" column of a CSV file.
+
+    Header matching is tolerant of case, underscores, and extra spaces.
+
+    Args:
+        file_path: Path to the CSV file.
+
+    Returns:
+        Set of normalized hostnames.
+
+    Raises:
+        ValueError: If no "ehn" column is found.
+    """
     with open(file_path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
 
@@ -348,6 +444,7 @@ def read_csv_hostnames(file_path: str) -> set[str]:
     return hosts
 
 def print_set(this_set):
+    """Print each item of a set numbered on its own line."""
     counter = 1
     for host in this_set:
         print(f"{counter}. {host}")

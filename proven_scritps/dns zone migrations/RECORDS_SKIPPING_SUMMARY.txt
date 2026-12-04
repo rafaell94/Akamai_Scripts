@@ -1,0 +1,115 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║           DNS COMPARISON TOOL — RECORDS SKIPPING SUMMARY                 ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+WHY RECORDS ARE SKIPPED FROM TESTING
+─────────────────────────────────────────────────────────────────────────────
+
+1. SOA RECORDS (Always Filtered)
+   ─────────────────────────────────
+   • Record Type: SOA (Start Of Authority)
+   • Reason: Zone management metadata, not user-facing DNS
+   • Typical Impact: 1 record per zone removed
+   • Example: example.com SOA ns1.example.com hostmaster.example.com ...
+   • Can it be tested? NO — excluded by design
+
+2. DUPLICATE NAME + TYPE (Deduplicated)
+   ─────────────────────────────────────
+   • What: Same record name and type appearing multiple times
+   • Reason: Zone files often have duplicates; we test unique pairs only
+   • Typical Impact: 5-10 records per zone may be deduplicated
+   • Example:
+       www.example.com  A  192.0.2.1
+       www.example.com  A  192.0.2.2  ← DEDUPLICATED: Same name+type
+       
+       Result: Only ONE query issued for "www.example.com A"
+   • Can it be tested? YES — tested once (deduplicated)
+   • Evidence in log:
+       Zone 'example.com': 15 records parsed
+       Loaded zone 'example.com': 8 unique record(s)   ← 7 filtered here
+
+3. ZONE WITHOUT INTERNET NAMESERVER
+   ─────────────────────────────────
+   • What: Entire zone skipped (no records tested)
+   • Reason: Cannot determine current authoritative NS via DNS
+   • Lookup Method: dig NS <zone> @<resolver>
+   • Impact: Entire zone comparison skipped
+   • Causes:
+       - Zone not live on internet
+       - Public DNS NS lookup timeout/failed
+       - Nameserver unreachable
+   • Can it be tested? NO — zone entirely skipped
+   • Log message:
+       "No internet NS found for 'example.com' — skipping zone"
+
+4. ZONE WITHOUT AKAMAI NAMESERVER
+   ──────────────────────────────
+   • What: Entire zone skipped (no records tested)
+   • Reason: Cannot determine Akamai EdgeDNS NS for zone
+   • Lookup Method: 
+       1. Look for apex NS records in zone recordsets (API)
+       2. Fall back to nameServer field in zone settings (API)
+   • Impact: Entire zone comparison skipped
+   • Causes:
+       - Zone not created in Akamai EdgeDNS yet
+       - Akamai API call failed/timed out
+       - Missing edgerc credentials
+   • Can it be tested? NO — zone entirely skipped
+   • Log message:
+       "No Akamai NS found for 'example.com' — skipping zone"
+       "Could not determine Akamai nameservers for zone 'example.com'"
+
+═════════════════════════════════════════════════════════════════════════════
+
+QUICK REFERENCE: FILTERING IMPACT
+
+  ┌─────────────────────────┬──────────────┬──────────────────────────────┐
+  │ Filtering Type          │ Zone Impact  │ Records Tested?              │
+  ├─────────────────────────┼──────────────┼──────────────────────────────┤
+  │ SOA removal             │ Per-zone     │ NO (never tested)            │
+  │ Duplicate dedup.        │ Per-record   │ PARTIAL (one per dup group) │
+  │ Missing Internet NS      │ Zone skip    │ NO (entire zone skipped)     │
+  │ Missing Akamai NS       │ Zone skip    │ NO (entire zone skipped)     │
+  └─────────────────────────┴──────────────┴──────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════
+
+HOW TO DEBUG SKIPPED RECORDS
+
+1. Find skipped records per zone:
+   $ grep "records parsed" dns_compare_*.log | while read line; do
+       echo "$line"
+       echo "$line" | sed 's/parsed/loaded/' | xargs grep -F
+     done
+
+2. Find skipped zones:
+   $ grep "skipping zone" dns_compare_*.log
+
+3. Find why Akamai NS failed:
+   $ grep -i "akamai ns\|nameserver" dns_compare_*.log | grep -i "error\|failed"
+
+4. Full zone-by-zone summary:
+   $ grep -E "(records parsed|Loaded zone|skipping zone)" dns_compare_*.log
+
+═════════════════════════════════════════════════════════════════════════════
+
+EXAMPLE LOG ANALYSIS
+
+Input:
+  2026-08-11 15:15:16,171 [INFO] Zone 'alliedassetmanagement.ca': 15 records parsed
+  2026-08-11 15:15:16,185 [INFO]   Loaded zone 'alliedassetmanagement.ca': 8 unique record(s)
+
+Analysis:
+  • Original records from file: 15
+  • Unique records for testing: 8
+  • Filtered out: 15 - 8 = 7 records
+  
+  Breakdown (typical):
+    - 1 SOA record (always filtered)
+    - 6 duplicate name+type entries (deduplicated)
+    
+Result:
+  ✓ 8 records were tested
+  ✗ 7 records were not tested (filtered out)
+
+═════════════════════════════════════════════════════════════════════════════

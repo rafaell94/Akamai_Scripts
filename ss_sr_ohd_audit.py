@@ -1,3 +1,8 @@
+"""Account-wide audit of SureRoute, Site Shield and Origin Health Detection.
+
+Walks each property's production rule tree (including advanced-metadata XML)
+and writes the findings to SR_SS_OHD_audit.csv.
+"""
 import json
 import traceback
 from adv_mdt_parsing import AdvMdtParsing
@@ -9,6 +14,12 @@ from tqdm import tqdm
 data = None
 
 def look_for_rule(configuration):
+    """Initialize the audit lists and scan the production rule-tree JSON.
+
+    Args:
+        configuration: Configuration dict with a 'prod_Version_json' file
+            path; receives an 'audit' dict with 'sr', 'ss' and 'ohd' lists.
+    """
     configuration["audit"] = {}
     configuration["audit"]["sr"] = []
     configuration["audit"]["ss"] = []
@@ -19,10 +30,26 @@ def look_for_rule(configuration):
         look_for_rule_helper(config["rules"], configuration)
 
 def process_adv_mdt(xml, configuration):
+    """Parse advanced-metadata XML into the configuration's audit dict.
+
+    Args:
+        xml: Complete advanced-metadata XML document string.
+        configuration: Configuration dict with an 'audit' dict to populate.
+    """
     global data
     AdvMdtParsing(xml, configuration["audit"])
 
 def process_behaviors(behaviors, configuration):
+    """Collect SR/SS/OHD data from a rule's behaviors.
+
+    'advanced' behavior XML is wrapped with metadata namespaces and parsed;
+    enabled sureRoute, siteShield and healthDetection behaviors are appended
+    to the 'sr', 'ss' and 'ohd' audit lists respectively.
+
+    Args:
+        behaviors: List of behavior dicts from a rule.
+        configuration: Configuration dict with an 'audit' dict.
+    """
     for behavior in behaviors:
         audit_result = {}
         if behavior["name"] == "advanced":
@@ -45,6 +72,13 @@ def process_behaviors(behaviors, configuration):
             configuration["audit"]["ohd"].append(audit_result)
 
 def look_for_rule_helper(rules, configuration):
+    """Recursively audit a rule tree, including advancedOverride XML.
+
+    Args:
+        rules: Rule (sub)tree dict with 'behaviors', 'children' and an
+            optional 'advancedOverride' XML string.
+        configuration: Configuration dict with an 'audit' dict.
+    """
     process_behaviors(rules["behaviors"], configuration)
     for child in rules['children']:
         look_for_rule_helper(child, configuration)
@@ -55,6 +89,11 @@ def look_for_rule_helper(rules, configuration):
 
 
 def audit_config():
+        """Run look_for_rule over all configurations with a thread pool.
+
+        Uses tqdm to display progress; prints errors with a traceback on
+        failure.
+        """
         global data
         try:
             if data.configurations is not None:
@@ -73,6 +112,7 @@ def audit_config():
             traceback.print_exc()
 
 def create_report():
+    """Write SR_SS_OHD_audit.csv with per-configuration audit results."""
     global data
     debugWriter = open("SR_SS_OHD_audit.csv", "w")
 
@@ -165,6 +205,11 @@ def create_report():
 
 
 def main(args):
+    """Bulk-fetch account configurations, audit them and write the report.
+
+    Args:
+        args: Unused.
+    """
     global data
     #prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
     prop = Property("/Users/rlopezso/.edgerc", "1-6JHGX:1-8BYUX")

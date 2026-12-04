@@ -1,0 +1,2 @@
+2026-08-20 13:57:02,683 [INFO] Log file: migration_20260820_135702.log
+2026-08-20 13:57:03,046 [ERROR] Migration failed: No module named 'akamai'

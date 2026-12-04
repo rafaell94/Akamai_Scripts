@@ -1,0 +1,29 @@
+
+======================================================================
+  MIGRATION REPORT — BIND → Akamai EdgeDNS
+  2026-08-20 13:55:40
+======================================================================
+
+Zones Summary:
+  Processed: 6
+  Created:   0
+  Updated:   0
+  Skipped:   6
+  Failed:    0
+
+Records:
+  Created/Updated: 0
+
+======================================================================
+Per-Zone Details:
+======================================================================
+
+⊘ SKIPPED (6):
+  ⊘ carillontower.com
+  ⊘ chartwellip.com
+  ⊘ dividendvaluepartners.com
+  ⊘ reamsasset.com
+  ⊘ redwoodfamilywealth.com
+  ⊘ scoutinv.com
+
+======================================================================

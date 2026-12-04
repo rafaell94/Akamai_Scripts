@@ -1,0 +1,1320 @@
+Log file: dns_compare_20260812_082112.log
+loading edgerc from /Users/rlopezso/.edgerc
+successfully loaded edgerc
+Loading records (source: bind)
+Parsing alliedassetmanagement.ca.txt...
+Zone 'alliedassetmanagement.ca': 15 records parsed (raw, no transformations)
+Parsing arisewm.com.txt...
+Zone 'arisewm.com': 13 records parsed (raw, no transformations)
+Parsing aurorawealthadvisory.com.txt...
+Zone 'aurorawealthadvisory.com': 22 records parsed (raw, no transformations)
+Parsing barnespettey.com.txt...
+Zone 'barnespettey.com': 23 records parsed (raw, no transformations)
+Parsing bobthompson.ca.txt...
+Zone 'bobthompson.ca': 9 records parsed (raw, no transformations)
+Parsing brookswaco.com.txt...
+Zone 'brookswaco.com': 22 records parsed (raw, no transformations)
+Parsing centerstreetws.com.txt...
+Zone 'centerstreetws.com': 23 records parsed (raw, no transformations)
+Parsing coastalfg.com.txt...
+Zone 'coastalfg.com': 16 records parsed (raw, no transformations)
+Parsing consenheim.ca.txt...
+Zone 'consenheim.ca': 9 records parsed (raw, no transformations)
+Parsing cw-investmentgroup.com.txt...
+Zone 'cw-investmentgroup.com': 27 records parsed (raw, no transformations)
+Parsing davisinvestmentpartners.com.txt...
+Zone 'davisinvestmentpartners.com': 31 records parsed (raw, no transformations)
+Parsing douglasduncanwm.com.txt...
+Zone 'douglasduncanwm.com': 12 records parsed (raw, no transformations)
+Parsing elevatedwmg.com.txt...
+Zone 'elevatedwmg.com': 21 records parsed (raw, no transformations)
+Parsing flahertycolvin.com.txt...
+Zone 'flahertycolvin.com': 20 records parsed (raw, no transformations)
+Parsing flyingpointfinancial.com.txt...
+Zone 'flyingpointfinancial.com': 24 records parsed (raw, no transformations)
+Parsing fryerwealthplanning.com.txt...
+Zone 'fryerwealthplanning.com': 18 records parsed (raw, no transformations)
+Parsing grovewp.com.txt...
+Zone 'grovewp.com': 8 records parsed (raw, no transformations)
+Parsing ifstampabay.com.txt...
+Zone 'ifstampabay.com': 29 records parsed (raw, no transformations)
+Parsing kelton-financial.com.txt...
+Zone 'kelton-financial.com': 22 records parsed (raw, no transformations)
+Parsing lucierwealth.ca.txt...
+Zone 'lucierwealth.ca': 13 records parsed (raw, no transformations)
+Parsing lwmgroup.com.txt...
+Zone 'lwmgroup.com': 26 records parsed (raw, no transformations)
+Parsing meliambrowealth.com.txt...
+Zone 'meliambrowealth.com': 9 records parsed (raw, no transformations)
+Parsing michaeltdoll.com.txt...
+Zone 'michaeltdoll.com': 21 records parsed (raw, no transformations)
+Parsing muirfieldwealth.com.txt...
+Zone 'muirfieldwealth.com': 25 records parsed (raw, no transformations)
+Parsing napleswealthstrategies.com.txt...
+Zone 'napleswealthstrategies.com': 8 records parsed (raw, no transformations)
+Parsing panoramicwealthadvisory.ca.txt...
+Zone 'panoramicwealthadvisory.ca': 7 records parsed (raw, no transformations)
+Parsing paramountpwm.com.txt...
+Zone 'paramountpwm.com': 16 records parsed (raw, no transformations)
+Parsing primewm.com.txt...
+Zone 'primewm.com': 23 records parsed (raw, no transformations)
+Parsing quadcitiesinvestmentgroup.com.txt...
+Zone 'quadcitiesinvestmentgroup.com': 14 records parsed (raw, no transformations)
+Parsing reiwealthmanagement.com.txt...
+Zone 'reiwealthmanagement.com': 19 records parsed (raw, no transformations)
+Parsing sheldonrice.com.txt...
+Zone 'sheldonrice.com': 20 records parsed (raw, no transformations)
+Parsing tempusadvisors.com.txt...
+Zone 'tempusadvisors.com': 18 records parsed (raw, no transformations)
+Parsing thekarrascompany.com.txt...
+Zone 'thekarrascompany.com': 20 records parsed (raw, no transformations)
+Parsing tollwealth.com.txt...
+Zone 'tollwealth.com': 20 records parsed (raw, no transformations)
+Parsing totalviewadvisors.com.txt...
+Zone 'totalviewadvisors.com': 20 records parsed (raw, no transformations)
+Parsing yoursignaturewealth.com.txt...
+Zone 'yoursignaturewealth.com': 16 records parsed (raw, no transformations)
+  Loaded zone 'alliedassetmanagement.ca': 7 unique record(s)
+  Loaded zone 'arisewm.com': 9 unique record(s)
+  Loaded zone 'aurorawealthadvisory.com': 15 unique record(s)
+  Loaded zone 'barnespettey.com': 14 unique record(s)
+  Loaded zone 'bobthompson.ca': 6 unique record(s)
+  Loaded zone 'brookswaco.com': 14 unique record(s)
+  Loaded zone 'centerstreetws.com': 18 unique record(s)
+  Loaded zone 'coastalfg.com': 9 unique record(s)
+  Loaded zone 'consenheim.ca': 5 unique record(s)
+  Loaded zone 'cw-investmentgroup.com': 18 unique record(s)
+  Loaded zone 'davisinvestmentpartners.com': 26 unique record(s)
+  Loaded zone 'douglasduncanwm.com': 8 unique record(s)
+  Loaded zone 'elevatedwmg.com': 13 unique record(s)
+  Loaded zone 'flahertycolvin.com': 13 unique record(s)
+  Loaded zone 'flyingpointfinancial.com': 19 unique record(s)
+  Loaded zone 'fryerwealthplanning.com': 12 unique record(s)
+  Loaded zone 'grovewp.com': 5 unique record(s)
+  Loaded zone 'ifstampabay.com': 23 unique record(s)
+  Loaded zone 'kelton-financial.com': 13 unique record(s)
+  Loaded zone 'lucierwealth.ca': 9 unique record(s)
+  Loaded zone 'lwmgroup.com': 19 unique record(s)
+  Loaded zone 'meliambrowealth.com': 6 unique record(s)
+  Loaded zone 'michaeltdoll.com': 16 unique record(s)
+  Loaded zone 'muirfieldwealth.com': 19 unique record(s)
+  Loaded zone 'napleswealthstrategies.com': 4 unique record(s)
+  Loaded zone 'panoramicwealthadvisory.ca': 4 unique record(s)
+  Loaded zone 'paramountpwm.com': 10 unique record(s)
+  Loaded zone 'primewm.com': 17 unique record(s)
+  Loaded zone 'quadcitiesinvestmentgroup.com': 10 unique record(s)
+  Loaded zone 'reiwealthmanagement.com': 13 unique record(s)
+  Loaded zone 'sheldonrice.com': 16 unique record(s)
+  Loaded zone 'tempusadvisors.com': 12 unique record(s)
+  Loaded zone 'thekarrascompany.com': 10 unique record(s)
+  Loaded zone 'tollwealth.com': 12 unique record(s)
+  Loaded zone 'totalviewadvisors.com': 13 unique record(s)
+  Loaded zone 'yoursignaturewealth.com': 11 unique record(s)
+Total: 448 records across 36 zone(s)
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: alliedassetmanagement.ca  (7 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:13+0000;nonce=99945324-e41d-4772-be78-c1f5cfec17d1;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/alliedassetmanagement.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:13+0000;nonce=99945324-e41d-4772-be78-c1f5cfec17d1;
+signing key: 4yGbpNSIJag0NhHYWyDKCN/FIk14jnbUfg/j6P+4Q0I=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:13+0000;nonce=99945324-e41d-4772-be78-c1f5cfec17d1;signature=cYBFm7w7fj4gggxZa8fhEOEzI0NiXMO2zhcGHPApGsc=
+Starting new HTTPS connection (1): akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/alliedassetmanagement.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 510
+Akamai NS for 'alliedassetmanagement.ca' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a16-65.akam.net', 'a2-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns43.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A alliedassetmanagement.ca
+A alliedassetmanagement.ca
+  Akamai: 170.12.105.206
+  Internet: 170.12.105.206
+  Status: OK
+  Querying TXT alliedassetmanagement.ca
+TXT alliedassetmanagement.ca
+  Akamai: "google-site-verification=ZM2UybD295F0ALajQSTS4zVtaWoEexjP1iDSI_61wec", "v=spf1 include:dc-aa8e722993._spfm.alliedassetmanagement.ca ~all"
+  Internet: "google-site-verification=ZM2UybD295F0ALajQSTS4zVtaWoEexjP1iDSI_61wec", "v=spf1 include:dc-aa8e722993._spfm.alliedassetmanagement.ca ~all"
+  Status: OK
+  Querying TXT dc-aa8e722993._spfm.alliedassetmanagement.ca
+TXT dc-aa8e722993._spfm.alliedassetmanagement.ca
+  Akamai: "v=spf1 include:_spf.google.com ~all"
+  Internet: "v=spf1 include:_spf.google.com ~all"
+  Status: OK
+  Querying TXT _validation-contactemail.alliedassetmanagement.ca
+TXT _validation-contactemail.alliedassetmanagement.ca
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME www.alliedassetmanagement.ca
+CNAME www.alliedassetmanagement.ca
+  Akamai: alliedassetmanagement.ca.
+  Internet: alliedassetmanagement.ca.
+  Status: OK
+  Querying CNAME _domainconnect.alliedassetmanagement.ca
+CNAME _domainconnect.alliedassetmanagement.ca
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX alliedassetmanagement.ca
+MX alliedassetmanagement.ca
+  Akamai: 1 aspmx.l.google.com., 10 alt3.aspmx.l.google.com., 10 alt4.aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 5 alt2.aspmx.l.google.com.
+  Internet: 1 aspmx.l.google.com., 10 alt3.aspmx.l.google.com., 10 alt4.aspmx.l.google.com., 5 alt1.aspmx.l.google.com., 5 alt2.aspmx.l.google.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: arisewm.com  (9 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:23+0000;nonce=f0aa2982-d84b-4637-96b0-244e9682594d;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/arisewm.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:23+0000;nonce=f0aa2982-d84b-4637-96b0-244e9682594d;
+signing key: hGlpVnORLK4paYIPAQ/sleqvJqDNMGva8f1JOWH6vow=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:23+0000;nonce=f0aa2982-d84b-4637-96b0-244e9682594d;signature=73hi28ASZCXu6Wc0nRI40hppZbiSHIU+xVU7Pg/7v9k=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/arisewm.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 833
+Akamai NS for 'arisewm.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns67.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A arisewm.com
+A arisewm.com
+  Akamai: 170.12.106.108
+  Internet: 170.12.106.108
+  Status: OK
+  Querying A www.arisewm.com
+A www.arisewm.com
+  Akamai: 170.12.106.108
+  Internet: 170.12.106.108
+  Status: OK
+  Querying TXT arisewm.com
+TXT arisewm.com
+  Akamai: "6b237a52-d61d-47fd-938f-a46789b1328b", "v=spf1 include:spf.protection.outlook.com include:arisewm-com.spf.smtp25.com -all", "v=verifydomain MS=5335760"
+  Internet: "6b237a52-d61d-47fd-938f-a46789b1328b", "v=spf1 include:spf.protection.outlook.com include:arisewm-com.spf.smtp25.com -all", "v=verifydomain MS=5335760"
+  Status: OK
+  Querying TXT 2022122115395399._domainkey.arisewm.com
+TXT 2022122115395399._domainkey.arisewm.com
+  Akamai: "v=DKIM1;t=s;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmgS0tR9eRsCBnrBCd0CY00L6j2IJm9RczshWZvsGaA0RRBUIb5Yeb16iZoWx+1f+o/zmPDrqHDPV692a9c1siILoPF0JM86D3o+s6uX3Xo19ZLt8Rb6gSRoKYzbBnA46YBqQQHO/zMzNXxVNkIzKQVJkdaITBUAEbZVym1W7c6D7zRmRqv8R5QMaC+swZeX9PYc6P" "dxIHQXyyU/RmehZgISRpSP2G7r6fL+0GKZBYSFghK/VcP2iqaHCKWIPzUcQRAnQLkMhVcP2Uob5Bhe1hp3rSHtQKnLVbCptvXPgxHGqnR6OjrVFvLFS3QARjkv+eV4+qua8vnii9MNovtt89QIDAQAB"
+  Internet: "v=DKIM1;t=s;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmgS0tR9eRsCBnrBCd0CY00L6j2IJm9RczshWZvsGaA0RRBUIb5Yeb16iZoWx+1f+o/zmPDrqHDPV692a9c1siILoPF0JM86D3o+s6uX3Xo19ZLt8Rb6gSRoKYzbBnA46YBqQQHO/zMzNXxVNkIzKQVJkdaITBUAEbZVym1W7c6D7zRmRqv8R5QMaC+swZeX9PYc6P" "dxIHQXyyU/RmehZgISRpSP2G7r6fL+0GKZBYSFghK/VcP2iqaHCKWIPzUcQRAnQLkMhVcP2Uob5Bhe1hp3rSHtQKnLVbCptvXPgxHGqnR6OjrVFvLFS3QARjkv+eV4+qua8vnii9MNovtt89QIDAQAB"
+  Status: OK
+  Querying TXT _validation-contactemail.arisewm.com
+TXT _validation-contactemail.arisewm.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME autodiscover.arisewm.com
+CNAME autodiscover.arisewm.com
+  Akamai: autodiscover.outlook.com.
+  Internet: autodiscover.outlook.com.
+  Status: OK
+  Querying CNAME pay.arisewm.com
+CNAME pay.arisewm.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: paylinks.commerce.godaddy.com.
+  Status: OK
+  Querying CNAME _domainconnect.arisewm.com
+CNAME _domainconnect.arisewm.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX arisewm.com
+MX arisewm.com
+  Akamai: 0 arisewm-com.mail.protection.outlook.com.
+  Internet: 0 arisewm-com.mail.protection.outlook.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: aurorawealthadvisory.com  (15 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:34+0000;nonce=031f23ed-3649-48b9-8fa8-9c817c8fc23f;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/aurorawealthadvisory.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:34+0000;nonce=031f23ed-3649-48b9-8fa8-9c817c8fc23f;
+signing key: RWqzK0t3mAy2eehvE+xy3CqSwtKJBTu1Ak22jDiOLcY=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:34+0000;nonce=031f23ed-3649-48b9-8fa8-9c817c8fc23f;signature=Dad3Up0d6zJK+PFtU4HTG7mLzYM/YvHthZCYtv7rrdY=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/aurorawealthadvisory.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1107
+Akamai NS for 'aurorawealthadvisory.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns71.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A aurorawealthadvisory.com
+A aurorawealthadvisory.com
+  Akamai: 170.12.107.227
+  Internet: 170.12.107.227
+  Status: OK
+  Querying TXT aurorawealthadvisory.com
+TXT aurorawealthadvisory.com
+  Akamai: "MS=ms43243346", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Internet: "MS=ms43243346", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Status: OK
+  Querying TXT rjf1._domainkey.aurorawealthadvisory.com
+TXT rjf1._domainkey.aurorawealthadvisory.com
+  Akamai: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9TCAPUUmgSHemp+hazHTQkDvt7yOimUWCAnkGQJycw4QCH4D6zwpVZjqC/GylzCqYHsAp58tpnVJNXZqR1o4WfGBzSwsEfvidqDfvOOHdcvc7K+9n7Jm2vWbck7x8QQt1BZoEMh1/xEL2tRTFv4loatIQR41hnxEk1Oy8WjYcvxFiU9ydJdHBiZXItHeybg7U/LUNJCH" "v8l9X7EhUVFciOKs5IUVM880keYQdF3Za8RopwuA9/qq1zP1c8PjLJKDwokfk24jaqVh1Lz9tY7xyXLgXjdhe4t9QZJgoykOXRm5BF/mWW8a2+Ex8pIjkJdhp4/vuWtkUXW7RxQ8rJtRKQIDAQAB"
+  Internet: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9TCAPUUmgSHemp+hazHTQkDvt7yOimUWCAnkGQJycw4QCH4D6zwpVZjqC/GylzCqYHsAp58tpnVJNXZqR1o4WfGBzSwsEfvidqDfvOOHdcvc7K+9n7Jm2vWbck7x8QQt1BZoEMh1/xEL2tRTFv4loatIQR41hnxEk1Oy8WjYcvxFiU9ydJdHBiZXItHeybg7U/LUNJCH" "v8l9X7EhUVFciOKs5IUVM880keYQdF3Za8RopwuA9/qq1zP1c8PjLJKDwokfk24jaqVh1Lz9tY7xyXLgXjdhe4t9QZJgoykOXRm5BF/mWW8a2+Ex8pIjkJdhp4/vuWtkUXW7RxQ8rJtRKQIDAQAB"
+  Status: OK
+  Querying TXT _pki-validation.aurorawealthadvisory.com
+TXT _pki-validation.aurorawealthadvisory.com
+  Akamai: "21A2-3E80-5420-0943-FC27-74D8-46B1-C2B8"
+  Internet: "21A2-3E80-5420-0943-FC27-74D8-46B1-C2B8"
+  Status: OK
+  Querying TXT _proofpoint-verification.aurorawealthadvisory.com
+TXT _proofpoint-verification.aurorawealthadvisory.com
+  Akamai: "694aff62-0464-4126-b391-529d9fde6c76"
+  Internet: "694aff62-0464-4126-b391-529d9fde6c76"
+  Status: OK
+  Querying TXT _validation-contactemail.aurorawealthadvisory.com
+TXT _validation-contactemail.aurorawealthadvisory.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ecomm6.aurorawealthadvisory.com
+CNAME ecomm6.aurorawealthadvisory.com
+  Akamai: u1395503.wl004.sendgrid.net.
+  Internet: u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME ftp.aurorawealthadvisory.com
+CNAME ftp.aurorawealthadvisory.com
+  Akamai: aurorawealthadvisory.com.
+  Internet: aurorawealthadvisory.com.
+  Status: OK
+  Querying CNAME gv6._domainkey.aurorawealthadvisory.com
+CNAME gv6._domainkey.aurorawealthadvisory.com
+  Akamai: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv62._domainkey.aurorawealthadvisory.com
+CNAME gv62._domainkey.aurorawealthadvisory.com
+  Akamai: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME pay.aurorawealthadvisory.com
+CNAME pay.aurorawealthadvisory.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: paylinks.commerce.godaddy.com.
+  Status: OK
+  Querying CNAME www.aurorawealthadvisory.com
+CNAME www.aurorawealthadvisory.com
+  Akamai: aurorawealthadvisory.com.
+  Internet: aurorawealthadvisory.com.
+  Status: OK
+  Querying CNAME _domainconnect.aurorawealthadvisory.com
+CNAME _domainconnect.aurorawealthadvisory.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying SRV _autodiscover._tcp.aurorawealthadvisory.com
+SRV _autodiscover._tcp.aurorawealthadvisory.com
+  Akamai: 0 0 443 autodiscover.rjf.com.
+  Internet: 0 0 443 autodiscover.rjf.com.
+  Status: OK
+  Querying MX aurorawealthadvisory.com
+MX aurorawealthadvisory.com
+  Akamai: 10 mxa-00030606.gslb.pphosted.com., 20 mxb-00030606.gslb.pphosted.com.
+  Internet: 10 mxa-00030606.gslb.pphosted.com., 20 mxb-00030606.gslb.pphosted.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: barnespettey.com  (14 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:50+0000;nonce=7fca6bbf-3a00-4821-a8c2-5dae5027ae0d;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/barnespettey.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:50+0000;nonce=7fca6bbf-3a00-4821-a8c2-5dae5027ae0d;
+signing key: +728qIkMgNii/yddRxocZQEO58MiqioNJ20J9enmUBQ=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:21:50+0000;nonce=7fca6bbf-3a00-4821-a8c2-5dae5027ae0d;signature=82rNq6UoNqnIkKoNERWo/xfHEcXQcOlKnv7BsKqp3SY=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/barnespettey.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1142
+Akamai NS for 'barnespettey.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns71.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A barnespettey.com
+A barnespettey.com
+  Akamai: 170.12.107.55
+  Internet: 170.12.107.55
+  Status: OK
+  Querying TXT barnespettey.com
+TXT barnespettey.com
+  Akamai: "MS=ms15126228", "MS=ms23411246", "bw=5SDFBoxGJsMw1Ww1MvUFp3zQcZNT6xkS8mz9YvSluVhV", "ppe-8870ef8330544465da40560f26c69c4c941d14bf", "v=spf1 a:dispatch-us.ppe-hosted.com include:spf.protection.outlook.com -all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Internet: "MS=ms15126228", "MS=ms23411246", "bw=5SDFBoxGJsMw1Ww1MvUFp3zQcZNT6xkS8mz9YvSluVhV", "ppe-8870ef8330544465da40560f26c69c4c941d14bf", "v=spf1 a:dispatch-us.ppe-hosted.com include:spf.protection.outlook.com -all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Status: OK
+  Querying TXT selector-1778765094._domainkey.barnespettey.com
+TXT selector-1778765094._domainkey.barnespettey.com
+  Akamai: "v=DKIM1; k=rsa; t=s; n=core; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArqreMl/cxfnCnaV+AfTB7C/WTairZRLw1SFRZ4nfeoUi3tBp9OnSah5k9DRIobxsQvwVnPcQJLv8X+DceIgf8qEH4TxZ2VrUpnrHlg+8u3qDkUPQ5ZDTqAmTpKXEBIugFxMzok8XN5TbtbJi+aEW9fCxCunprYJ8GBynxF3pTH4Z9Vqri+tD" "\" \"zrLmkCGUbmIltKlem0VVsXqCzzlmnizG00vl7TtGBOyDBq2gnNGrKHgfXnOtiKDhXlZ1J/jnmEfFTjtxCCMWMZlzLKkpSRB/RBRa0jZbAuBeXjUAlPyA09epEsb2d0VWnWPbRosm1MgQKNGJlleOf6iEzwD+hTV4nwIDAQAB"
+  Internet: "v=DKIM1; k=rsa; t=s; n=core; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArqreMl/cxfnCnaV+AfTB7C/WTairZRLw1SFRZ4nfeoUi3tBp9OnSah5k9DRIobxsQvwVnPcQJLv8X+DceIgf8qEH4TxZ2VrUpnrHlg+8u3qDkUPQ5ZDTqAmTpKXEBIugFxMzok8XN5TbtbJi+aEW9fCxCunprYJ8GBynxF3pTH4Z9Vqri+tD" "\" \"zrLmkCGUbmIltKlem0VVsXqCzzlmnizG00vl7TtGBOyDBq2gnNGrKHgfXnOtiKDhXlZ1J/jnmEfFTjtxCCMWMZlzLKkpSRB/RBRa0jZbAuBeXjUAlPyA09epEsb2d0VWnWPbRosm1MgQKNGJlleOf6iEzwD+hTV4nwIDAQAB"
+  Status: OK
+  Querying TXT _dmarc.barnespettey.com
+TXT _dmarc.barnespettey.com
+  Akamai: "v=DMARC1; p=quarantine; rua=mailto:dmarc@barnespettey.com;ruf=mailto:dmarc@barnespettey.com;fo=1"
+  Internet: "v=DMARC1; p=quarantine; rua=mailto:dmarc@barnespettey.com;ruf=mailto:dmarc@barnespettey.com;fo=1"
+  Status: OK
+  Querying TXT _proofpoint-verification.barnespettey.com
+TXT _proofpoint-verification.barnespettey.com
+  Akamai: "694aff62-0464-4126-b391-529d9fde6c76"
+  Internet: "694aff62-0464-4126-b391-529d9fde6c76"
+  Status: OK
+  Querying TXT _validation-contactemail.barnespettey.com
+TXT _validation-contactemail.barnespettey.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME autodiscover.barnespettey.com
+CNAME autodiscover.barnespettey.com
+  Akamai: autodiscover.outlook.com.
+  Internet: autodiscover.outlook.com.
+  Status: OK
+  Querying CNAME email.barnespettey.com
+CNAME email.barnespettey.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME ftp.barnespettey.com
+CNAME ftp.barnespettey.com
+  Akamai: barnespettey.com.
+  Internet: barnespettey.com.
+  Status: OK
+  Querying CNAME selector1._domainkey.barnespettey.com
+CNAME selector1._domainkey.barnespettey.com
+  Akamai: selector1-barnespettey-com._domainkey.barnespettey.q-v1.dkim.mail.microsoft.
+  Internet: selector1-barnespettey-com._domainkey.barnespettey.q-v1.dkim.mail.microsoft.
+  Status: OK
+  Querying CNAME selector2._domainkey.barnespettey.com
+CNAME selector2._domainkey.barnespettey.com
+  Akamai: selector2-barnespettey-com._domainkey.barnespettey.q-v1.dkim.mail.microsoft.
+  Internet: selector2-barnespettey-com._domainkey.barnespettey.q-v1.dkim.mail.microsoft.
+  Status: OK
+  Querying CNAME www.barnespettey.com
+CNAME www.barnespettey.com
+  Akamai: barnespettey.com.
+  Internet: barnespettey.com.
+  Status: OK
+  Querying CNAME _domainconnect.barnespettey.com
+CNAME _domainconnect.barnespettey.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX barnespettey.com
+MX barnespettey.com
+  Akamai: 0 mx1-us1.ppe-hosted.com., 10 mx2-us1.ppe-hosted.com.
+  Internet: 0 mx1-us1.ppe-hosted.com., 10 mx2-us1.ppe-hosted.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: bobthompson.ca  (6 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:05+0000;nonce=de7aa595-871b-4755-999e-0498d20f3f15;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/bobthompson.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:05+0000;nonce=de7aa595-871b-4755-999e-0498d20f3f15;
+signing key: Cw/hZycGZaTwxJYVFcM3o9ARjxi6qKHVSsBpgIyBOeI=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:05+0000;nonce=de7aa595-871b-4755-999e-0498d20f3f15;signature=lk+AB6LUw9pVefM95nRyYLBX7bi/GjzaK78E0hdc2DM=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/bobthompson.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 395
+Akamai NS for 'bobthompson.ca' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns07.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A bobthompson.ca
+A bobthompson.ca
+  Akamai: 170.12.106.253
+  Internet: 170.12.106.253
+  Status: OK
+  Querying A www.bobthompson.ca
+A www.bobthompson.ca
+  Akamai: 170.12.106.253
+  Internet: 170.12.106.253
+  Status: OK
+  Querying TXT _pki-validation.bobthompson.ca
+TXT _pki-validation.bobthompson.ca
+  Akamai: "0622-62F6-12F6-06A6-028D-41C3-5834-AA07"
+  Internet: "0622-62F6-12F6-06A6-028D-41C3-5834-AA07"
+  Status: OK
+  Querying TXT _validation-contactemail.bobthompson.ca
+TXT _validation-contactemail.bobthompson.ca
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ftp.bobthompson.ca
+CNAME ftp.bobthompson.ca
+  Akamai: bobthompson.ca.
+  Internet: bobthompson.ca.
+  Status: OK
+  Querying CNAME _domainconnect.bobthompson.ca
+CNAME _domainconnect.bobthompson.ca
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: brookswaco.com  (14 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:13+0000;nonce=4a24d430-2651-4065-9964-07aa5147afa5;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/brookswaco.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:13+0000;nonce=4a24d430-2651-4065-9964-07aa5147afa5;
+signing key: b7/NIBYx427bmbp7BMK8IIwUTVLsaUaDFVUT7XYpivQ=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:13+0000;nonce=4a24d430-2651-4065-9964-07aa5147afa5;signature=6bulQ6fsXnSfLB2bng437i3/wk0xUIbP+aiaYcjRPys=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/brookswaco.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1085
+Akamai NS for 'brookswaco.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns29.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A brookswaco.com
+A brookswaco.com
+  Akamai: 15.197.225.128, 3.33.251.168
+  Internet: 15.197.225.128, 3.33.251.168
+  Status: OK
+  Querying A www.brookswaco.com
+A www.brookswaco.com
+  Akamai: 170.12.106.172
+  Internet: 170.12.106.172
+  Status: OK
+  Querying TXT brookswaco.com
+TXT brookswaco.com
+  Akamai: "MS=ms88655773", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all"
+  Internet: "MS=ms88655773", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all"
+  Status: OK
+  Querying TXT rjf1._domainkey.brookswaco.com
+TXT rjf1._domainkey.brookswaco.com
+  Akamai: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyQK8+9Xb8PLyg8aROBvl8fjd7YcZpBJuW9B2Pa1sjYc+ieqpLU8I/8erDfbG6dP0/+s9NlqdUR0FyzrXSAk3YxAWFQa1670aQ1dclbiOhGO+GjQWci7YZIoTB26y564Ff2rUjKcRR1Z5bJR5FBaQcDcypALbIil6uEOCsMMj6fE3+fxW4YzrEngjPZ8YweBXBx1wlA9h" "9VlfIMKJxh8wiCs19z3ItwwyPaGTHhnFWdCkzA+vCQC4nE6CiPHeQmcTBxulQ9s8ndPv2bYZcuO+lV3WoxDUvd6Y3Gzqr7VBMkjDiq+22C/Au7X4bGdzOtEDOKtrff48JZfaC5EmtIsdxQIDAQAB"
+  Internet: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyQK8+9Xb8PLyg8aROBvl8fjd7YcZpBJuW9B2Pa1sjYc+ieqpLU8I/8erDfbG6dP0/+s9NlqdUR0FyzrXSAk3YxAWFQa1670aQ1dclbiOhGO+GjQWci7YZIoTB26y564Ff2rUjKcRR1Z5bJR5FBaQcDcypALbIil6uEOCsMMj6fE3+fxW4YzrEngjPZ8YweBXBx1wlA9h" "9VlfIMKJxh8wiCs19z3ItwwyPaGTHhnFWdCkzA+vCQC4nE6CiPHeQmcTBxulQ9s8ndPv2bYZcuO+lV3WoxDUvd6Y3Gzqr7VBMkjDiq+22C/Au7X4bGdzOtEDOKtrff48JZfaC5EmtIsdxQIDAQAB"
+  Status: OK
+  Querying TXT _pki-validation.brookswaco.com
+TXT _pki-validation.brookswaco.com
+  Akamai: "66DC-5F47-AC4C-9CA1-68CC-FAB3-1F54-514D", "C74D-331E-2D85-E151-62A3-CB3B-1FA8-F487"
+  Internet: "66DC-5F47-AC4C-9CA1-68CC-FAB3-1F54-514D", "C74D-331E-2D85-E151-62A3-CB3B-1FA8-F487"
+  Status: OK
+  Querying TXT _proofpoint-verification.brookswaco.com
+TXT _proofpoint-verification.brookswaco.com
+  Akamai: "694aff62-0464-4126-b391-529d9fde6c76"
+  Internet: "694aff62-0464-4126-b391-529d9fde6c76"
+  Status: OK
+  Querying TXT _validation-contactemail.brookswaco.com
+TXT _validation-contactemail.brookswaco.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ecomm6.brookswaco.com
+CNAME ecomm6.brookswaco.com
+  Akamai: u1395503.wl004.sendgrid.net.
+  Internet: u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME email.brookswaco.com
+CNAME email.brookswaco.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME gv6._domainkey.brookswaco.com
+CNAME gv6._domainkey.brookswaco.com
+  Akamai: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv62._domainkey.brookswaco.com
+CNAME gv62._domainkey.brookswaco.com
+  Akamai: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME _domainconnect.brookswaco.com
+CNAME _domainconnect.brookswaco.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying SRV _autodiscover._tcp.brookswaco.com
+SRV _autodiscover._tcp.brookswaco.com
+  Akamai: 0 0 443 autodiscover.rjf.com.
+  Internet: 0 0 443 autodiscover.rjf.com.
+  Status: OK
+  Querying MX brookswaco.com
+MX brookswaco.com
+  Akamai: 10 mxa-00030606.gslb.pphosted.com., 20 mxb-00030606.gslb.pphosted.com.
+  Internet: 10 mxa-00030606.gslb.pphosted.com., 20 mxb-00030606.gslb.pphosted.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: centerstreetws.com  (18 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:28+0000;nonce=bd2bcafd-70b6-4f50-a9e2-e37dc6368f32;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/centerstreetws.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:28+0000;nonce=bd2bcafd-70b6-4f50-a9e2-e37dc6368f32;
+signing key: ApfkeU1LkDW14hSUeL5/HSB4bM/mm9ZzxsiUpICpmqs=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:28+0000;nonce=bd2bcafd-70b6-4f50-a9e2-e37dc6368f32;signature=QHiVmdBCzDnSttLm7GkJC4rfkxfOgI+G7fYxDwjb/NI=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/centerstreetws.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 612
+Akamai NS for 'centerstreetws.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns05.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A centerstreetws.com
+A centerstreetws.com
+  Akamai: 170.12.107.94
+  Internet: 170.12.107.94
+  Status: OK
+  Querying TXT centerstreetws.com
+TXT centerstreetws.com
+  Akamai: "aeZF/WpoONPgp8+AtcmMmQ==", "v=spf1 include:centerstreews-com.spf.smtp25.com include:edgepilot.com -all"
+  Internet: "aeZF/WpoONPgp8+AtcmMmQ==", "v=spf1 include:centerstreews-com.spf.smtp25.com include:edgepilot.com -all"
+  Status: OK
+  Querying TXT _pki-validation.centerstreetws.com
+TXT _pki-validation.centerstreetws.com
+  Akamai: "8183-05A0-EA0F-2BC4-BFA6-7FDF-2FB9-E244"
+  Internet: "8183-05A0-EA0F-2BC4-BFA6-7FDF-2FB9-E244"
+  Status: OK
+  Querying TXT _validation-contactemail.centerstreetws.com
+TXT _validation-contactemail.centerstreetws.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME autodiscover.centerstreetws.com
+CNAME autodiscover.centerstreetws.com
+  Akamai: adr.exghost.com.
+  Internet: adr.exghost.com.
+  Status: OK
+  Querying CNAME e.centerstreetws.com
+CNAME e.centerstreetws.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME email.centerstreetws.com
+CNAME email.centerstreetws.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME ftp.centerstreetws.com
+CNAME ftp.centerstreetws.com
+  Akamai: centerstreetws.com.
+  Internet: centerstreetws.com.
+  Status: OK
+  Querying CNAME imap.centerstreetws.com
+CNAME imap.centerstreetws.com
+  Akamai: imap.secureserver.net.
+  Internet: imap.secureserver.net.
+  Status: OK
+  Querying CNAME mail.centerstreetws.com
+CNAME mail.centerstreetws.com
+  Akamai: pop.secureserver.net.
+  Internet: pop.secureserver.net.
+  Status: OK
+  Querying CNAME mobilemail.centerstreetws.com
+CNAME mobilemail.centerstreetws.com
+  Akamai: mobilemail-v01.prod.mesa1.secureserver.net.
+  Internet: mobilemail-v01.prod.mesa1.secureserver.net.
+  Status: OK
+  Querying CNAME pda.centerstreetws.com
+CNAME pda.centerstreetws.com
+  Akamai: mobilemail-v01.prod.mesa1.secureserver.net.
+  Internet: mobilemail-v01.prod.mesa1.secureserver.net.
+  Status: OK
+  Querying CNAME pop.centerstreetws.com
+CNAME pop.centerstreetws.com
+  Akamai: pop.secureserver.net.
+  Internet: pop.secureserver.net.
+  Status: OK
+  Querying CNAME smtp.centerstreetws.com
+CNAME smtp.centerstreetws.com
+  Akamai: smtp.secureserver.net.
+  Internet: smtp.secureserver.net.
+  Status: OK
+  Querying CNAME webmail.centerstreetws.com
+CNAME webmail.centerstreetws.com
+  Akamai: webmail.secureserver.net.
+  Internet: webmail.secureserver.net.
+  Status: OK
+  Querying CNAME www.centerstreetws.com
+CNAME www.centerstreetws.com
+  Akamai: centerstreetws.com.
+  Internet: centerstreetws.com.
+  Status: OK
+  Querying CNAME _domainconnect.centerstreetws.com
+CNAME _domainconnect.centerstreetws.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX centerstreetws.com
+MX centerstreetws.com
+  Akamai: 10 centerstreetws.com.1.0001.arsmtp.com., 20 centerstreetws.com.2.0001.arsmtp.com.
+  Internet: 10 centerstreetws.com.1.0001.arsmtp.com., 20 centerstreetws.com.2.0001.arsmtp.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: coastalfg.com  (9 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:47+0000;nonce=f646b02c-27a2-48d9-8cad-c0fac9934dd0;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/coastalfg.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:47+0000;nonce=f646b02c-27a2-48d9-8cad-c0fac9934dd0;
+signing key: hEiTYMYT5xqHvVOM53FTjhuJ1TqtWoRB8k4vNrYlrQs=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:47+0000;nonce=f646b02c-27a2-48d9-8cad-c0fac9934dd0;signature=5cOuRFidBXAbDj/aEWwfUPJHSai3J6wew63A5L2h3qU=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/coastalfg.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 937
+Akamai NS for 'coastalfg.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns01.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A coastalfg.com
+A coastalfg.com
+  Akamai: 170.12.106.167
+  Internet: 170.12.106.167
+  Status: OK
+  Querying A www.coastalfg.com
+A www.coastalfg.com
+  Akamai: 170.12.106.167
+  Internet: 170.12.106.167
+  Status: OK
+  Querying TXT coastalfg.com
+TXT coastalfg.com
+  Akamai: "MS=ms11704348", "NETORGFT10972423.onmicrosoft.com", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all"
+  Internet: "MS=ms11704348", "NETORGFT10972423.onmicrosoft.com", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all"
+  Status: OK
+  Querying TXT rjf1._domainkey.coastalfg.com
+TXT rjf1._domainkey.coastalfg.com
+  Akamai: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzdsp3YsudAOwxwJe0KfvhNBT7x6MZxS5JNczAa4Cogpcmle+E7VdTAyIgPgEmpcFjm59R3PDho3xB5t4QPWH1r5hXvrbz9jqBZyOuvYdcLhvK45NDq27PtwcB2viVWnmCSRBU4GS+i7tt5Rqxzqd56Z+QtdMLQ/f2piV3kwZ5+9yx9/NEYCU803W2xIfP+nJThtk7oeP" "JciMou/aWiX3Xiye8seavr8emezgrLAdi2qBln1C90WDYi/5jIRo5Xgm8sawhWxBzzBOIXICFLSifZscI0eHvfYwyWNAM9L4yDMVmWkyBlRSBh7Ll5bmMgv6rjqUjTqyKOgIWywPDM29bwIDAQAB"
+  Internet: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzdsp3YsudAOwxwJe0KfvhNBT7x6MZxS5JNczAa4Cogpcmle+E7VdTAyIgPgEmpcFjm59R3PDho3xB5t4QPWH1r5hXvrbz9jqBZyOuvYdcLhvK45NDq27PtwcB2viVWnmCSRBU4GS+i7tt5Rqxzqd56Z+QtdMLQ/f2piV3kwZ5+9yx9/NEYCU803W2xIfP+nJThtk7oeP" "JciMou/aWiX3Xiye8seavr8emezgrLAdi2qBln1C90WDYi/5jIRo5Xgm8sawhWxBzzBOIXICFLSifZscI0eHvfYwyWNAM9L4yDMVmWkyBlRSBh7Ll5bmMgv6rjqUjTqyKOgIWywPDM29bwIDAQAB"
+  Status: OK
+  Querying TXT _pki-validation.coastalfg.com
+TXT _pki-validation.coastalfg.com
+  Akamai: "DCE5-365D-A41A-71AA-D9C3-4E84-C125-CF8D"
+  Internet: "DCE5-365D-A41A-71AA-D9C3-4E84-C125-CF8D"
+  Status: OK
+  Querying TXT _validation-contactemail.coastalfg.com
+TXT _validation-contactemail.coastalfg.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ftp.coastalfg.com
+CNAME ftp.coastalfg.com
+  Akamai: coastalfg.com.
+  Internet: coastalfg.com.
+  Status: OK
+  Querying SRV _autodiscover._tcp.coastalfg.com
+SRV _autodiscover._tcp.coastalfg.com
+  Akamai: 0 0 443 autodiscover.rjf.com.
+  Internet: 0 0 443 autodiscover.rjf.com.
+  Status: OK
+  Querying MX coastalfg.com
+MX coastalfg.com
+  Akamai: 10 mxa-00030606.gslb.pphosted.com., 10 mxb-00030606.gslb.pphosted.com.
+  Internet: 10 mxa-00030606.gslb.pphosted.com., 10 mxb-00030606.gslb.pphosted.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: consenheim.ca  (5 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:56+0000;nonce=175c538c-a10b-4442-a733-ae7cd3d1c64d;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/consenheim.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:56+0000;nonce=175c538c-a10b-4442-a733-ae7cd3d1c64d;
+signing key: rwtCI20II2OSZGuGkqkjH8QuDh6TiQVPpYoJSf8kW7s=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:22:56+0000;nonce=175c538c-a10b-4442-a733-ae7cd3d1c64d;signature=xicC4vkWvFywwrxnyE0ZL4Lfb1hVPDNcr4oILKrx3I0=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/consenheim.ca/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 407
+Akamai NS for 'consenheim.ca' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns43.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A consenheim.ca
+A consenheim.ca
+  Akamai: 15.197.225.128, 3.33.251.168
+  Internet: 15.197.225.128, 3.33.251.168
+  Status: OK
+  Querying A www.consenheim.ca
+A www.consenheim.ca
+  Akamai: 170.12.104.81
+  Internet: 170.12.104.81
+  Status: OK
+  Querying TXT _pki-validation.consenheim.ca
+TXT _pki-validation.consenheim.ca
+  Akamai: "03CC-988C-CEA5-43C4-0555-B305-262E-4F5F"
+  Internet: "03CC-988C-CEA5-43C4-0555-B305-262E-4F5F"
+  Status: OK
+  Querying TXT _validation-contactemail.consenheim.ca
+TXT _validation-contactemail.consenheim.ca
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME _domainconnect.consenheim.ca
+CNAME _domainconnect.consenheim.ca
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: cw-investmentgroup.com  (18 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:01+0000;nonce=cca0ef70-81bb-4d09-820e-1ef0fee82beb;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/cw-investmentgroup.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:01+0000;nonce=cca0ef70-81bb-4d09-820e-1ef0fee82beb;
+signing key: 9TOiB4KRnDxGGM7KhwIK8pghTw2CXDIN9aJjegn5yGY=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:01+0000;nonce=cca0ef70-81bb-4d09-820e-1ef0fee82beb;signature=JVMflJP7zQZBVX+veqA7FGwExejLeoATHylFkGlFl1M=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/cw-investmentgroup.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 697
+Akamai NS for 'cw-investmentgroup.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns65.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A cw-investmentgroup.com
+A cw-investmentgroup.com
+  Akamai: 170.12.105.229
+  Internet: 170.12.105.229
+  Status: OK
+  Querying TXT cw-investmentgroup.com
+TXT cw-investmentgroup.com
+  Akamai: "google-site-verification=jS7mZtkMXtwtQTUyQ_CWFgvHTkQOTzGKgDqJjUx4Aqw", "v=spf1 include:_spf.google.com ~all"
+  Internet: "google-site-verification=jS7mZtkMXtwtQTUyQ_CWFgvHTkQOTzGKgDqJjUx4Aqw", "v=spf1 include:_spf.google.com ~all"
+  Status: OK
+  Querying TXT _pki-validation.cw-investmentgroup.com
+TXT _pki-validation.cw-investmentgroup.com
+  Akamai: "1513-D6E8-D205-E433-8A2B-3F54-2DCB-5AF2", "2E60-2A3C-A959-E260-6E8D-6821-BAA4-BAC9"
+  Internet: "1513-D6E8-D205-E433-8A2B-3F54-2DCB-5AF2", "2E60-2A3C-A959-E260-6E8D-6821-BAA4-BAC9"
+  Status: OK
+  Querying TXT _validation-contactemail.cw-investmentgroup.com
+TXT _validation-contactemail.cw-investmentgroup.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME calendar.cw-investmentgroup.com
+CNAME calendar.cw-investmentgroup.com
+  Akamai: calendar.secureserver.net.
+  Internet: calendar.secureserver.net.
+  Status: OK
+  Querying CNAME email.cw-investmentgroup.com
+CNAME email.cw-investmentgroup.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME fax.cw-investmentgroup.com
+CNAME fax.cw-investmentgroup.com
+  Akamai: fax.secureserver.net.
+  Internet: fax.secureserver.net.
+  Status: OK
+  Querying CNAME files.cw-investmentgroup.com
+CNAME files.cw-investmentgroup.com
+  Akamai: files.secureserver.net.
+  Internet: files.secureserver.net.
+  Status: OK
+  Querying CNAME ftp.cw-investmentgroup.com
+CNAME ftp.cw-investmentgroup.com
+  Akamai: cw-investmentgroup.com.
+  Internet: cw-investmentgroup.com.
+  Status: OK
+  Querying CNAME imap.cw-investmentgroup.com
+CNAME imap.cw-investmentgroup.com
+  Akamai: imap.secureserver.net.
+  Internet: imap.secureserver.net.
+  Status: OK
+  Querying CNAME mail.cw-investmentgroup.com
+CNAME mail.cw-investmentgroup.com
+  Akamai: pop.secureserver.net.
+  Internet: pop.secureserver.net.
+  Status: OK
+  Querying CNAME mobilemail.cw-investmentgroup.com
+CNAME mobilemail.cw-investmentgroup.com
+  Akamai: mobilemail-v01.prod.mesa1.secureserver.net.
+  Internet: mobilemail-v01.prod.mesa1.secureserver.net.
+  Status: OK
+  Querying CNAME pay.cw-investmentgroup.com
+CNAME pay.cw-investmentgroup.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: paylinks.commerce.godaddy.com.
+  Status: OK
+  Querying CNAME pop.cw-investmentgroup.com
+CNAME pop.cw-investmentgroup.com
+  Akamai: pop.secureserver.net.
+  Internet: pop.secureserver.net.
+  Status: OK
+  Querying CNAME smtp.cw-investmentgroup.com
+CNAME smtp.cw-investmentgroup.com
+  Akamai: smtp.secureserver.net.
+  Internet: smtp.secureserver.net.
+  Status: OK
+  Querying CNAME www.cw-investmentgroup.com
+CNAME www.cw-investmentgroup.com
+  Akamai: cw-investmentgroup.com.
+  Internet: cw-investmentgroup.com.
+  Status: OK
+  Querying CNAME _domainconnect.cw-investmentgroup.com
+CNAME _domainconnect.cw-investmentgroup.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX cw-investmentgroup.com
+MX cw-investmentgroup.com
+  Akamai: 10 aspmx.l.google.com., 20 alt1.aspmx.l.google.com., 20 alt2.aspmx.l.google.com., 30 aspmx2.googlemail.com., 30 aspmx3.googlemail.com.
+  Internet: 10 aspmx.l.google.com., 20 alt1.aspmx.l.google.com., 20 alt2.aspmx.l.google.com., 30 aspmx2.googlemail.com., 30 aspmx3.googlemail.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: davisinvestmentpartners.com  (26 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:20+0000;nonce=135ce2fc-13de-46b0-bf91-57133144198e;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/davisinvestmentpartners.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:20+0000;nonce=135ce2fc-13de-46b0-bf91-57133144198e;
+signing key: /mtmEhx5K2qYQbq35aCfz10/NKyrP9wU07kbfBDpYu4=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:20+0000;nonce=135ce2fc-13de-46b0-bf91-57133144198e;signature=PGZgdiltocFUhT/T3UUP89/kQOLm4QJDVaVc910BJk8=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/davisinvestmentpartners.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1067
+Akamai NS for 'davisinvestmentpartners.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns39.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A davisinvestmentpartners.com
+A davisinvestmentpartners.com
+  Akamai: 15.197.148.33, 170.12.107.193, 3.33.130.190
+  Internet: 15.197.148.33, 170.12.107.193, 3.33.130.190
+  Status: OK
+  Querying A www.davisinvestmentpartners.com
+A www.davisinvestmentpartners.com
+  Akamai: 170.12.107.193
+  Internet: 170.12.107.193
+  Status: OK
+  Querying TXT davisinvestmentpartners.com
+TXT davisinvestmentpartners.com
+  Akamai: "NETORG10256387.onmicrosoft.com", "ppe-dc434af59c5a4446c61bc8f7f86fded99f992e01", "v=spf1 include:spf.protection.outlook.com -all"
+  Internet: "NETORG10256387.onmicrosoft.com", "ppe-dc434af59c5a4446c61bc8f7f86fded99f992e01", "v=spf1 include:spf.protection.outlook.com -all"
+  Status: OK
+  Querying TXT 20220923152153pm._domainkey.davisinvestmentpartners.com
+TXT 20220923152153pm._domainkey.davisinvestmentpartners.com
+  Akamai: "k=rsa;p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChtuT6I1E8dX7hvC3V/8WRAZo+cQJPOf4WammBE99NM4d8aGittMp7D7AiOPZKTLAIgs6bH1YByXmBkbuXTFPT+grQSc20dHSbjgaGEvQj1grJtYZINGiS+2SQ2uRy19PAoaIqZrBX4HipawDCE1i3Ue3SvRhdfNTvj/oTe3WiAQIDAQAB"
+  Internet: "k=rsa;p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChtuT6I1E8dX7hvC3V/8WRAZo+cQJPOf4WammBE99NM4d8aGittMp7D7AiOPZKTLAIgs6bH1YByXmBkbuXTFPT+grQSc20dHSbjgaGEvQj1grJtYZINGiS+2SQ2uRy19PAoaIqZrBX4HipawDCE1i3Ue3SvRhdfNTvj/oTe3WiAQIDAQAB"
+  Status: OK
+  Querying TXT _dmarc.davisinvestmentpartners.com
+TXT _dmarc.davisinvestmentpartners.com
+  Akamai: "v=DMARC1; p=quarantine; rua=mailto:vic@davisinvestmentpartners.com,mailto:reports@dmarc.cyber.dhs.gov; fo=1;"
+  Internet: "v=DMARC1; p=quarantine; rua=mailto:vic@davisinvestmentpartners.com,mailto:reports@dmarc.cyber.dhs.gov; fo=1;"
+  Status: OK
+  Querying TXT _pki-validation.davisinvestmentpartners.com
+TXT _pki-validation.davisinvestmentpartners.com
+  Akamai: "EC11-992C-3CFB-3E3B-67D6-DDD2-CC86-70BD"
+  Internet: "EC11-992C-3CFB-3E3B-67D6-DDD2-CC86-70BD"
+  Status: OK
+  Querying TXT _validation-contactemail.davisinvestmentpartners.com
+TXT _validation-contactemail.davisinvestmentpartners.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME autodiscover.davisinvestmentpartners.com
+CNAME autodiscover.davisinvestmentpartners.com
+  Akamai: autodiscover.outlook.com.
+  Internet: autodiscover.outlook.com.
+  Status: OK
+  Querying CNAME em236.davisinvestmentpartners.com
+CNAME em236.davisinvestmentpartners.com
+  Akamai: u23935402.wl153.sendgrid.net.
+  Internet: u23935402.wl153.sendgrid.net.
+  Status: OK
+  Querying CNAME em468086.davisinvestmentpartners.com
+CNAME em468086.davisinvestmentpartners.com
+  Akamai: return.smtp2go.net.
+  Internet: return.smtp2go.net.
+  Status: OK
+  Querying CNAME email.davisinvestmentpartners.com
+CNAME email.davisinvestmentpartners.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME k2._domainkey.davisinvestmentpartners.com
+CNAME k2._domainkey.davisinvestmentpartners.com
+  Akamai: dkim2.mcsv.net.
+  Internet: dkim2.mcsv.net.
+  Status: OK
+  Querying CNAME k3._domainkey.davisinvestmentpartners.com
+CNAME k3._domainkey.davisinvestmentpartners.com
+  Akamai: dkim3.mcsv.net.
+  Internet: dkim3.mcsv.net.
+  Status: OK
+  Querying CNAME link.davisinvestmentpartners.com
+CNAME link.davisinvestmentpartners.com
+  Akamai: track.smtp2go.net.
+  Internet: track.smtp2go.net.
+  Status: OK
+  Querying CNAME lyncdiscover.davisinvestmentpartners.com
+CNAME lyncdiscover.davisinvestmentpartners.com
+  Akamai: webdir.online.lync.com.
+  Internet: webdir.online.lync.com.
+  Status: OK
+  Querying CNAME msoid.davisinvestmentpartners.com
+CNAME msoid.davisinvestmentpartners.com
+  Akamai: clientconfig.microsoftonline-p.net.
+  Internet: clientconfig.microsoftonline-p.net.
+  Status: OK
+  Querying CNAME pay.davisinvestmentpartners.com
+CNAME pay.davisinvestmentpartners.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: paylinks.commerce.godaddy.com.
+  Status: OK
+  Querying CNAME pm-bounces.davisinvestmentpartners.com
+CNAME pm-bounces.davisinvestmentpartners.com
+  Akamai: pm.mtasv.net.
+  Internet: pm.mtasv.net.
+  Status: OK
+  Querying CNAME s468086._domainkey.davisinvestmentpartners.com
+CNAME s468086._domainkey.davisinvestmentpartners.com
+  Akamai: dkim.smtp2go.net.
+  Internet: dkim.smtp2go.net.
+  Status: OK
+  Querying CNAME selector1._domainkey.davisinvestmentpartners.com
+CNAME selector1._domainkey.davisinvestmentpartners.com
+  Akamai: selector1-davisinvestmentpartners-com._domainkey.netorg10256387.onmicrosoft.com.
+  Internet: selector1-davisinvestmentpartners-com._domainkey.netorg10256387.onmicrosoft.com.
+  Status: OK
+  Querying CNAME selector2._domainkey.davisinvestmentpartners.com
+CNAME selector2._domainkey.davisinvestmentpartners.com
+  Akamai: selector2-davisinvestmentpartners-com._domainkey.netorg10256387.onmicrosoft.com.
+  Internet: selector2-davisinvestmentpartners-com._domainkey.netorg10256387.onmicrosoft.com.
+  Status: OK
+  Querying CNAME sip.davisinvestmentpartners.com
+CNAME sip.davisinvestmentpartners.com
+  Akamai: sipdir.online.lync.com.
+  Internet: sipdir.online.lync.com.
+  Status: OK
+  Querying CNAME _domainconnect.davisinvestmentpartners.com
+CNAME _domainconnect.davisinvestmentpartners.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying SRV _sip._tls.davisinvestmentpartners.com
+SRV _sip._tls.davisinvestmentpartners.com
+  Akamai: 100 1 443 sipdir.online.lync.com.
+  Internet: 100 1 443 sipdir.online.lync.com.
+  Status: OK
+  Querying SRV _sipfederationtls._tcp.davisinvestmentpartners.com
+SRV _sipfederationtls._tcp.davisinvestmentpartners.com
+  Akamai: 100 1 5061 sipfed.online.lync.com.
+  Internet: 100 1 5061 sipfed.online.lync.com.
+  Status: OK
+  Querying MX davisinvestmentpartners.com
+MX davisinvestmentpartners.com
+  Akamai: 0 davisinvestmentpartners-com.mail.protection.outlook.com.
+  Internet: 0 davisinvestmentpartners-com.mail.protection.outlook.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: douglasduncanwm.com  (8 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:45+0000;nonce=a588ea5d-6b81-4f57-abce-9d1f269b6b99;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/douglasduncanwm.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:45+0000;nonce=a588ea5d-6b81-4f57-abce-9d1f269b6b99;
+signing key: DOaRCXXZKFoe3/uEOLYmjAofeQZYGb2HkzMnkyK2ibU=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:45+0000;nonce=a588ea5d-6b81-4f57-abce-9d1f269b6b99;signature=zVIa8ulhByPLp+zxzmTkXKmEoedY2+QvCVtyyAIlwdM=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/douglasduncanwm.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 441
+Akamai NS for 'douglasduncanwm.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns15.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A douglasduncanwm.com
+A douglasduncanwm.com
+  Akamai: 170.12.107.95
+  Internet: 170.12.107.95
+  Status: OK
+  Querying A www.douglasduncanwm.com
+A www.douglasduncanwm.com
+  Akamai: 170.12.107.95
+  Internet: 170.12.107.95
+  Status: OK
+  Querying TXT _pki-validation.douglasduncanwm.com
+TXT _pki-validation.douglasduncanwm.com
+  Akamai: "2F85-9385-DCA3-EEB4-BDE7-EA73-0C6D-7391"
+  Internet: "2F85-9385-DCA3-EEB4-BDE7-EA73-0C6D-7391"
+  Status: OK
+  Querying TXT _validation-contactemail.douglasduncanwm.com
+TXT _validation-contactemail.douglasduncanwm.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME email.douglasduncanwm.com
+CNAME email.douglasduncanwm.com
+  Akamai: email.secureserver.net.
+  Internet: email.secureserver.net.
+  Status: OK
+  Querying CNAME ftp.douglasduncanwm.com
+CNAME ftp.douglasduncanwm.com
+  Akamai: douglasduncanwm.com.
+  Internet: douglasduncanwm.com.
+  Status: OK
+  Querying CNAME _domainconnect.douglasduncanwm.com
+CNAME _domainconnect.douglasduncanwm.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying MX douglasduncanwm.com
+MX douglasduncanwm.com
+  Akamai: 0 smtp.secureserver.net., 10 mailstore1.secureserver.net.
+  Internet: 0 smtp.secureserver.net., 10 mailstore1.secureserver.net.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: elevatedwmg.com  (13 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:54+0000;nonce=2eacc4dc-4762-4313-a6cb-d961ef8ea3e9;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/elevatedwmg.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:54+0000;nonce=2eacc4dc-4762-4313-a6cb-d961ef8ea3e9;
+signing key: HbcUVbKCsG0sP8aRA0Lo38AdmNlplmHZ6qKDYutfvt8=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:23:54+0000;nonce=2eacc4dc-4762-4313-a6cb-d961ef8ea3e9;signature=yqg4uehiPdp7jMFbdV4wZimJ03U8Q7cRB9SgAbB5qz8=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/elevatedwmg.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1042
+Akamai NS for 'elevatedwmg.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns11.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A elevatedwmg.com
+A elevatedwmg.com
+  Akamai: 15.197.225.128, 3.33.251.168
+  Internet: 15.197.225.128, 3.33.251.168
+  Status: OK
+  Querying A www.elevatedwmg.com
+A www.elevatedwmg.com
+  Akamai: 170.12.104.156
+  Internet: 170.12.104.156
+  Status: OK
+  Querying TXT elevatedwmg.com
+TXT elevatedwmg.com
+  Akamai: "MS=ms42529329", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Internet: "MS=ms42529329", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Status: OK
+  Querying TXT rjf1._domainkey.elevatedwmg.com
+TXT rjf1._domainkey.elevatedwmg.com
+  Akamai: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAocq5iN9vt0UjGpnuBWjoYWQFy9w8rPhoesbcrV0u7sQDz3ipLFCqGiMTu2OXM7YPgoJxs0scqZPyri276+W8NPhpcGSJuzXHn6YQEp01RyMC6C9Y0+GU+8d22p3ilfyI/KaEd8gLyptwDR1KSBmZafioR6KBBscAw1VEtk+U6TuEbKpGzOqtRAjbSR+Wl1EHinHVq84E" "7EbjkTLxvJMz9Fc6O4L2YAho4plbaC5b9s2BpRtZzamvfABTfjIo5XuYygYvRONRw4R3GlghBfqgeRx072CkjMLAEo9z5OuPLw8SfbT+IamhJDJoVCtqbrcBQ7kpztksRB3AAwJkeVj9SwIDAQAB", "v=DMARC1;p=none;fo=1;rua=mailto:dmarc_rua@emaildefense.proofpoint.com;ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com"
+  Internet: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAocq5iN9vt0UjGpnuBWjoYWQFy9w8rPhoesbcrV0u7sQDz3ipLFCqGiMTu2OXM7YPgoJxs0scqZPyri276+W8NPhpcGSJuzXHn6YQEp01RyMC6C9Y0+GU+8d22p3ilfyI/KaEd8gLyptwDR1KSBmZafioR6KBBscAw1VEtk+U6TuEbKpGzOqtRAjbSR+Wl1EHinHVq84E" "7EbjkTLxvJMz9Fc6O4L2YAho4plbaC5b9s2BpRtZzamvfABTfjIo5XuYygYvRONRw4R3GlghBfqgeRx072CkjMLAEo9z5OuPLw8SfbT+IamhJDJoVCtqbrcBQ7kpztksRB3AAwJkeVj9SwIDAQAB", "v=DMARC1;p=none;fo=1;rua=mailto:dmarc_rua@emaildefense.proofpoint.com;ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com"
+  Status: OK
+  Querying TXT _proofpoint-verification.elevatedwmg.com
+TXT _proofpoint-verification.elevatedwmg.com
+  Akamai: "694aff62-0464-4126-b391-529d9fde6c76"
+  Internet: "694aff62-0464-4126-b391-529d9fde6c76"
+  Status: OK
+  Querying TXT _validation-contactemail.elevatedwmg.com
+TXT _validation-contactemail.elevatedwmg.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ecomm6.elevatedwmg.com
+CNAME ecomm6.elevatedwmg.com
+  Akamai: u1395503.wl004.sendgrid.net.
+  Internet: u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv6._domainkey.elevatedwmg.com
+CNAME gv6._domainkey.elevatedwmg.com
+  Akamai: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv62._domainkey.elevatedwmg.com
+CNAME gv62._domainkey.elevatedwmg.com
+  Akamai: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME pay.elevatedwmg.com
+CNAME pay.elevatedwmg.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: paylinks.commerce.godaddy.com.
+  Status: OK
+  Querying CNAME _domainconnect.elevatedwmg.com
+CNAME _domainconnect.elevatedwmg.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying SRV _autodiscover._tcp.elevatedwmg.com
+SRV _autodiscover._tcp.elevatedwmg.com
+  Akamai: 0 0 443 autodiscover.rjf.com.
+  Internet: 0 0 443 autodiscover.rjf.com.
+  Status: OK
+  Querying MX elevatedwmg.com
+MX elevatedwmg.com
+  Akamai: 10 smtp1.rjf.com., 20 smtp2.rjf.com.
+  Internet: 10 smtp1.rjf.com., 20 smtp2.rjf.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: flahertycolvin.com  (13 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:06+0000;nonce=daee89af-3872-4321-8c44-5543eb50c6f2;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/flahertycolvin.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:06+0000;nonce=daee89af-3872-4321-8c44-5543eb50c6f2;
+signing key: yk6IKQ/P9enERPFtPWqYQdCAmIEt1kEpGvZPKMztfqU=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:06+0000;nonce=daee89af-3872-4321-8c44-5543eb50c6f2;signature=jOWMNXuChUxkTZjKAOqBR2RVzc8+bOQdl0XhlEp/X18=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/flahertycolvin.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1040
+Akamai NS for 'flahertycolvin.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : ns71.domaincontrol.com
+  Akamai NS   : a1-20.akam.net
+  Querying A flahertycolvin.com
+A flahertycolvin.com
+  Akamai: 170.12.107.107
+  Internet: 170.12.107.107
+  Status: OK
+  Querying TXT flahertycolvin.com
+TXT flahertycolvin.com
+  Akamai: "MS=ms72067544", "v=DMARC1;p=none;fo=1;rua=mailto:dmarc_rua@emaildefense.proofpoint.com;ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Internet: "MS=ms72067544", "v=DMARC1;p=none;fo=1;rua=mailto:dmarc_rua@emaildefense.proofpoint.com;ruf=mailto:dmarc_ruf@emaildefense.proofpoint.com", "v=spf1 include:spf-a.rjf.com include:spf-b.rjf.com ~all", "wombat-verification=3KwxVCQV1HEp-aRXRTKKaZ5G0frhk"
+  Status: OK
+  Querying TXT rjf1._domainkey.flahertycolvin.com
+TXT rjf1._domainkey.flahertycolvin.com
+  Akamai: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA595dPvmPw9BkasURYdF3IFxCudSP15VSaTcIS5BwAu8ZFzvzYqP1saMu4WKo68w4slpRityMuaQZ5BSs66mbJla7fJo8sCkKgQgBlaH7uGDFCbr97mB1X0Q2d24Z7Pi2mJmbJhIwBJR8sW/NtPEXIVkK5SHm3Au6Il7F4YoaUZ0t+94MwoDoGAZBxPwOMJxHEuwUfSXy" "nIwqSSoML5g0xklSqoeK5QebbaNGtjFlzuNjkksW15znt3lm/FDIO7ODJQ1jm8eB88n1z9S6dJ5KGrrn6ALZAlhip3jPb1y4Bw36NCPG5r9GqpMo6u1YNSMmnwW3r5ZDhv05kktZII30HQIDAQAB"
+  Internet: "v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA595dPvmPw9BkasURYdF3IFxCudSP15VSaTcIS5BwAu8ZFzvzYqP1saMu4WKo68w4slpRityMuaQZ5BSs66mbJla7fJo8sCkKgQgBlaH7uGDFCbr97mB1X0Q2d24Z7Pi2mJmbJhIwBJR8sW/NtPEXIVkK5SHm3Au6Il7F4YoaUZ0t+94MwoDoGAZBxPwOMJxHEuwUfSXy" "nIwqSSoML5g0xklSqoeK5QebbaNGtjFlzuNjkksW15znt3lm/FDIO7ODJQ1jm8eB88n1z9S6dJ5KGrrn6ALZAlhip3jPb1y4Bw36NCPG5r9GqpMo6u1YNSMmnwW3r5ZDhv05kktZII30HQIDAQAB"
+  Status: OK
+  Querying TXT _dmarc.flahertycolvin.com
+TXT _dmarc.flahertycolvin.com
+  Akamai: "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+  Internet: "v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;"
+  Status: OK
+  Querying TXT _proofpoint-verification.flahertycolvin.com
+TXT _proofpoint-verification.flahertycolvin.com
+  Akamai: "694aff62-0464-4126-b391-529d9fde6c76"
+  Internet: "694aff62-0464-4126-b391-529d9fde6c76"
+  Status: OK
+  Querying TXT _validation-contactemail.flahertycolvin.com
+TXT _validation-contactemail.flahertycolvin.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: "webservices@raymondjames.com"
+  Status: OK
+  Querying CNAME ecomm6.flahertycolvin.com
+CNAME ecomm6.flahertycolvin.com
+  Akamai: u1395503.wl004.sendgrid.net.
+  Internet: u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv6._domainkey.flahertycolvin.com
+CNAME gv6._domainkey.flahertycolvin.com
+  Akamai: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv6.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME gv62._domainkey.flahertycolvin.com
+CNAME gv62._domainkey.flahertycolvin.com
+  Akamai: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Internet: gv62.domainkey.u1395503.wl004.sendgrid.net.
+  Status: OK
+  Querying CNAME www.flahertycolvin.com
+CNAME www.flahertycolvin.com
+  Akamai: flahertycolvin.com.
+  Internet: flahertycolvin.com.
+  Status: OK
+  Querying CNAME _domainconnect.flahertycolvin.com
+CNAME _domainconnect.flahertycolvin.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: _domainconnect.gd.domaincontrol.com.
+  Status: OK
+  Querying SRV _autodiscover._tcp.flahertycolvin.com
+SRV _autodiscover._tcp.flahertycolvin.com
+  Akamai: 0 0 443 autodiscover.rjf.com.
+  Internet: 0 0 443 autodiscover.rjf.com.
+  Status: OK
+  Querying MX flahertycolvin.com
+MX flahertycolvin.com
+  Akamai: 10 smtp1.rjf.com., 20 smtp2.rjf.com.
+  Internet: 10 smtp1.rjf.com., 20 smtp2.rjf.com.
+  Status: OK
+=================================================================
+=================================================================
+=================================================================
+=================================================================
+
+Zone: flyingpointfinancial.com  (19 records)
+unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:19+0000;nonce=4646c36d-a18a-4e9b-b863-774a58083985;
+body is ''
+content hash is ''
+data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/flyingpointfinancial.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:19+0000;nonce=4646c36d-a18a-4e9b-b863-774a58083985;
+signing key: kwHU9gbz0G6UPBFtZN2Zd2f1n+wdQBQcxJEY53Smsc0=
+signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260812T14:24:19+0000;nonce=4646c36d-a18a-4e9b-b863-774a58083985;signature=pGv/s32q7kZ4RNIqV3pTTt6FFA02mJGigpNvRVRroAk=
+https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/flyingpointfinancial.com/recordsets?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 806
+Akamai NS for 'flyingpointfinancial.com' from recordsets: ['a1-20.akam.net', 'a10-65.akam.net', 'a2-65.akam.net', 'a16-65.akam.net', 'a3-66.akam.net', 'a7-67.akam.net']
+  Internet NS : flyingpointfinancial.com
+  Akamai NS   : a1-20.akam.net
+  Querying A flyingpointfinancial.com
+A flyingpointfinancial.com
+  Akamai: 15.197.225.128, 3.33.251.168
+  Internet: 15.197.225.128, 3.33.251.168
+  Status: OK
+  Querying A www.flyingpointfinancial.com
+A www.flyingpointfinancial.com
+  Akamai: 170.12.104.113
+  Internet: 170.12.104.113
+  Status: OK
+  Querying TXT flyingpointfinancial.com
+TXT flyingpointfinancial.com
+  Akamai: "v=spf1 include:spf.protection.outlook.com -all"
+  Internet: (no response)
+  Status: DIFF
+  Querying TXT www.flyingpointfinancial.com
+TXT www.flyingpointfinancial.com
+  Akamai: "google-site-verification=O_aN5DO57cfn-v_Sswnux73p7Fvbr_4uXgCw1hTr4f0"
+  Internet: (no response)
+  Status: DIFF
+  Querying TXT _dmarc.flyingpointfinancial.com
+TXT _dmarc.flyingpointfinancial.com
+  Akamai: "v=DMARC1; p=quarantine; pct=100; rua=mailto:rua@flyingpointfinancial.com; ruf=mailto:ruf@flyingpointfinancial.com; fo=1"
+  Internet: (no response)
+  Status: DIFF
+  Querying TXT _pki-validation.flyingpointfinancial.com
+TXT _pki-validation.flyingpointfinancial.com
+  Akamai: "444B-595F-B45A-3292-4296-5AA9-DAD7-74DF"
+  Internet: (no response)
+  Status: DIFF
+  Querying TXT _validation-contactemail.flyingpointfinancial.com
+TXT _validation-contactemail.flyingpointfinancial.com
+  Akamai: "webservices@raymondjames.com"
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME autodiscover.flyingpointfinancial.com
+CNAME autodiscover.flyingpointfinancial.com
+  Akamai: autodiscover.outlook.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME enterpriseenrollment.flyingpointfinancial.com
+CNAME enterpriseenrollment.flyingpointfinancial.com
+  Akamai: enterpriseenrollment.manage.microsoft.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME enterpriseregistration.flyingpointfinancial.com
+CNAME enterpriseregistration.flyingpointfinancial.com
+  Akamai: enterpriseregistration.windows.net.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME lyncdiscover.flyingpointfinancial.com
+CNAME lyncdiscover.flyingpointfinancial.com
+  Akamai: webdir.online.lync.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME pay.flyingpointfinancial.com
+CNAME pay.flyingpointfinancial.com
+  Akamai: paylinks.commerce.godaddy.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME selector1._domainkey.flyingpointfinancial.com
+CNAME selector1._domainkey.flyingpointfinancial.com
+  Akamai: selector1-flyingpointfinancial-com._domainkey.morgillofinancial.onmicrosoft.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME selector2._domainkey.flyingpointfinancial.com
+CNAME selector2._domainkey.flyingpointfinancial.com
+  Akamai: selector2-flyingpointfinancial-com._domainkey.morgillofinancial.onmicrosoft.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME sip.flyingpointfinancial.com
+CNAME sip.flyingpointfinancial.com
+  Akamai: sipdir.online.lync.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying CNAME _domainconnect.flyingpointfinancial.com
+CNAME _domainconnect.flyingpointfinancial.com
+  Akamai: _domainconnect.gd.domaincontrol.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying SRV _sip._tls.flyingpointfinancial.com
+SRV _sip._tls.flyingpointfinancial.com
+  Akamai: 100 1 443 sipdir.online.lync.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying SRV _sipfederationtls._tcp.flyingpointfinancial.com
+SRV _sipfederationtls._tcp.flyingpointfinancial.com
+  Akamai: 100 1 5061 sipfed.online.lync.com.
+  Internet: (no response)
+  Status: DIFF
+  Querying MX flyingpointfinancial.com

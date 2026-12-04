@@ -1,3 +1,9 @@
+"""Bulk-remove master nameserver IPs from Akamai EdgeDNS secondary zones.
+
+Reads zone names from data/input/edge_zones.txt, strips the configured master IPs from
+each zone's settings via the EdgeDNS API using a thread pool with retries, and records
+results in data/output/updated_edns.txt and data/output/no_update_edns_required.txt.
+"""
 import json
 import logging
 import os
@@ -8,8 +14,24 @@ from tqdm import tqdm
 from edns import EDNS
 from pathlib import Path
 class EDGEDNS_updater:
+    """Removes given master IPs from a list of EdgeDNS zones concurrently."""
 
     def __init__(self, zones_path, edgerc_path, switchkeu, comments, ips,  max_threads: int = 7, retries: int = 3 ):
+        """Initialize the updater, logging workspace, and zone list.
+
+        Creates a timestamped folder under logs/ with a script.log and
+        script.txt, then loads zone names from the zones file. Initialization
+        errors are caught and logged rather than raised.
+
+        Args:
+            zones_path: Path to a text file with one zone name per line.
+            edgerc_path: Path to the .edgerc credentials file.
+            switchkeu: Account switch key for the EdgeDNS API.
+            comments: Comment string stored on each updated zone.
+            ips: Master nameserver IPs to remove from each zone.
+            max_threads: Thread pool size for parallel updates.
+            retries: Max attempts per API call.
+        """
         try:
             self.edns = EDNS(edgerc_path, switchkeu)
 
@@ -39,6 +61,11 @@ class EDGEDNS_updater:
             self._log(f"An error occurred initializing EHN updater ----- {ex}")
 
     def get_zones(self, filepath):
+        """Load zone names (one per line, stripped) from a file into self.zones.
+
+        Args:
+            filepath: Path to the zones text file. Errors are logged, not raised.
+        """
         try:
             if not os.path.exists(filepath):
                 self._log(f"Error opening file {filepath}. It does not exist")
@@ -53,6 +80,11 @@ class EDGEDNS_updater:
             self._log(f"Unrecognized error while reading zone file ----- {ex}")
 
     def update_zones(self):
+        """Process all loaded zones concurrently with a ThreadPoolExecutor.
+
+        Maps update_zones_helper over self.zones (progress shown via tqdm) using
+        self.max_threads workers; does nothing if there are no zones.
+        """
         try:
             if not self.zones:
                 self._log("There are no rows to process")
@@ -72,6 +104,15 @@ class EDGEDNS_updater:
             self._log(f"Error occurred while processing rows ----- {ex}")
 
     def update_zones_helper(self, zone):
+        """Fetch one zone's settings and remove the configured master IPs.
+
+        GETs the zone settings from the EdgeDNS API and, on HTTP 200, hands the
+        result to remove_maters. Retries up to self.retries times; outcomes are
+        logged rather than raised.
+
+        Args:
+            zone: Zone name to process.
+        """
         try:
             attempt = 0
             while attempt < self.retries:
@@ -113,6 +154,17 @@ class EDGEDNS_updater:
             return
 
     def remove_maters(self, zone,  zone_data):
+        """Strip self.ips from the zone's masters and PUT the updated settings.
+
+        If the masters list changes, updates the zone (with self.comments as the
+        zone comment) and appends the zone to data/output/updated_edns.txt on
+        success; otherwise appends it to data/output/no_update_edns_required.txt.
+        Retries up to self.retries times; failures are logged rather than raised.
+
+        Args:
+            zone: Zone name being updated.
+            zone_data: Zone settings dict from get_zone_settings.
+        """
         try:
             attempt = 0
             while attempt < self.retries:
@@ -174,6 +226,7 @@ class EDGEDNS_updater:
             )
 
     def _log(self, msg):
+        """Write a timestamped message to the script .txt log and logging.debug."""
         stamp = str(datetime.now())
         try:
             self.logfile.write(f"{stamp}: {msg}\n")
@@ -186,6 +239,7 @@ class EDGEDNS_updater:
             pass
 
 def read_txt_hostnames(file_path: str) -> set[str]:
+    """Read a text file of names (one per line, stripped) into a set."""
     hosts = set()
     with open(file_path, encoding="utf-8") as f:
         for line in f:
@@ -194,6 +248,7 @@ def read_txt_hostnames(file_path: str) -> set[str]:
 
 
 def print_set(this_set):
+    """Print each item of a set numbered on its own line."""
     counter = 1
     for host in this_set:
         print(f"{counter}. {host}")

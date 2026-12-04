@@ -1,3 +1,8 @@
+"""Onboarding test script that creates a new property via PAPI.
+
+Builds a Property client for the TCEAST .edgerc section, creates a test
+property, and prints the script execution time.
+"""
 from property import Property
 import time
 import urllib3
@@ -6,6 +11,7 @@ urllib3.disable_warnings()
 starttime = time.time()
 
 def deploy():
+    """Create the hard-coded test property via the PAPI property wrapper."""
     property = Property("/Users/rlopezso/.edgerc", "", "TCEAST")
     
     configuration = {

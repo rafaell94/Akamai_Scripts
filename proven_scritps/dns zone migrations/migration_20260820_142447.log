@@ -1,0 +1,207 @@
+2026-08-20 14:24:47,003 [INFO] Log file: migration_20260820_142447.log
+2026-08-20 14:24:47,096 [INFO] Reading zones from: /Users/rlopezso/Desktop/Exports_Zones_Aug18/
+2026-08-20 14:24:47,096 [INFO] Parsing carillontower.com.txt...
+2026-08-20 14:24:47,097 [INFO] Zone 'carillontower.com': 148 records parsed
+2026-08-20 14:24:47,097 [INFO] Parsing chartwellip.com.txt...
+2026-08-20 14:24:47,098 [INFO] Zone 'chartwellip.com': 20 records parsed
+2026-08-20 14:24:47,098 [INFO] Parsing dividendvaluepartners.com.txt...
+2026-08-20 14:24:47,098 [INFO] Zone 'dividendvaluepartners.com': 8 records parsed
+2026-08-20 14:24:47,098 [INFO] Parsing reamsasset.com.txt...
+2026-08-20 14:24:47,099 [INFO] Zone 'reamsasset.com': 37 records parsed
+2026-08-20 14:24:47,099 [INFO] Parsing redwoodfamilywealth.com.txt...
+2026-08-20 14:24:47,099 [INFO] Zone 'redwoodfamilywealth.com': 8 records parsed
+2026-08-20 14:24:47,099 [INFO] Parsing scoutinv.com.txt...
+2026-08-20 14:24:47,100 [INFO] Zone 'scoutinv.com': 33 records parsed
+2026-08-20 14:24:47,100 [INFO] Parsed 6 zone(s)
+2026-08-20 14:24:47,100 [DEBUG] loading edgerc from /Users/rlopezso/.edgerc
+2026-08-20 14:24:47,101 [DEBUG] successfully loaded edgerc
+2026-08-20 14:24:47,101 [INFO] Starting migration...
+
+2026-08-20 14:24:47,101 [INFO] 
+======================================================================
+2026-08-20 14:24:47,101 [INFO] Processing zone: carillontower.com
+2026-08-20 14:24:47,101 [INFO] ======================================================================
+2026-08-20 14:24:47,101 [INFO] Zone 'carillontower.com': 148 records from BIND
+2026-08-20 14:24:47,102 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:47+0000;nonce=d0ec3250-fb61-4238-b52c-120fffc8c8bf;
+2026-08-20 14:24:47,102 [DEBUG] body is ''
+2026-08-20 14:24:47,102 [DEBUG] content hash is ''
+2026-08-20 14:24:47,102 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/carillontower.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:47+0000;nonce=d0ec3250-fb61-4238-b52c-120fffc8c8bf;
+2026-08-20 14:24:47,102 [DEBUG] signing key: AUiPphuFjxWwRagriXUmSqcl/Xom/p34N9Ae8mEM7Jc=
+2026-08-20 14:24:47,102 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:47+0000;nonce=d0ec3250-fb61-4238-b52c-120fffc8c8bf;signature=qaGEqH9xYXQ2iDMSvmoX3J+JzCR2R9nGDJRbHv9o7Ik=
+2026-08-20 14:24:47,107 [DEBUG] Starting new HTTPS connection (1): akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443
+2026-08-20 14:24:48,155 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/carillontower.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 395
+2026-08-20 14:24:48,155 [DEBUG] zone_exists 'carillontower.com': HTTP 200
+2026-08-20 14:24:48,155 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:48,156 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=90184656-97b4-4a9c-a004-2615d5a08769;
+2026-08-20 14:24:48,156 [DEBUG] body is ''
+2026-08-20 14:24:48,156 [DEBUG] content hash is ''
+2026-08-20 14:24:48,156 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/carillontower.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=90184656-97b4-4a9c-a004-2615d5a08769;
+2026-08-20 14:24:48,156 [DEBUG] signing key: e28qcVC/IA46YGbLVWLLeI979OmZNbZy/0k/NTmdg9A=
+2026-08-20 14:24:48,156 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=90184656-97b4-4a9c-a004-2615d5a08769;signature=0LaSl2U1RFwX9bDQnEWi7l6MbagmClHeAwccZplEZCc=
+2026-08-20 14:24:48,333 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/carillontower.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 3101
+2026-08-20 14:24:48,335 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=46e65658-6ca1-4cb6-a027-f9dc1b1f3283;
+2026-08-20 14:24:48,335 [DEBUG] body is ''
+2026-08-20 14:24:48,335 [DEBUG] content hash is ''
+2026-08-20 14:24:48,335 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/carillontower.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=46e65658-6ca1-4cb6-a027-f9dc1b1f3283;
+2026-08-20 14:24:48,335 [DEBUG] signing key: e28qcVC/IA46YGbLVWLLeI979OmZNbZy/0k/NTmdg9A=
+2026-08-20 14:24:48,335 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=46e65658-6ca1-4cb6-a027-f9dc1b1f3283;signature=aB+Ouio4A9ZxrP0v6FQqzNw40Fv0maswhsFKPnT7JWg=
+2026-08-20 14:24:48,579 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/carillontower.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 395
+2026-08-20 14:24:48,580 [INFO] Akamai is not authoritative
+2026-08-20 14:24:48,580 [DEBUG] Migration plan for 'carillontower.com': add=0, update=0, delete=0
+2026-08-20 14:24:48,580 [INFO] ✓ No changes needed
+2026-08-20 14:24:48,580 [INFO] 
+======================================================================
+2026-08-20 14:24:48,580 [INFO] Processing zone: chartwellip.com
+2026-08-20 14:24:48,580 [INFO] ======================================================================
+2026-08-20 14:24:48,580 [INFO] Zone 'chartwellip.com': 20 records from BIND
+2026-08-20 14:24:48,581 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=26f35a85-e629-4aee-a88c-80ac722d7630;
+2026-08-20 14:24:48,581 [DEBUG] body is ''
+2026-08-20 14:24:48,581 [DEBUG] content hash is ''
+2026-08-20 14:24:48,581 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/chartwellip.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=26f35a85-e629-4aee-a88c-80ac722d7630;
+2026-08-20 14:24:48,581 [DEBUG] signing key: e28qcVC/IA46YGbLVWLLeI979OmZNbZy/0k/NTmdg9A=
+2026-08-20 14:24:48,581 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=26f35a85-e629-4aee-a88c-80ac722d7630;signature=LVLXfX5cTfa0vfnzAjZFbf8uH3O++iT4ogx8LsUlLOg=
+2026-08-20 14:24:48,762 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/chartwellip.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 394
+2026-08-20 14:24:48,763 [DEBUG] zone_exists 'chartwellip.com': HTTP 200
+2026-08-20 14:24:48,763 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:48,763 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=85279ae7-e216-4de2-bf38-5588d9759c9f;
+2026-08-20 14:24:48,763 [DEBUG] body is ''
+2026-08-20 14:24:48,763 [DEBUG] content hash is ''
+2026-08-20 14:24:48,763 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/chartwellip.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=85279ae7-e216-4de2-bf38-5588d9759c9f;
+2026-08-20 14:24:48,763 [DEBUG] signing key: e28qcVC/IA46YGbLVWLLeI979OmZNbZy/0k/NTmdg9A=
+2026-08-20 14:24:48,763 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:48+0000;nonce=85279ae7-e216-4de2-bf38-5588d9759c9f;signature=rnhOyxxj87n3Zl/34uIzAbfjzS2SVdm8sn7EKKsJFGM=
+2026-08-20 14:24:49,007 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/chartwellip.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1147
+2026-08-20 14:24:49,007 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=a580cdba-a311-4da3-8a12-861d738d7a58;
+2026-08-20 14:24:49,007 [DEBUG] body is ''
+2026-08-20 14:24:49,007 [DEBUG] content hash is ''
+2026-08-20 14:24:49,007 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/chartwellip.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=a580cdba-a311-4da3-8a12-861d738d7a58;
+2026-08-20 14:24:49,008 [DEBUG] signing key: qTcszT2p3NFnC+x9uxOzeVspcLSFKUdQlvj9KYsERkc=
+2026-08-20 14:24:49,008 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=a580cdba-a311-4da3-8a12-861d738d7a58;signature=KCNbSB5qOUjxTcCrimElZYvO2sHXAZsMvISkIm+4uTM=
+2026-08-20 14:24:49,204 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/chartwellip.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 394
+2026-08-20 14:24:49,204 [INFO] Akamai is not authoritative
+2026-08-20 14:24:49,204 [DEBUG] Migration plan for 'chartwellip.com': add=0, update=0, delete=0
+2026-08-20 14:24:49,204 [INFO] ✓ No changes needed
+2026-08-20 14:24:49,204 [INFO] 
+======================================================================
+2026-08-20 14:24:49,204 [INFO] Processing zone: dividendvaluepartners.com
+2026-08-20 14:24:49,204 [INFO] ======================================================================
+2026-08-20 14:24:49,204 [INFO] Zone 'dividendvaluepartners.com': 8 records from BIND
+2026-08-20 14:24:49,205 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=cd09db85-4018-4bde-a2ee-d61324d75fae;
+2026-08-20 14:24:49,205 [DEBUG] body is ''
+2026-08-20 14:24:49,205 [DEBUG] content hash is ''
+2026-08-20 14:24:49,205 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/dividendvaluepartners.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=cd09db85-4018-4bde-a2ee-d61324d75fae;
+2026-08-20 14:24:49,205 [DEBUG] signing key: qTcszT2p3NFnC+x9uxOzeVspcLSFKUdQlvj9KYsERkc=
+2026-08-20 14:24:49,205 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=cd09db85-4018-4bde-a2ee-d61324d75fae;signature=K6lXn+OPpxDMwW+lAWgDvjQBpLcX9SRA3IdE1DM9vQc=
+2026-08-20 14:24:49,353 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/dividendvaluepartners.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 404
+2026-08-20 14:24:49,353 [DEBUG] zone_exists 'dividendvaluepartners.com': HTTP 200
+2026-08-20 14:24:49,354 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:49,354 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=0ecec303-71dc-45c7-b2fa-dcbc6f01ff3f;
+2026-08-20 14:24:49,354 [DEBUG] body is ''
+2026-08-20 14:24:49,354 [DEBUG] content hash is ''
+2026-08-20 14:24:49,354 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/dividendvaluepartners.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=0ecec303-71dc-45c7-b2fa-dcbc6f01ff3f;
+2026-08-20 14:24:49,354 [DEBUG] signing key: qTcszT2p3NFnC+x9uxOzeVspcLSFKUdQlvj9KYsERkc=
+2026-08-20 14:24:49,354 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=0ecec303-71dc-45c7-b2fa-dcbc6f01ff3f;signature=VYoqoIyq3AVz/0ZuDek3EVLbGH/aoQcUBREzK1mo3f0=
+2026-08-20 14:24:49,591 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/dividendvaluepartners.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 404
+2026-08-20 14:24:49,592 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=c5b4f20d-ce27-4d98-86e1-3e504ec40035;
+2026-08-20 14:24:49,592 [DEBUG] body is ''
+2026-08-20 14:24:49,592 [DEBUG] content hash is ''
+2026-08-20 14:24:49,592 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/dividendvaluepartners.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=c5b4f20d-ce27-4d98-86e1-3e504ec40035;
+2026-08-20 14:24:49,592 [DEBUG] signing key: qTcszT2p3NFnC+x9uxOzeVspcLSFKUdQlvj9KYsERkc=
+2026-08-20 14:24:49,592 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=c5b4f20d-ce27-4d98-86e1-3e504ec40035;signature=jAGeJj6arOxZDBRqjdeqJYZ90zmnpfd94313h0Vb7nE=
+2026-08-20 14:24:49,849 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/dividendvaluepartners.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 404
+2026-08-20 14:24:49,849 [INFO] Akamai is not authoritative
+2026-08-20 14:24:49,849 [DEBUG] Migration plan for 'dividendvaluepartners.com': add=0, update=0, delete=0
+2026-08-20 14:24:49,849 [INFO] ✓ No changes needed
+2026-08-20 14:24:49,850 [INFO] 
+======================================================================
+2026-08-20 14:24:49,850 [INFO] Processing zone: reamsasset.com
+2026-08-20 14:24:49,850 [INFO] ======================================================================
+2026-08-20 14:24:49,850 [INFO] Zone 'reamsasset.com': 37 records from BIND
+2026-08-20 14:24:49,850 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=37907b3f-fdb1-4ec9-ad64-2c858f8bf9d1;
+2026-08-20 14:24:49,850 [DEBUG] body is ''
+2026-08-20 14:24:49,850 [DEBUG] content hash is ''
+2026-08-20 14:24:49,850 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/reamsasset.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=37907b3f-fdb1-4ec9-ad64-2c858f8bf9d1;
+2026-08-20 14:24:49,850 [DEBUG] signing key: qTcszT2p3NFnC+x9uxOzeVspcLSFKUdQlvj9KYsERkc=
+2026-08-20 14:24:49,850 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:49+0000;nonce=37907b3f-fdb1-4ec9-ad64-2c858f8bf9d1;signature=zY+QgP3uqo/HKhEi0UZyLcFmLMdftA+yZ7/soYYnft0=
+2026-08-20 14:24:50,068 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/reamsasset.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 392
+2026-08-20 14:24:50,069 [DEBUG] zone_exists 'reamsasset.com': HTTP 200
+2026-08-20 14:24:50,069 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:50,069 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=bdbdec80-8267-4c43-a78e-9c17dcba845a;
+2026-08-20 14:24:50,069 [DEBUG] body is ''
+2026-08-20 14:24:50,069 [DEBUG] content hash is ''
+2026-08-20 14:24:50,069 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/reamsasset.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=bdbdec80-8267-4c43-a78e-9c17dcba845a;
+2026-08-20 14:24:50,069 [DEBUG] signing key: 0/PYUKYMds+YWKPhIHO+p5ysWDDIQiDx3ABTD7e9scA=
+2026-08-20 14:24:50,069 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=bdbdec80-8267-4c43-a78e-9c17dcba845a;signature=eIZbH2Hd2rpY3ZzY7kR6DdIlIokvh1880WfT68phiIc=
+2026-08-20 14:24:50,274 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/reamsasset.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1642
+2026-08-20 14:24:50,275 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=5d20aea8-cba1-4489-960b-6e8987dea1cc;
+2026-08-20 14:24:50,275 [DEBUG] body is ''
+2026-08-20 14:24:50,275 [DEBUG] content hash is ''
+2026-08-20 14:24:50,275 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/reamsasset.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=5d20aea8-cba1-4489-960b-6e8987dea1cc;
+2026-08-20 14:24:50,275 [DEBUG] signing key: 0/PYUKYMds+YWKPhIHO+p5ysWDDIQiDx3ABTD7e9scA=
+2026-08-20 14:24:50,276 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=5d20aea8-cba1-4489-960b-6e8987dea1cc;signature=P8Z1kpX6STR4FxHWtxvY9tO+Q6fRJkSI/nN5HeLt+X0=
+2026-08-20 14:24:50,492 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/reamsasset.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 392
+2026-08-20 14:24:50,492 [INFO] Akamai is not authoritative
+2026-08-20 14:24:50,492 [DEBUG] Migration plan for 'reamsasset.com': add=0, update=0, delete=0
+2026-08-20 14:24:50,493 [INFO] ✓ No changes needed
+2026-08-20 14:24:50,493 [INFO] 
+======================================================================
+2026-08-20 14:24:50,493 [INFO] Processing zone: redwoodfamilywealth.com
+2026-08-20 14:24:50,493 [INFO] ======================================================================
+2026-08-20 14:24:50,493 [INFO] Zone 'redwoodfamilywealth.com': 8 records from BIND
+2026-08-20 14:24:50,493 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=916e3365-0987-4176-bb3b-ff7d7875907b;
+2026-08-20 14:24:50,493 [DEBUG] body is ''
+2026-08-20 14:24:50,493 [DEBUG] content hash is ''
+2026-08-20 14:24:50,493 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/redwoodfamilywealth.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=916e3365-0987-4176-bb3b-ff7d7875907b;
+2026-08-20 14:24:50,493 [DEBUG] signing key: 0/PYUKYMds+YWKPhIHO+p5ysWDDIQiDx3ABTD7e9scA=
+2026-08-20 14:24:50,493 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=916e3365-0987-4176-bb3b-ff7d7875907b;signature=FtgS4YNCO4cAi58u8zcFmqymfQ1JusUgft6V1fKsyPw=
+2026-08-20 14:24:50,722 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/redwoodfamilywealth.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 402
+2026-08-20 14:24:50,722 [DEBUG] zone_exists 'redwoodfamilywealth.com': HTTP 200
+2026-08-20 14:24:50,722 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:50,723 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=6d86fcf9-5ce9-40cb-9305-3b6780d51205;
+2026-08-20 14:24:50,723 [DEBUG] body is ''
+2026-08-20 14:24:50,723 [DEBUG] content hash is ''
+2026-08-20 14:24:50,723 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/redwoodfamilywealth.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=6d86fcf9-5ce9-40cb-9305-3b6780d51205;
+2026-08-20 14:24:50,723 [DEBUG] signing key: 0/PYUKYMds+YWKPhIHO+p5ysWDDIQiDx3ABTD7e9scA=
+2026-08-20 14:24:50,723 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=6d86fcf9-5ce9-40cb-9305-3b6780d51205;signature=jbcTIgSx4a/4rB42vPfQtkOa+zPFrCE2rxp23c6/ajQ=
+2026-08-20 14:24:50,914 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/redwoodfamilywealth.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 380
+2026-08-20 14:24:50,916 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=66a6b2e8-e3e0-4109-beee-5047dff257fc;
+2026-08-20 14:24:50,916 [DEBUG] body is ''
+2026-08-20 14:24:50,916 [DEBUG] content hash is ''
+2026-08-20 14:24:50,916 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/redwoodfamilywealth.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=66a6b2e8-e3e0-4109-beee-5047dff257fc;
+2026-08-20 14:24:50,916 [DEBUG] signing key: 0/PYUKYMds+YWKPhIHO+p5ysWDDIQiDx3ABTD7e9scA=
+2026-08-20 14:24:50,916 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:50+0000;nonce=66a6b2e8-e3e0-4109-beee-5047dff257fc;signature=5iPUk49a/f3uXhpscCktrCR+I0sxL7rAae4Wkl4beY8=
+2026-08-20 14:24:51,150 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/redwoodfamilywealth.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 402
+2026-08-20 14:24:51,151 [INFO] Akamai is not authoritative
+2026-08-20 14:24:51,151 [DEBUG] Migration plan for 'redwoodfamilywealth.com': add=0, update=0, delete=0
+2026-08-20 14:24:51,151 [INFO] ✓ No changes needed
+2026-08-20 14:24:51,151 [INFO] 
+======================================================================
+2026-08-20 14:24:51,151 [INFO] Processing zone: scoutinv.com
+2026-08-20 14:24:51,151 [INFO] ======================================================================
+2026-08-20 14:24:51,151 [INFO] Zone 'scoutinv.com': 33 records from BIND
+2026-08-20 14:24:51,151 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=33e915c9-584c-462e-b5dd-2815624be4eb;
+2026-08-20 14:24:51,151 [DEBUG] body is ''
+2026-08-20 14:24:51,151 [DEBUG] content hash is ''
+2026-08-20 14:24:51,151 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/scoutinv.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=33e915c9-584c-462e-b5dd-2815624be4eb;
+2026-08-20 14:24:51,151 [DEBUG] signing key: 65m+MJTsPx3NcP88aozuA0HxJV+prN+rUWPttS3CSg4=
+2026-08-20 14:24:51,151 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=33e915c9-584c-462e-b5dd-2815624be4eb;signature=hNOz2Jg02WNJBWntoazKtvFAu/rvEOx3gDULzasBfNA=
+2026-08-20 14:24:51,311 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/scoutinv.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 390
+2026-08-20 14:24:51,312 [DEBUG] zone_exists 'scoutinv.com': HTTP 200
+2026-08-20 14:24:51,312 [INFO] Zone already exists in Akamai
+2026-08-20 14:24:51,313 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=6efc9eb9-c06b-4776-b582-993764bce0f8;
+2026-08-20 14:24:51,313 [DEBUG] body is ''
+2026-08-20 14:24:51,313 [DEBUG] content hash is ''
+2026-08-20 14:24:51,313 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/scoutinv.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=6efc9eb9-c06b-4776-b582-993764bce0f8;
+2026-08-20 14:24:51,313 [DEBUG] signing key: 65m+MJTsPx3NcP88aozuA0HxJV+prN+rUWPttS3CSg4=
+2026-08-20 14:24:51,313 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=6efc9eb9-c06b-4776-b582-993764bce0f8;signature=pRGU9SYjlWKXdybbBsZhu8KZXbprRQkiy8unSJOjC2U=
+2026-08-20 14:24:51,493 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/scoutinv.com/recordsets?pageSize=5000&accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 1388
+2026-08-20 14:24:51,494 [DEBUG] unsigned authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=218afb60-2536-4f1a-932f-d7c82296975b;
+2026-08-20 14:24:51,495 [DEBUG] body is ''
+2026-08-20 14:24:51,495 [DEBUG] content hash is ''
+2026-08-20 14:24:51,495 [DEBUG] data to sign: GET\thttps\takab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net\t/config-dns/v2/zones/scoutinv.com?accountSwitchKey=1-2PA52:1-5G3LB\t\t\tEG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=218afb60-2536-4f1a-932f-d7c82296975b;
+2026-08-20 14:24:51,495 [DEBUG] signing key: 65m+MJTsPx3NcP88aozuA0HxJV+prN+rUWPttS3CSg4=
+2026-08-20 14:24:51,495 [DEBUG] signed authorization header: EG1-HMAC-SHA256 client_token=akab-m27zerwvyi3hu65x-mih6u74r3vqiyqdx;access_token=akab-zopou7ne5kgjgc2m-jppmu3nsufvraesv;timestamp=20260820T20:24:51+0000;nonce=218afb60-2536-4f1a-932f-d7c82296975b;signature=59ExMGxvajTeZ2lLM2NP7TcHLAzmXh8Zrb6KymNCBqc=
+2026-08-20 14:24:51,723 [DEBUG] https://akab-bc5mhjc5il7nmydh-jps4rhidxe4ylsbe.luna.akamaiapis.net:443 "GET /config-dns/v2/zones/scoutinv.com?accountSwitchKey=1-2PA52:1-5G3LB HTTP/1.1" 200 390
+2026-08-20 14:24:51,724 [INFO] Akamai is not authoritative
+2026-08-20 14:24:51,724 [DEBUG] Migration plan for 'scoutinv.com': add=0, update=0, delete=0
+2026-08-20 14:24:51,724 [INFO] ✓ No changes needed
+2026-08-20 14:24:51,724 [INFO] Summary saved to: summary_20260820_142447.txt

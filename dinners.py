@@ -1,3 +1,8 @@
+"""Script that extracts Edge Load Balancing data from property rule trees.
+
+Walks each property's "Edge Load Balancing" rule, parsing ELB advanced
+metadata, origins and data centers into the configuration dicts.
+"""
 import json
 import traceback
 from dinners_migration import DinnersMigration
@@ -12,18 +17,39 @@ data = None
 #SAN from default origin rule
 
 def look_for_rule(configuration):
+    """Load the production rule-tree JSON file and scan it for the ELB rule.
+
+    Args:
+        configuration: Configuration dict with a 'prod_Version_json' file path.
+    """
     if configuration['prod_Version_json'] is not None:
         with open(configuration['prod_Version_json']) as file:
             config = json.load(file)
         look_for_rule_helper(config["rules"], configuration)
 
 def process_adv_mdt(xml, configuration):
+    """Parse ELB advanced-metadata XML and store its environments.
+
+    Args:
+        xml: Complete advanced-metadata XML document string.
+        configuration: Configuration dict; receives an 'environments' key.
+    """
     global data
     dinners = DinnersMigration(xml)
     configuration["environments"] = dinners.environments
 
 
 def process_behaviors(behaviors, configuration):
+    """Extract ELB behaviors from a rule's behavior list.
+
+    edgeLoadBalancingAdvanced XML is wrapped with metadata namespaces and
+    parsed; edgeLoadBalancingOrigin and edgeLoadBalancingDataCenter options
+    are collected into 'origins' and 'datacenters' on the configuration.
+
+    Args:
+        behaviors: List of behavior dicts from a rule.
+        configuration: Configuration dict to store the extracted data on.
+    """
     origin = {}
     counter_origin = 0
     datacenter = {}
@@ -57,6 +83,12 @@ def process_behaviors(behaviors, configuration):
 
 
 def look_for_rule_helper(rules, configuration):
+    """Recursively search the rule tree for the "Edge Load Balancing" rule.
+
+    Args:
+        rules: Rule (sub)tree dict with 'name', 'behaviors' and 'children'.
+        configuration: Configuration dict passed to process_behaviors.
+    """
     if rules["name"].lower() == "edge load balancing":
         process_behaviors(rules["behaviors"], configuration)
     else:
@@ -64,6 +96,11 @@ def look_for_rule_helper(rules, configuration):
             look_for_rule_helper(child, configuration)
 
 def modify_config():
+        """Run look_for_rule over all configurations with a thread pool.
+
+        Uses tqdm to display progress; prints errors with a traceback on
+        failure.
+        """
         global data
         try:
             if data.configurations is not None:
@@ -82,6 +119,11 @@ def modify_config():
             traceback.print_exc()
 
 def main(args):
+    """Fetch rules for the listed properties and extract their ELB data.
+
+    Args:
+        args: Unused.
+    """
     global data
     prop = Property("/Users/rlopezso/.edgerc", "1-14300Z9")
     file="/Users/rlopezso/PycharmProjects/akam/venv/include/list"
