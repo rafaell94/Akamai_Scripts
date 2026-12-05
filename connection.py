@@ -24,11 +24,11 @@ class Connection:
             key: Account switch key; used only when section is "default".
             section: Section of the .edgerc file to read credentials from.
         """
-        self.create_openapi_request(edgerc, section)
-        if section == "default":
-            self.switchKey = key
+        self.create_openapi_request(edgerc, section)  
         if section == "PS":
             self.switchKey = None
+        else:
+            self.switchKey = key
         
 
 
@@ -52,7 +52,7 @@ class Connection:
             edgerc = EdgeRc(edgercFile)
             section = section
             baseurl = 'https://{0}'.format(edgerc.get(section, 'host'))
-            if section != "default":
+            if self.switchKey is None or self.switchKey == "":
                 self.switchKey = edgerc.get(section, 'account_key', fallback=None)
             s = requests.Session()
             s.auth = EdgeGridAuth.from_edgerc(edgerc, section)
