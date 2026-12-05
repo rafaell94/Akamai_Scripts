@@ -3,6 +3,7 @@
 Wraps a requests session authenticated with Akamai EdgeGridAuth and provides
 status-code-based retries with optional account switch key support.
 """
+from click import echo
 import requests
 from urllib.parse import urljoin
 from akamai.edgegrid import EdgeGridAuth, EdgeRc
@@ -24,11 +25,13 @@ class Connection:
             key: Account switch key. It is disabled when ``section`` is "PS".
             section: Section of the .edgerc file to read credentials from.
         """
-        self.create_openapi_request(edgerc, section)  
+        
         if section == "PS":
             self.switchKey = None
         else:
             self.switchKey = key
+
+        self.create_openapi_request(edgerc, section)  
         
 
 
@@ -96,7 +99,6 @@ class Connection:
                     url = url + '&accountSwitchKey=' + self.switchKey
                 else:
                     url = url + '?accountSwitchKey=' + self.switchKey
-
             # As we are dealing with thousands of request (complete account audit), some requests might fail, therefore we will
             # try more time until we get a 200 or we reach the max_attempt threshold
             # We also can hol between attempts, this might help on account with large number of assets, so we might end up hitting a

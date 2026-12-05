@@ -38,7 +38,7 @@ section = None
 property = None
 force_stage_base = None
 contract_id = None
-
+version_notes=""
 
 def add_hostnames_to_config(property_details, hostnames_details):
     """Reuse or create edge hostnames and assign them to a property version.
@@ -126,7 +126,7 @@ def add_hostnames_to_rules(rules, hostnames_details):
                 counter += 1
         else:
             origins = {
-                    "name": "Origins",
+                    "name": "Multi Host Origins",
                     "children": [],
                     "behaviors": [],
                     "criteria": [],
@@ -247,8 +247,21 @@ def create_config(config_name, hostnames_details):
     cp_code_id = cp_code.split("?")[0].rstrip("/").split("/")[-1].split("_")[-1]
     
     for behavior in source_config_rules["behaviors"]:
-        if behavior["name"] == "origin" and behavior["options"]["hostname"] == "":
-            behavior["options"]["hostname"] = "dummy111-origin.bny.com"
+        if behavior["name"] == "origin":
+            if behavior["options"]["hostname"] == "":
+                behavior["options"]["hostname"] = "dummy111-origin.bny.com"
+            if behavior["options"]["verificationMode"] == "PLATFORM_SETTINGS":
+                behavior["options"]["customValidCnValues"] = [
+                    "{{Origin Hostname}}",
+                    "{{Forward Host Header}}"
+                ]
+                behavior["options"]["originCertsToHonor"] = "STANDARD_CERTIFICATE_AUTHORITIES"
+                behavior["options"]["originSni"] = True
+                behavior["options"]["standardCertificateAuthorities"] = [
+                    "akamai-permissive"
+                ]
+                behavior["options"]["trueClientIpHeader"] = "True-Client-IP"
+                behavior["options"]["verificationMode"] = "CUSTOM"
         if behavior["name"] == "cpCode":
             behavior["options"]= {
                 "value": { "id": int(cp_code_id) },
@@ -270,7 +283,7 @@ def create_config(config_name, hostnames_details):
     source_config_rules_new = {
         
         "rules": add_hostnames_to_rules(source_config_rules, hostnames_details),
-        "comments": "Automated onboarding"
+        "comments": version_notes
     }
     
     config_details["propertyId"] = property_id
@@ -281,7 +294,7 @@ def create_config(config_name, hostnames_details):
     #creates EHNs and assigns the hostnames to the config
     add_hostnames_to_config(config_details, hostnames_details)
     printlog(f"\t\tActivating in the staging network")
-    activation = property.activateNewConfigVersionInNetwork(config_details,"Bulk onboarding", "STAGING", True)
+    activation = property.activateNewConfigVersionInNetwork(config_details,version_notes, "STAGING", True)
 
     try:
         if activation.status_code in (200, 201):
@@ -606,7 +619,8 @@ def modify_config(config_name, hostnames_details, config_details):
     #get current rule tree
     rules = property.get_config_rules(version, data, True).json()
     add_hostnames_to_rules(rules["rules"], hostnames_details)
-    
+    rules["comments"] = version_notes
+
     #create new version
     data["base_version"] = version
     created_version = property.create_property_version(data).json()["versionLink"]
@@ -620,7 +634,7 @@ def modify_config(config_name, hostnames_details, config_details):
     #creates EHNs and assigns the hostnames to the config
     add_hostnames_to_config(data, hostnames_details)
     printlog(f"\t\tActivating in the staging network")
-    activation = property.activateNewConfigVersionInNetwork(data,"Bulk onboarding", "STAGING", True)
+    activation = property.activateNewConfigVersionInNetwork(data, version_notes, "STAGING", True)
     if activation.status_code in (200, 201):
         printlog(f"\t\tActivation to staging succeeded")
     else:
@@ -732,7 +746,7 @@ def validate_onboarding_status(onboarded_hosts, onboarded_host_details, hosts):
             hosts_result.append(host)
     return hosts_result, already_onboarded
 
-def main(edgerc_value, key_value, section_value, force_stage_base_value, contract_id_value, csv_input, performe_recursive_active_hostanme_check, dry_run):
+def main(edgerc_value, key_value, section_value, force_stage_base_value, contract_id_value, csv_input, performe_recursive_active_hostanme_check, dry_run, versionNotes):
     """Run the bulk-onboarding workflow.
 
     Configures the global API client and account settings, reads and validates
@@ -778,6 +792,8 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     force_stage_base = force_stage_base_value
     global contract_id
     contract_id = contract_id_value
+    global version_notes
+    version_notes = versionNotes
 
 
     logging.basicConfig(
@@ -795,8 +811,8 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     
     printlog("Building list details of currently onboarded hosts")
     if performe_recursive_active_hostanme_check:
-        onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames("grp_135659", contract_id_value )
-        # onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_active(contract_id_value)
+        #onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames("grp_135659", contract_id_value )
+        onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_active(contract_id_value)
     else:
         onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_all()
     
@@ -838,8 +854,8 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     #     printlog(f"An error occurred during bulk onboarding: \n\n\n{str(e)}\n\n")
     #     traceback.print_exc()
  
-main("/Users/rlopezso/.edgerc", "", "PS", False, "ctr_1-1NC95D", "data/input/onboarding sample.csv", True, False)
-#edgerc, key, section, force_stage_base, contract_id , csv_input, performe_recursive_active_hostanme_check, dry_run
+main("/Users/rlopezso/.edgerc", "", "BNY", False, "ctr_F-1TSNB7", "data/input/onboarding 12-4-2026.csv", True, False, "Bulk onboard via script")
+#edgerc, key, section, force_stage_base, contract_id , csv_input, performe_recursive_active_hostanme_check, dry_run , version notes
 
 
 
