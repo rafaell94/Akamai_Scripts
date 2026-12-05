@@ -4,10 +4,15 @@ Reads data/input/onboarding.csv, filters out hosts already onboarded in the acco
 validates the remainder via DOM (Domain Ownership/Management) checks, and can add
 origins, edge hostnames, and hostnames to PAPI configs and activate them in staging.
 """
+from os import link
+from unittest import result
+from venv import create
 import warnings
 
 from click import group
 from flask import config
+import traceback
+
 
 warnings.filterwarnings(
     "ignore",
@@ -151,51 +156,108 @@ def build_configurations_data(hosts):
     return configurations
 
 def create_config(config_name, hostnames_details):
-    """Add hostnames to a property and activate the new version in staging.
+    group_id = None
+    
+    for host in hostnames_details:
+        if "group_id" in host:
+            group_id = host["group_id"]
+            break
 
-    Builds on the active version of the property: injects the hostnames/origins
-    into the rule tree, creates a new version, uploads the modified rules,
-    creates EHNs and assigns the hostnames to the config, then activates the
-    new version in the STAGING network.
-
-    Args:
-        config_name: Property (configuration) name, used for logging context.
-        hostnames_details: List of CSV row dicts (hostname, origin, cert_id, ...).
-        config_details: PAPI version items for the property (from
-            get_property_versions).
-    """
-
-    # get the config versio to use as based for the new hostnames additions
-    version = get_config_active_version(config_details)     
-    data = {
-        "propertyId": config_details[0]["propertyId"],
-        "contractId": config_details[0]["contractId"],
-        "groupId": config_details[0]["groupId"]
+    config_details = {
+        "propertyName": config_name,
+        "contractId": contract_id,  # Replace with actual contract ID
+        "groupId": group_id,      # Replace with actual group ID
+        "productId": "prd_Fresca"
     }
 
-    #get current rule tree
-    rules = property.get_config_rules(version, data, True).json()
-    add_hostnames_to_rules(rules["rules"], hostnames_details)
+    link = property.create_property(config_details).json()["propertyLink"]
+    property_id = link.split("?")[0].rstrip("/").split("/")[-1]
+
+    source_config_details = property.get_property_versions(hostnames_details[0]["config_source"]).json()["versions"]["items"]
+
+    source_config_id = source_config_details[0]["propertyId"]
+    source_config_version = None
+    source_config_prod_version = None
+    source_config_stg_version = None
+    group_id = None
+    for version in source_config_details:
+        if "groupId" in version:
+            group_id = version["groupId"]
+        if version["productionStatus"] == "ACTIVE":
+            source_config_prod_version = version["propertyVersion"]
+            
+        if version["stagingStatus"] == "ACTIVE":
+            source_config_stg_version = version["propertyVersion"]
+
+        if source_config_stg_version and source_config_prod_version:
+            break
+    if source_config_prod_version and not force_stage_base:
+        source_config_version = source_config_prod_version
+    else:
+        source_config_version = source_config_stg_version
+
+    source_config_details = {
+            "propertyId": source_config_id,
+            "contractId": contract_id,  # Replace with actual contract ID
+            "groupId": group_id      # Replace with actual group ID
+        }
+
+
+    source_config_rules = property.get_config_rules(source_config_version, source_config_details, True).json()["rules"]
+
+    payload= {
+            "cpcodeName": config_name,
+            "productId": "prd_Fresca"
+    }
     
-    #create new version
-    data["base_version"] = version
-    created_version = property.create_property_version(data).json()["versionLink"]
+    cp_code = property.create_cp_code(config_details, payload).json()["cpcodeLink"]
+    cp_code_id = cp_code.split("?")[0].rstrip("/").split("/")[-1].split("_")[-1]
     
-    # versionLink looks like "/papi/v1/properties/prp_X/versions/114?contractId=...&groupId=..."
-    # so take the last path segment before the query string
-    # update the rule tree in the newly created version
-    data["version_created"] = int(created_version.split("?")[0].rstrip("/").split("/")[-1])
-    property.update_property_version(data, None, rules)
+    for behavior in source_config_rules["behaviors"]:
+        if behavior["name"] == "origin" and behavior["options"]["hostname"] == "":
+            behavior["options"]["hostname"] = "dummy111-origin.bny.com"
+        if behavior["name"] == "cpCode":
+            behavior["options"]= {
+                "value": { "id": int(cp_code_id) },
+                "enableDefaultContentProviderCode": False
+            }
+
+    
+
+    children = []
+
+    for child in source_config_rules["children"]:
+        if child ["name"] != "Multi Host Origins":
+            children.append(child)
+
+    source_config_rules["children"] = children
+
+
+
+    source_config_rules_new = {
+        
+        "rules": add_hostnames_to_rules(source_config_rules, hostnames_details),
+        "comments": "Automated onboarding"
+    }
+    
+    config_details["propertyId"] = property_id
+    config_details["version_created"] = 1
+    update = property.update_property_version(config_details, None, source_config_rules_new)
+
 
     #creates EHNs and assigns the hostnames to the config
-    add_hostnames_to_config(data, hostnames_details)
+    add_hostnames_to_config(config_details, hostnames_details)
     printlog(f"\t\tActivating in the staging network")
-    activation = property.activateNewConfigVersionInNetwork(data,"Bulk onboarding", "STAGING", True)
-    if activation.status_code in (200, 201):
-        printlog(f"\t\tActivation to staging succeeded")
-    else:
-        print(f"\t\tActivation to staging failed.")
-        logging.info(f"\t\tActivation to staging failed. Response: {activation.text}")
+    activation = property.activateNewConfigVersionInNetwork(config_details,"Bulk onboarding", "STAGING", True)
+
+    try:
+        if activation.status_code in (200, 201):
+            printlog(f"\t\tActivation to staging succeeded")
+        else:
+            print(f"\t\tActivation to staging failed.")
+            logging.info(f"\t\tActivation to staging failed. Response: {activation.text}")
+    except Exception as e:
+        printlog(f"\t\tActivation to staging encountered an error: {str(e)}")
 
 def dom_validation(hosts):
     """Validate hosts against DOM using DOMAIN, then WILDCARD, then HOST scopes.
@@ -240,11 +302,15 @@ def dom_validation_helper(validation, hosts):
             "domainName": host["hostname"],
             "validationScope": validation
         })
-    result_dom = dom.search_domains(dom_payload).json()
-    if "domains" in result_dom:
+    result_jdom = dom.search_domains(dom_payload)
+    if result_jdom.status_code != 200:
+        raise ValueError("Cannot validate DOM: " + result_jdom.text)
+    result_json = dom.search_domains(dom_payload).json()
+
+    if "domains" in result_json:
         validated_names = {
             domain["domainName"].lower()
-            for domain in result_dom["domains"]
+            for domain in result_json["domains"]
             if domain["domainStatus"] == "VALIDATED"
         }
     else:
@@ -260,7 +326,7 @@ def dom_validation_helper(validation, hosts):
 
     return valid_dom, invalid_dom
 
-def get_config_active_version(versions):
+def get_config_version(versions):
     """Pick the base property version to build on.
 
     Returns the production-active version unless force_stage_base is set or no
@@ -275,17 +341,22 @@ def get_config_active_version(versions):
     #Find out version to work with
     prod_active= None
     stg_active = None
+    latest = None
     version = None
     for version in versions:
         if version["productionStatus"] == "ACTIVE":
             prod_active = version["propertyVersion"]
         if  version["stagingStatus"] == "ACTIVE":
             stg_active = version["propertyVersion"]
+        if latest is None or version["propertyVersion"] > latest:
+            latest = version["propertyVersion"]
 
     if prod_active is not None and not force_stage_base:
         version = prod_active
-    else:
+    elif stg_active is not None:
         version = stg_active
+    else:
+        version = latest
     return version
 
 def get_current_onboarded_hostnames(group_id, contract_id):
@@ -401,8 +472,6 @@ def get_current_onboarded_hostnames_by_group_active(contract_id):
         hostnames, details = get_current_onboarded_hostnames(group["groupId"], contract_id)
 
         for item_new in hostnames:
-            if item_new["hostname"] in ("acceptance.nexuscomplete.com", "uat.pershingnexus.com", "xat.nexusclient.com", "xat.nexuscomplete.com", "xat.pershingnexus.com"):
-                print(item_new)
             for item_old in hostname_list:
                 if item_old["hostname"] == item_new["hostname"]:
                     continue
@@ -484,7 +553,7 @@ def modify_config(config_name, hostnames_details, config_details):
         config_details: PAPI version items for the property (from search).
     """
     # get the config versio to use as based for the new hostnames additions
-    version = get_config_active_version(config_details)     
+    version = get_config_version(config_details)     
     data = {
         "propertyId": config_details[0]["propertyId"],
         "contractId": config_details[0]["contractId"],
@@ -541,8 +610,6 @@ def onboard_hosts(hosts):
         else:
             # The config does not exist
             create_config(config, configurations[config])
-
-            printlog(f"Configuration {config} does not exist.")
         host_counter += 1
 
 def printlog(message):
@@ -623,13 +690,14 @@ def validate_onboarding_status(onboarded_hosts, onboarded_host_details, hosts):
     return hosts_result, already_onboarded
 
 def main(edgerc_value, key_value, section_value, force_stage_base_value, contract_id_value, csv_input, performe_recursive_active_hostanme_check, dry_run):
+   # try:
     # Implement the logic to add hostnames to the Origins child
     """Run the bulk-onboarding workflow.
 
-    Logs to data/logs/onboarding.log, reads data/input/onboarding.csv, filters
-    already-onboarded hosts, runs DOM validation, prints a summary of skipped and
-    invalid hosts, and reports total execution time. (The actual onboarding call
-    is currently commented out.)
+        Logs to data/logs/onboarding.log, reads data/input/onboarding.csv, filters
+        already-onboarded hosts, runs DOM validation, prints a summary of skipped and
+        invalid hosts, and reports total execution time. (The actual onboarding call
+        is currently commented out.)
     """
 
     global edgerc
@@ -661,7 +729,8 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     
     printlog("Building list details of currently onboarded hosts")
     if performe_recursive_active_hostanme_check:
-        onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_active(contract_id_value)
+        onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames("grp_135659", contract_id_value )
+        # onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_active(contract_id_value)
     else:
         onboarded_hosts, onboarded_host_details = get_current_onboarded_hostnames_by_group_all()
     
@@ -699,8 +768,11 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     hours, remainder = divmod(int(endtime - starttime), 3600)
     minutes, seconds = divmod(remainder, 60)
     printlog(f"Execution time: {hours} hours, {minutes} minutes, {seconds} seconds")
+    # except Exception as e:
+    #     printlog(f"An error occurred during bulk onboarding: \n\n\n{str(e)}\n\n")
+    #     traceback.print_exc()
  
-main("/Users/rlopezso/.edgerc", "", "BNY", False, "ctr_F-1TSNB7", "data/input/onboarding.csv", True, True)
+main("/Users/rlopezso/.edgerc", "", "PS", False, "ctr_1-1NC95D", "data/input/onboarding sample.csv", True, False)
 #edgerc, key, section, force_stage_base, contract_id , csv_input, performe_recursive_active_hostanme_check, dry_run
 
 

@@ -56,16 +56,12 @@ class Property:
         """
         try:
             # perfomrs the http request
+            url = "/papi/v1/properties/" + config["propertyId"] +  "/versions/" + str(version) + "/rules?contractId=" + config["contractId"] + "&groupId=" + config["groupId"]
             if isJSON:
-                response = self.con.execute_request("get", "/papi/v1/properties/" + config["propertyId"] +
-                                                "/versions/" + str(version) + "/rules?contractId=" + config["contractId"]
-                                                + "&groupId=" + config["groupId"], True)
+                response = self.con.execute_request("get", url, True)
             else:
                 pheaders = {'Accept': 'text/xml'}
-                response = self.con.execute_request("get", "/papi/v1/properties/" + config["propertyId"] +
-                                                    "/versions/" + str(version) + "/rules?contractId=" + config[
-                                                        "contractId"]
-                                                    + "&groupId=" + config["groupId"], True, pheaders)
+                response = self.con.execute_request("get", url, True, pheaders)
             return response
         except Exception as e:
             return e
@@ -155,9 +151,6 @@ class Property:
                   + "&groupId=" + config['groupId']
 
             response = self.con.execute_request("post", url, True, pheaders, json.dumps(payload))
-            print(response.reason)
-            print(pheaders)
-            print(payload)
 
             return response
         except Exception as e:
@@ -340,12 +333,12 @@ class Property:
                 })
             url = "/papi/v1/properties?contractId=" + config['contractId'] + "&groupId=" + config['groupId']
             response = self.con.execute_request("post", url, True, pheaders, pdata)
-            print(response.status_code)
-            print(response.text)
+
             return response
         except Exception as e:
+            traceback.print_exc()
             return e
-        
+          
     def clone_property(self, config, version, propertyIdSource):
         """Clone an existing property via POST /papi/v1/properties with cloneFrom.
 
@@ -436,5 +429,18 @@ class Property:
             return response
         except Exception as e:
             return e    
+
+    def create_cp_code(self, config,payload):
+
+            try:
+                # Executes the request
+                pheaders = {'Content-Type': 'application/json', 'Accept': 'application/json', 'PAPI-Use-Prefixes': 'true'}
+
+                url = "/papi/v1/cpcodes?contractId=" + config['contractId'] + "&groupId=" + config['groupId']
+                response = self.con.execute_request("post", url, True, pheaders, json.dumps(payload))
+
+                return response
+            except Exception as e:
+                return e
 
 
