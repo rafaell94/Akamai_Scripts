@@ -30,8 +30,10 @@ class Property:
             config_name: Property (configuration) name to search for.
 
         Returns:
-            requests.Response with the matching property versions, or the
-            raised exception.
+            The value returned by ``Connection.execute_request``; this is
+            normally a ``requests.Response`` and can be ``None`` if the
+            connection handled a request exception. If this method catches an
+            exception while preparing the request, it returns that exception.
         """
         try:
             # Executes the request
@@ -52,7 +54,9 @@ class Property:
                 request the XML representation (Accept: text/xml).
 
         Returns:
-            requests.Response with the rule tree, or the raised exception.
+            The value returned by ``Connection.execute_request``; see that
+            method for its request-error behavior. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             # perfomrs the http request
@@ -100,7 +104,9 @@ class Property:
             rules: Rule tree dict to upload when no filepath is given.
 
         Returns:
-            requests.Response for the rules update, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             # Executes the request
@@ -133,7 +139,9 @@ class Property:
             emails: List of notification email addresses.
 
         Returns:
-            requests.Response for the activation, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             pheaders = {'Content-Type': 'application/json', 'PAPI-Use-Prefixes': 'true'}
@@ -174,7 +182,9 @@ class Property:
             ticket: Ticket id for the compliance record.
 
         Returns:
-            requests.Response for the activation, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             pheaders = {'Content-Type': 'application/json', 'PAPI-Use-Prefixes': 'true'}
@@ -210,7 +220,9 @@ class Property:
         """Fetch all groups in the account via GET /papi/v1/groups.
 
         Returns:
-            requests.Response with the group list, or the raised exception.
+            The value returned by ``Connection.execute_request``; exceptions
+            handled there may produce ``None``. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             # Executes the request
@@ -226,7 +238,9 @@ class Property:
                 contract id is used).
 
         Returns:
-            requests.Response with the property list, or the raised exception.
+            The value returned by ``Connection.execute_request``; exceptions
+            handled there may produce ``None``. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             # First we need to fetch the configurations in the group.
@@ -245,7 +259,9 @@ class Property:
             group: Group id.
 
         Returns:
-            requests.Response with the hostnames, or the raised exception.
+            The value returned by ``Connection.execute_request``; exceptions
+            handled there may produce ``None``. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             url = '/papi/v1/properties/' + property + '/versions/' + str(version) + '/hostnames?contractId=' + contract + '&groupId=' + group
@@ -261,7 +277,10 @@ class Property:
                 contract_id: Contract id.
 
             Returns:
-                requests.Response with the hostnames, or the raised exception.
+                The value returned by ``Connection.execute_request``; request
+                exceptions handled there may produce ``None``. Exceptions
+                caught while preparing the request are returned as exception
+                objects.
             """
             try:
                 pheaders = {'Content-Type': 'application/json', 'PAPI-Use-Prefixes': 'true'}
@@ -277,7 +296,9 @@ class Property:
             config: Dict with 'contractId' and 'groupId'.
 
         Returns:
-            requests.Response with the CP codes, or the raised exception.
+            The value returned by ``Connection.execute_request``; exceptions
+            handled there may produce ``None``. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             # perfomrs the http request
@@ -296,8 +317,10 @@ class Property:
                 contract_id: Contract id appended to the query string.
 
             Returns:
-                requests.Response with the search results, or the raised
-                exception.
+                The value returned by ``Connection.execute_request``; request
+                exceptions handled there may produce ``None``. Exceptions
+                caught while preparing the request are returned as exception
+                objects.
             """
             try:
                 # Executes the request
@@ -319,8 +342,9 @@ class Property:
                 'groupId'.
 
         Returns:
-            requests.Response for the creation (status and body are also
-            printed), or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             # Executes the request
@@ -351,7 +375,9 @@ class Property:
             propertyIdSource: Id of the property to clone.
 
         Returns:
-            requests.Response for the clone, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             # Executes the request
@@ -381,7 +407,9 @@ class Property:
             config: Dict with 'contractId' and 'groupId'.
 
         Returns:
-            requests.Response with the edge hostnames, or the raised exception.
+            The value returned by ``Connection.execute_request``; exceptions
+            handled there may produce ``None``. Exceptions caught while
+            preparing the request are returned as exception objects.
         """
         try:
             # First we need to fetch the configurations in the group.
@@ -398,7 +426,10 @@ class Property:
                 payload: Edge hostname creation payload dict.
 
             Returns:
-                requests.Response for the creation, or the raised exception.
+                The value returned by ``Connection.execute_request``; request
+                exceptions handled there may produce ``None``. Exceptions
+                caught while preparing the request are returned as exception
+                objects.
             """
             try:
                 # Executes the request
@@ -420,7 +451,9 @@ class Property:
             payload: Hostname patch payload dict.
 
         Returns:
-            requests.Response for the patch, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             pheaders = {'Content-Type': 'application/json', 'Accept': 'application/json', 'PAPI-Use-Prefixes': 'true'}
@@ -431,7 +464,18 @@ class Property:
             return e    
 
     def create_cp_code(self, config,payload):
+            """Create a CP code via POST /papi/v1/cpcodes.
 
+            Args:
+                config: Dict containing ``contractId`` and ``groupId``.
+                payload: JSON-serializable CP code creation payload.
+
+            Returns:
+                The value returned by ``Connection.execute_request``; request
+                exceptions handled there may produce ``None``. Exceptions
+                caught while preparing the request are returned as exception
+                objects.
+            """
             try:
                 # Executes the request
                 pheaders = {'Content-Type': 'application/json', 'Accept': 'application/json', 'PAPI-Use-Prefixes': 'true'}

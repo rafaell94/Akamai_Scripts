@@ -3,6 +3,8 @@
 Reads data/input/onboarding.csv, filters out hosts already onboarded in the account,
 validates the remainder via DOM (Domain Ownership/Management) checks, and can add
 origins, edge hostnames, and hostnames to PAPI configs and activate them in staging.
+The configured ``main`` workflow is invoked at module import time as well as when
+the file is run directly.
 """
 from os import link
 from unittest import result
@@ -39,16 +41,23 @@ contract_id = None
 
 
 def add_hostnames_to_config(property_details, hostnames_details):
-    """Ensure edge hostnames exist and assign hostname/EHN pairs to a config version.
+    """Reuse or create edge hostnames and assign them to a property version.
 
-    Reuses an existing <hostname>.edgekey.net EHN when found in the account,
-    otherwise creates one (ENHANCED_TLS, prd_Fresca, IPV4) with the row's cert_id,
-    then PATCHes the hostnames onto the property version in "version_created".
+    Fetches edge hostnames in the supplied contract and group, reuses an exact
+    ``<hostname>.edgekey.net`` match when present, or creates one with the
+    ``prd_Fresca``, ``ENHANCED_TLS``, and ``IPV4`` settings and the row's
+    ``cert_id``. It then PATCHes the hostname-to-EHN assignments onto
+    ``version_created``. The input ``property_details`` dict is mutated by
+    adding a ``version`` key for that PATCH request.
 
     Args:
         property_details: Dict with propertyId, contractId, groupId, and
             version_created of the target property version.
         hostnames_details: Host dicts with "hostname" and "cert_id" keys.
+
+    Side Effects:
+        May create edge hostnames and updates hostname assignments on the
+        specified property version.
     """
     printlog("\t\tSearching for existing edge hostnames or creating them")
     #get all EHNS in account
@@ -156,6 +165,30 @@ def build_configurations_data(hosts):
     return configurations
 
 def create_config(config_name, hostnames_details):
+    """Create a property from a source config and onboard its hostnames.
+
+    Creates a ``prd_Fresca`` property in the group from the first host row,
+    searches for the source property named by that row's ``config_source``,
+    and uses its active production version when available and
+    ``force_stage_base`` is false; otherwise it selects the active staging
+    version. It creates a CP code, adjusts the copied rule tree
+    (including replacing its CP code and removing the ``Multi Host Origins``
+    child), adds the requested origin rules, and uploads the rules as version 1.
+    It then reuses or creates edge hostnames, assigns hostnames to the new
+    property, and requests STAGING activation.
+
+    Args:
+        config_name: Name for the property and its CP code.
+        hostnames_details: Non-empty list of onboarding row dicts. Each row
+            supplies ``group_id``, ``config_source``, ``hostname``, ``origin``,
+            and ``cert_id`` values.
+
+    Side Effects:
+        Creates a property and CP code, may create edge hostnames, updates the
+        new property's rules and hostname assignments, and requests STAGING
+        activation. These API operations are not transactional; an error can
+        leave resources created by earlier steps in place.
+    """
     group_id = None
     
     for host in hostnames_details:
@@ -449,19 +482,23 @@ def get_current_onboarded_hostnames_by_group_all():
     return hostname_list, hostname_details
 
 def get_current_onboarded_hostnames_by_group_active(contract_id):
-    """Collect every onboarded hostname by walking all groups and properties.
+    """Collect hostname rows returned by the account endpoint for each group.
 
-    Iterates every group in the account, lists each property in the group, and
-    fetches the hostnames of its active version (production, else staging,
-    else latest). Slower but more complete than the account-level hostname
-    lookup in build_current_onboarded_hostnames.
-    Returns the hostnames for for properties that are active either in stg or prod
+    Iterates the account's groups and calls
+    :func:`get_current_onboarded_hostnames` for each group. It appends returned
+    rows to ``hostname_list``; the current nested-loop check does not actually
+    remove duplicates. When the same hostname key occurs in multiple groups,
+    the dictionary union replaces its earlier detail list with the later one.
+
+    Args:
+        contract_id: Contract ID passed to the account hostname endpoint.
+
     Returns:
         Tuple of (hostname_list, hostname_details):
-            hostname_list: List of detail dicts (group/config/contract IDs,
-                version info, hostname, and edge hostname).
+            hostname_list: List of hostname detail dicts returned by the
+                account endpoint; duplicate hostnames may be present.
             hostname_details: Dict mapping each hostname (cnameFrom) to the
-                list of its detail dicts.
+                detail list returned for its last matching group.
     """
     hostname_list = []
     hostname_details = {}
@@ -541,16 +578,22 @@ def get_json_origin(host, origin):
 }
 
 def modify_config(config_name, hostnames_details, config_details):
-    """Add hostnames to an existing property config and activate it in staging.
+    """Add hostname routes and assignments to an existing property, then activate it.
 
-    Picks a base version, injects origin rules into its rule tree, creates a new
-    property version with the updated rules, assigns EHNs/hostnames to it, and
-    activates the new version on the STAGING network.
+    Selects a base version using :func:`get_config_version`, fetches its rule
+    tree, appends origin rules for the requested hostnames, creates and updates
+    a new property version, assigns each hostname to an existing or newly
+    created edge hostname, and requests activation on the STAGING network.
 
     Args:
         config_name: Property configuration name (used for logging context).
         hostnames_details: Host dicts to add to the config.
         config_details: PAPI version items for the property (from search).
+
+    Side Effects:
+        Creates a property version, may create edge hostnames, changes the
+        version's rule tree and hostname assignments, and requests STAGING
+        activation.
     """
     # get the config versio to use as based for the new hostnames additions
     version = get_config_version(config_details)     
@@ -690,14 +733,37 @@ def validate_onboarding_status(onboarded_hosts, onboarded_host_details, hosts):
     return hosts_result, already_onboarded
 
 def main(edgerc_value, key_value, section_value, force_stage_base_value, contract_id_value, csv_input, performe_recursive_active_hostanme_check, dry_run):
-   # try:
-    # Implement the logic to add hostnames to the Origins child
     """Run the bulk-onboarding workflow.
 
-        Logs to data/logs/onboarding.log, reads data/input/onboarding.csv, filters
-        already-onboarded hosts, runs DOM validation, prints a summary of skipped and
-        invalid hosts, and reports total execution time. (The actual onboarding call
-        is currently commented out.)
+    Configures the global API client and account settings, reads and validates
+    the onboarding CSV, checks for already-onboarded hostnames, and validates
+    remaining hostnames through DOM scopes. If ``dry_run`` is false, it then
+    creates or updates properties and requests STAGING activations. It logs to
+    ``data/logs/onboarding.log`` and prints a summary and elapsed time.
+
+    ``performe_recursive_active_hostanme_check`` controls the inventory lookup:
+    true uses the hostname endpoint for the hard-coded group ``grp_135659``;
+    false walks all groups and their properties using
+    :func:`get_current_onboarded_hostnames_by_group_all`. Despite the parameter
+    name, the true branch does not call the recursive active-property helper.
+
+    Args:
+        edgerc_value: Path to the EdgeGrid credentials file.
+        key_value: Account switch key (if applicable to the selected section).
+        section_value: Credentials section name in the EdgeGrid file.
+        force_stage_base_value: When true, prefer staging as the source base
+            version instead of production where the workflow supports it.
+        contract_id_value: Contract ID used for PAPI operations.
+        csv_input: Path to the onboarding CSV.
+        performe_recursive_active_hostanme_check: Selects the hostname inventory
+            lookup described above.
+        dry_run: If true, perform reads and validation but skip property
+            creation, updates, hostname assignment, and activation.
+
+    Side Effects:
+        Sets module globals used by helper functions, configures file logging,
+        and performs Akamai API calls. When ``dry_run`` is false, calls that
+        create or update resources and request activations.
     """
 
     global edgerc

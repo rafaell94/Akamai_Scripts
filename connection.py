@@ -1,7 +1,7 @@
 """EdgeGrid-signed HTTP connection layer for the Akamai {OPEN} API.
 
 Wraps a requests session authenticated with Akamai EdgeGridAuth and provides
-retry-aware request execution with optional account switch key support.
+status-code-based retries with optional account switch key support.
 """
 import requests
 from urllib.parse import urljoin
@@ -21,7 +21,7 @@ class Connection:
 
         Args:
             edgerc: Path to the .edgerc file with Akamai API credentials.
-            key: Account switch key; used only when section is "default".
+            key: Account switch key. It is disabled when ``section`` is "PS".
             section: Section of the .edgerc file to read credentials from.
         """
         self.create_openapi_request(edgerc, section)  
@@ -34,10 +34,12 @@ class Connection:
 
     # create a conection object using edgegrid module
     def create_openapi_request(self, edgercFile, section="default"):
-        """Create an http request session and sign it with Akamai EdgeGridAuth.
+        """Create an HTTP session and sign it with Akamai EdgeGridAuth.
 
-        Stores the base URL and signed requests.Session in self.openapiObj.
-        For non-default sections, also reads the account_key as switch key.
+        Stores the section's host URL and signed ``requests.Session`` in
+        ``self.openapiObj``. If no switch key is currently set, it attempts to
+        read ``account_key`` from the selected section. The constructor may
+        subsequently override that value with its ``key`` argument.
 
         Args:
             edgercFile: .edgerc file on disk containing Akamai API credentials.
@@ -68,11 +70,12 @@ class Connection:
 
     # This function does the actual requests.
     def execute_request(self, method, url, qs, pheaders=None, pdata=None):
-        """Execute a signed HTTP request against the API, retrying on failure.
+        """Execute a signed HTTP request and retry unsuccessful HTTP statuses.
 
-        Appends the account switch key to the URL when one is set, then issues
-        the request (get/post/put/patch) up to 4 times until a 200/201/202 is
-        returned. POST requests are attempted only once.
+        Appends the account switch key when set. GET, PUT, and PATCH requests
+        are retried up to four times when the response status is not 200, 201,
+        or 202; POST is attempted once. Request exceptions are not retried:
+        they are printed and this method returns ``None``.
 
         Args:
             method: HTTP verb to use: "get", "post", "put" or "patch".
@@ -83,8 +86,8 @@ class Connection:
             pdata: Optional request body for post/put/patch.
 
         Returns:
-            requests.Response from the last attempt, or None if an exception
-            occurred (the traceback is printed).
+            The last ``requests.Response``, including a non-success response
+            after retries, or ``None`` if a request exception occurred.
         """
         try:
             #Defines the final URL if this needs the account switch key added

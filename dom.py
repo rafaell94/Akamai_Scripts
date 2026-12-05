@@ -28,7 +28,9 @@ class DOM:
             includeALL: Value of the includeAll query parameter.
 
         Returns:
-            requests.Response with the search results, or the raised exception.
+            The value returned by ``Connection.execute_request``; request
+            exceptions handled there may produce ``None``. Exceptions caught
+            while preparing the request are returned as exception objects.
         """
         try:
             # Executes the request

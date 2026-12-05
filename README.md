@@ -4,21 +4,28 @@ A collection of Python scripts for automating Akamai {OPEN} API tasks: bulk prop
 
 All scripts authenticate through the Akamai EdgeGrid library using a local `.edgerc` credentials file (by default `/Users/rlopezso/.edgerc`), optionally with an account switch key and a named `.edgerc` section.
 
-## Prerequisites
+## Bulk onboarding setup
 
 - Python 3.9+
-- An `.edgerc` file with valid Akamai API credentials
-- Dependencies:
+- An `.edgerc` file with valid Akamai EdgeGrid credentials and permissions for
+  the PAPI and Domain Validation APIs
+- Dependencies for `bulk_onboard.py` and its local API-client imports:
 
 ```bash
-pip install requests edgegrid-python lxml tqdm tldextract urllib3 openpyxl
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+`requirements.txt` covers the bulk onboarding script only. Other scripts in
+this repository may require additional packages.
 
 ## Repository layout
 
 ```
 akam-v2/
 ├── *.py                  # API client modules + workflow/audit scripts (see below)
+├── requirements.txt      # Runtime dependencies for bulk_onboard.py
 ├── data/
 │   ├── input/            # CSV/TXT input files consumed by the scripts
 │   ├── logs/             # Per-run timestamped log folders + downloaded configs
@@ -56,12 +63,13 @@ These modules wrap Akamai {OPEN} API endpoints and are imported by the workflow 
 
 ### Onboarding
 
-- [bulk_onboard.py](./bulk_onboard.py) — Bulk hostname onboarding driven by `data/input/onboarding.csv` (columns: `group_id, cert_id, config_name, config_source, hostname, origin, sec_conf_name, sec_pol_name`). Flow:
-  1. Reads the CSV and builds the list of hostnames already onboarded in the group/contract.
-  2. Skips already-onboarded hosts.
-  3. Validates remaining hosts against the Domain Validation API ([dom.py](./dom.py)).
-  4. (Onboarding step) Adds hostnames + origins to the target property's rule tree and hostname list, creating a new version.
-  Logs to `data/logs/onboarding.log` and prints a summary of already-onboarded / invalid hosts. Edit the `edgerc`, `section`, and `contract_id` constants at the top before running. Run with `python bulk_onboard.py`.
+- [bulk_onboard.py](./bulk_onboard.py) — Bulk hostname onboarding from a CSV with columns `group_id, cert_id, config_name, config_source, hostname, origin, sec_conf_name, sec_pol_name`. The CSV reader requires all eight headers; `group_id`, `cert_id`, `hostname`, and `origin` must be populated on every row. `config_source` is needed when the named target property does not already exist. The workflow:
+  1. Reads the CSV and checks the account for existing hostnames. The inventory mode is selected by the `performe_recursive_active_hostanme_check` argument in the final `main(...)` call: `True` uses the hostname endpoint for hard-coded group `grp_135659`; `False` scans properties across all groups and reads each property's production, staging, or latest version.
+  2. Skips rows whose hostname is already present.
+  3. Checks remaining hostnames through DOM validation scopes in order: `DOMAIN`, `WILDCARD`, then `HOST`.
+  4. Unless `dry_run=True`, modifies an existing property or creates a new `prd_Fresca` property from the first row's `config_source`, creates a CP code, adds origin rules and hostname assignments, and requests STAGING activation.
+
+  **Important:** The module calls `main(...)` unconditionally at the bottom, so importing it also starts the workflow. Review the final call's `.edgerc` path, section, contract ID, CSV path, inventory flag, and `dry_run` value before running. Use `dry_run=True` to perform reads and validation without creating or changing properties. With `dry_run=False`, the script makes real Akamai API changes. Logs go to `data/logs/onboarding.log`; run it with `.venv/bin/python bulk_onboard.py` after setup.
 - [bulk_onboard copy.py](<./bulk_onboard copy.py>) — Earlier working copy of `bulk_onboard.py` kept for reference.
 - [onboard.py](./onboard.py) — Minimal single-property onboarding example: creates a property with a hardcoded configuration and a CCM certificate request (ENHANCED_TLS, RSA 2048). Template/scratch script — edit the hardcoded values before use.
 
@@ -108,13 +116,18 @@ Each of these fetches the production rule trees for the configurations in `data/
 ## Tests
 
 ```bash
-python -m unittest tests.test_bulk_onboard_rate_limit
+.venv/bin/python -m unittest tests.test_bulk_onboard_rate_limit
 ```
 
-Covers the rate-limit/retry handling used by [bulk_onboard.py](./bulk_onboard.py) through [connection.py](./connection.py).
+The current test module is not in sync with the onboarding implementation: it
+references `OnboardingRequestError` and `build_current_onboarded_hostnames`,
+which are not defined in [bulk_onboard.py](./bulk_onboard.py), and its retry
+expectation differs from [connection.py](./connection.py). The command currently
+fails; update the tests or implementation before treating this suite as a
+passing verification.
 
 ## Notes & caveats
 
-- Most runnable scripts configure themselves through **hardcoded constants** (edgerc path, switch key, contract/group IDs, emails, comments) near the top or in the `if __name__ == "__main__":` block — review and edit these before every run.
+- Most runnable scripts configure themselves through **hardcoded values** (edgerc path, switch key, contract/group IDs, emails, comments) near the top or in the main block — review and edit these before every run.
 - Activation emails and peer-reviewer/customer fields default to internal Akamai addresses; update them per change ticket.
 - Scripts that create or activate property versions make **real changes** to production accounts. Audit scripts are read-only.

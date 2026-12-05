@@ -1,0 +1,6 @@
+# Runtime dependencies imported by bulk_onboard.py and its local API clients.
+edgegrid-python
+requests
+urllib3
+click
+Flask
