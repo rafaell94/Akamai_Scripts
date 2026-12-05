@@ -69,7 +69,7 @@ def add_hostnames_to_config(property_details, hostnames_details):
     for host in hostnames_details:
         match = next((ehn for ehn in ehns if ehn.get("edgeHostnameDomain") == f'{host["hostname"]}.edgekey.net'), None)
         if match:
-            printlog(f"\t\t\t{counter}) Reusing (!!!validate slot assignement!!!): {host['hostname']} -> {host['hostname']}.edgekey.net")
+            printlog(f"\t\t\t{counter}) Reusing (!!!validate slot assignment!!!): {host['hostname']} -> {host['hostname']}.edgekey.net")
             ehn_id = match["edgeHostnameId"]
         else:
             #lets create the ehn
