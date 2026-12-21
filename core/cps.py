@@ -2,7 +2,7 @@
 import json
 import traceback
 
-from connection import Connection
+from core.connection import Connection
 
 
 class Cps:

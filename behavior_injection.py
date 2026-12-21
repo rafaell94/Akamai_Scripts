@@ -4,8 +4,8 @@ Drives the Configuration pipeline to add a datastream behavior to properties
 and activate them on STAGING or PRODUCTION, writing a CSV report.
 """
 
-from property import Property
-from configurations import Configuration
+from core.property import Property
+from core.configurations import Configuration
 import time
 
 data = None
@@ -17,10 +17,9 @@ def main(args):
             args: Unused.
         """
         start_time = time.time()
-        #activate_stg("1-1CLC")
-        #activate_only_stg("1-1CLC", "logs/1613496459.141837/configurations_data.pkl")
-        #activate_prod("logs/1613666333.080718/configurations_data.pkl", "jgiovann@akamai.com", "Osezua.Avbuluimen@ny.email.gs.com", "1-1CLC")
-        activate_prod("data/logs/1613676268.237914/configurations_data.pkl", "jgiovann@akamai.com", "Osezua.Avbuluimen@ny.email.gs.com", "1-1CLC")
+        #activate_stg("account_id")
+        #activate_only_stg("account_id", "logs/1613496459.141837/configurations_data.pkl")
+        activate_prod("data/logs/1613676268.237914/configurations_data.pkl", "peer@email.com", "customer@email.com", "account_id")
         end_time = time.time()
         elapsed_time = end_time - start_time
         minutes, seconds = divmod(elapsed_time, 60)

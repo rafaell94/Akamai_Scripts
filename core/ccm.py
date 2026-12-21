@@ -5,7 +5,7 @@ Provides CRUD operations for certificates and listing of hostname bindings.
 import json
 import traceback
 
-from connection import Connection
+from core.connection import Connection
 
 
 class CCM:

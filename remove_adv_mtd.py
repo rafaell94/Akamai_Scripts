@@ -4,8 +4,8 @@ Runs the Configuration pipeline in "advanced" mode to create, update and
 activate new property versions on STAGING, dumping the results to del.json.
 """
 
-from property import Property
-from configurations import Configuration
+from core.property import Property
+from core.configurations import Configuration
 import time
 import json
 
@@ -18,14 +18,14 @@ def main(args):
         args: Unused.
     """
     start_time = time.time()
-    prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
+    prop = Property("~/.edgerc", "")
     activations = ["STAGING"]
     data = Configuration("data/input/config_list.txt", prop, activations, False, "advanced",4, False, False, False, "Log ciphers")
     data.get_rules()
     data.read_modify_config()
     data.create_new_configuration_versions()
     data.update_new_configuration_versions()
-    data.activate_configuration_versions("Adding datastream behavior", True, "jgiovann@akamai.com", "na@na.com", list(['rlopezso@akamai.com']))
+    data.activate_configuration_versions("Adding datastream behavior", True, "peer@akamai.com", "na@na.com", list(['email@akamai.com']))
     with open("del.json", 'w') as json_file:
                     json.dump(
                             data.configurations, 
@@ -129,6 +129,6 @@ def review(args):
     Args:
         args: Unused.
     """
-    prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
+    prop = Property("~/.edgerc", "")
     activations = ["STAGING"]
     data = Configuration("data/input/config_list.txt", prop, activations, False, "advanced",4, True, False, False, "Log ciphers")

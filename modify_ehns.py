@@ -17,9 +17,9 @@ from tqdm import tqdm
 from time import sleep
 import random
 import tldextract
-from cps import Cps
-from ehn import EHN
-from contract import Contracts
+from core.cps import Cps
+from core.ehn import EHN
+from core.contract import Contracts
 import unicodedata
 from pathlib import Path
 
@@ -455,7 +455,7 @@ def print_set(this_set):
 # Example CLI usage
 # --------------
 if __name__ == "__main__":
-    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="1-6JHGX:1-8BYUX", email="rlopezso@akamai.com", comments="Change Product", max_threads=4, retries=2, update_field="productId")
+    sp = EHN_updater(csv_path="data/input/ehns.csv", ehn_path="/Users/rlopezso/.edgerc", ehn_key="switchkey", email="email@example.com", comments="Change Product", max_threads=4, retries=2, update_field="productId")
     #print(sp.contracts_list)
     #print(sp.certificates)
     sp.update_ehn()

@@ -5,9 +5,9 @@ and writes the findings to SR_SS_OHD_audit.csv.
 """
 import json
 import traceback
-from adv_mdt_parsing import AdvMdtParsing
-from property import Property
-from configurations import Configuration
+from core.adv_mdt_parsing import AdvMdtParsing
+from core.property import Property
+from core.configurations import Configuration
 from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 
@@ -211,8 +211,7 @@ def main(args):
         args: Unused.
     """
     global data
-    #prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
-    prop = Property("/Users/rlopezso/.edgerc", "1-6JHGX:1-8BYUX")
+    prop = Property("~/.edgerc", "section")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True, None, 3)

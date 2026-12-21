@@ -9,7 +9,7 @@ import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Any
 
-from connection import Connection
+from core.connection import Connection
 
 
 @dataclass(frozen=True)

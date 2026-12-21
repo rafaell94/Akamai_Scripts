@@ -160,7 +160,7 @@ EXAMPLES:
     p.add_argument("--section", default="default",
                    help="Section in .edgerc (default: default)")
     p.add_argument("--contract-id", default="",
-                   help="Akamai contract ID")
+                   help="Akamai contract ID, should not contain the ctr_ portion of it")
     p.add_argument("--group-id", type=int, default=None,
                    help="Akamai group ID")
     p.add_argument("--dry-run", action="store_true",

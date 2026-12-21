@@ -13,7 +13,7 @@ from typing import Dict, List, Any, Optional
 # Import parent EDNS module
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from edns import EDNS
+from core.edns import EDNS
 
 
 class EdgeDNSClient:
@@ -38,8 +38,9 @@ class EdgeDNSClient:
     def create_zone(self, zone: str, contract_id: str = "", 
                     group_id: Optional[int] = None) -> bool:
         """Create a new zone."""
+
         response = self.edns.create_zone(zone, contract_id, group_id)
-        
+
         if not hasattr(response, 'status_code'):
             return False
         

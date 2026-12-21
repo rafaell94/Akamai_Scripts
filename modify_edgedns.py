@@ -11,7 +11,7 @@ import traceback
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
-from edns import EDNS
+from core.edns import EDNS
 from pathlib import Path
 class EDGEDNS_updater:
     """Removes given master IPs from a list of EdgeDNS zones concurrently."""
@@ -259,7 +259,7 @@ def print_set(this_set):
 # Example CLI usage
 # --------------
 if __name__ == "__main__":
-    sp = EDGEDNS_updater(zones_path="data/input/edge_zones.txt", edgerc_path="/Users/rlopezso/.edgerc", switchkeu="F-AC-2178251:1-2RBL", ips=["185.42.190.165", "185.42.190.166"], comments="CHG0268505:  Remove DC04extdnsgm and DC05extdnsgm from all Akamai secondary zones (DC04/DC05 exit work) ", max_threads=3, retries=2)
+    sp = EDGEDNS_updater(zones_path="data/input/edge_zones.txt", edgerc_path="/Users/rlopezso/.edgerc", switchkeu="", ips=["ips"], comments=" ", max_threads=3, retries=2)
     open('data/output/updated_edns.txt', 'w').close()
     open('data/output/no_update_edns_required.txt', 'w').close()
     sp.update_zones()

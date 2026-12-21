@@ -6,7 +6,7 @@ Reads, patches, updates and deletes edge hostname records under
 import json
 import traceback
 
-from connection import Connection
+from core.connection import Connection
 
 
 class EHN:

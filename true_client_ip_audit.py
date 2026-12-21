@@ -5,9 +5,9 @@ and writes the findings to TCIP_audit.csv.
 """
 import json
 import traceback
-from adv_mdt_parsing import AdvMdtParsing
-from property import Property
-from configurations import Configuration
+from core.adv_mdt_parsing import AdvMdtParsing
+from core.property import Property
+from core.configurations import Configuration
 from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 
@@ -151,8 +151,7 @@ def main(args):
         args: Unused.
     """
     global data
-    prop = Property("/Users/rlopezso/.edgerc", "1-KKP3MG")
-    #prop = Property("/Users/rlopezso/.edgerc", "1-6JHGX")
+    prop = Property("~/.edgerc", "section")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True)

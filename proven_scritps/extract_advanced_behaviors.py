@@ -4,8 +4,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lxml import etree
 import hashlib
-from property import Property
-from configurations import Configuration
+from core.property import Property
+from core.configurations import Configuration
 import time
 import json
 import re

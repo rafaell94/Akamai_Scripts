@@ -3,7 +3,7 @@
 Builds a Property client for the TCEAST .edgerc section, creates a test
 property, and prints the script execution time.
 """
-from property import Property
+from core.property import Property
 import time
 import urllib3
 urllib3.disable_warnings()
@@ -12,13 +12,13 @@ starttime = time.time()
 
 def deploy():
     """Create the hard-coded test property via the PAPI property wrapper."""
-    property = Property("/Users/rlopezso/.edgerc", "", "TCEAST")
+    property = Property("~/.edgerc", "", "section")
     
     configuration = {
         "propertyName": "Onboarding-Test-00001",
         "productId": "prd_Fresca",
-        "contractId": "ctr_1-5C13O2",
-        "groupId": "grp_315874",
+        "contractId": "ctr_1236-55",
+        "groupId": "grp_123456",
     }
 
     certificate = {

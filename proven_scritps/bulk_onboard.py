@@ -22,8 +22,8 @@ warnings.filterwarnings(
     module=r"urllib3",
 )
 
-from property import Property
-from dom import DOM
+from core.property import Property
+from core.dom import DOM
 import csv
 import time
 import urllib3
@@ -695,7 +695,6 @@ def read_onboarding_csv(file_path):
         "group_id",
         "cert_id", "config_name",
         "config_source", "hostname", "origin",
-        "sec_conf_name", "sec_pol_name",
     )
     required = (
         "group_id", "cert_id", "hostname",
@@ -854,7 +853,8 @@ def main(edgerc_value, key_value, section_value, force_stage_base_value, contrac
     #     printlog(f"An error occurred during bulk onboarding: \n\n\n{str(e)}\n\n")
     #     traceback.print_exc()
  
-main("/Users/rlopezso/.edgerc", "", "BNY", False, "ctr_F-1TSNB7", "data/input/onboarding 12-4-2026.csv", True, False, "Bulk onboard via script")
+#main("/Users/rlopezso/.edgerc", "", "BNY", False, "ctr_F-1TSNB7", "data/input/onboarding 12-4-2026.csv", True, True, "Bulk onboard via script")
+main("/Users/rlopezso/.edgerc", "", "BNY", False, "ctr_F-1TSNB7", "onboarding 12-4-2026.csv", True, True, "Bulk onboard via script")
 #edgerc, key, section, force_stage_base, contract_id , csv_input, performe_recursive_active_hostanme_check, dry_run , version notes
 
 

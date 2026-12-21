@@ -5,9 +5,9 @@ the SR/SS/OHD audit and report steps are present but disabled.
 """
 import json
 import traceback
-from adv_mdt_parsing import AdvMdtParsing
-from property import Property
-from configurations import Configuration
+from core.adv_mdt_parsing import AdvMdtParsing
+from core.property import Property
+from core.configurations import Configuration
 from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 
@@ -214,8 +214,7 @@ def main(args):
         args: Unused.
     """
     global data
-    #prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY")
-    prop = Property("/Users/rlopezso/.edgerc", "1-HTO8D:1-5G3LB")
+    prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY:1-2RBL")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True, None, 3)

@@ -3,7 +3,7 @@ import json
 from logging import config
 import traceback
 
-from connection import Connection
+from core.connection import Connection
 
 
 class DOM:

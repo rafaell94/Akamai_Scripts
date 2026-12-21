@@ -11,3 +11,8 @@ logs/*
 #Extensions
 *.iml
 *.xml
+
+data/output/*
+data/logs/*
+
+__pycache__/*
