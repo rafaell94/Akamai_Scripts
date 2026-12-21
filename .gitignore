@@ -3,10 +3,7 @@
 
 #Folders
 /venv/
-data/logs/*
 .idea/*
-data/output/*
-logs/*
 
 #Extensions
 *.iml
