@@ -219,7 +219,7 @@ def main(args):
         args: Unused.
     """
     global data
-    prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY:1-2RBL")
+    prop = Property("~/.edgerc", "")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True, None, 5)
