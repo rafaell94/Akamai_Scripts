@@ -92,7 +92,7 @@ Each of these fetches the production rule trees for the configurations in `data/
 
 - [ss_sr_ohd_audit.py](./ss_sr_ohd_audit.py) — Audits for **Site Shield (ss)**, **SureRoute (sr)**, and **Origin Health Detection (ohd)**, both as native behaviors and inside advanced-metadata XML.
 - [true_client_ip_audit.py](./true_client_ip_audit.py) — Audits `origin` behaviors for `enableTrueClientIp` / `trueClientIpHeader` settings.
-- [download_xml_and_json.py](./download_xml_and_json.py) — Downloads each configuration's rule tree as both JSON and XML (saved under `data/logs/<timestamp>/`) and parses advanced metadata for auditing.
+- [download_xml_and_json.py](./proven_scritps/download_xml_and_json.py) — Downloads each configuration's rule tree as both JSON and XML (saved under `data/logs/<timestamp>/`). Review the hardcoded `.edgerc` path and account switch key, then run `python proven_scritps/download_xml_and_json.py` from the repository root. The audit and report steps are currently disabled.
 
 ### Project-specific
 

@@ -12,8 +12,7 @@ logs/*
 *.iml
 *.xml
 
-data/output/
-data/logs/
+**/output/*
+**/logs/*
 
-__pycache__/*
-__pycache__/
+**/__pycache__/*

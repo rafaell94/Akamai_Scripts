@@ -4,7 +4,12 @@ Fetches each account configuration's rules via the Configuration pipeline;
 the SR/SS/OHD audit and report steps are present but disabled.
 """
 import json
+import os
+import sys
 import traceback
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from core.adv_mdt_parsing import AdvMdtParsing
 from core.property import Property
 from core.configurations import Configuration
