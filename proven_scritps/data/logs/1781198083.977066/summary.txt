@@ -1,5 +1,0 @@
-The total number of configurations: 237
-The total number of active configurations: 237
-The total number of configurations with behaviors: 103
-Total number of behaviors: 782
-Total number of unique behaviors: 63

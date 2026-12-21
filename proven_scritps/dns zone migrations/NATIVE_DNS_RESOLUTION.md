@@ -21,8 +21,8 @@ if response.rrset is not None:
 
 When response.rrset contains:
 ```
-alliedassetmanagement.ca. 441 IN NS ns43.domaincontrol.com.
-alliedassetmanagement.ca. 441 IN NS ns44.domaincontrol.com.
+alliedement.ca. 441 IN NS ns43.domaincontrol.com.
+alliedement.ca. 441 IN NS ns44.domaincontrol.com.
 ```
 
 The outer loop iteration gives `ns43.domaincontrol.com.` (a string), then the inner loop tries to iterate over that string character-by-character!

@@ -96,8 +96,8 @@ HOW TO DEBUG SKIPPED RECORDS
 EXAMPLE LOG ANALYSIS
 
 Input:
-  2026-08-11 15:15:16,171 [INFO] Zone 'alliedassetmanagement.ca': 15 records parsed
-  2026-08-11 15:15:16,185 [INFO]   Loaded zone 'alliedassetmanagement.ca': 8 unique record(s)
+  2026-08-11 15:15:16,171 [INFO] Zone 'alliedement.ca': 15 records parsed
+  2026-08-11 15:15:16,185 [INFO]   Loaded zone 'alliedement.ca': 8 unique record(s)
 
 Analysis:
   • Original records from file: 15

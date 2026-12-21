@@ -217,7 +217,7 @@ def main(args):
     prop = Property("/Users/rlopezso/.edgerc", "Y2-1UY:1-2RBL")
     activations = []
     #Bulk fetchign configs
-    data = Configuration("",prop,activations, True, None, 3)
+    data = Configuration("",prop,activations, True, None, 5)
     #List fetching configs
     #data = Configuration("/Users/rlopezso/PycharmProjects/akam/venv/include/list", prop, activations)
     #data.get_rules(True)

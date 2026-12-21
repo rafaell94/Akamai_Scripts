@@ -5,11 +5,11 @@
 When querying for CNAME records without understanding the recursion behavior:
 
 1. **Nameserver Lookups** — Need recursion to resolve NS records from public DNS
-   - Example: `dig @8.8.8.8 centerstreetws.com NS`
+   - Example: `dig @8.8.8.8 cenreetws.com NS`
    - Public DNS needs to look up and return the authoritative nameservers
 
 2. **Record Comparisons** — Should NOT use recursion (norecurse mode)
-   - Example: `dig @a1-20.akam.net www.centerstreetws.com CNAME +norecurse`
+   - Example: `dig @a1-20.akam.net www.cenreetws.com CNAME +norecurse`
    - Want to test what the authoritative NS returns directly
    - Without `+norecurse`, the NS might follow CNAME chains and return intermediate results
 
