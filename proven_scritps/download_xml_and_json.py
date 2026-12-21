@@ -226,7 +226,7 @@ def main(args):
     #List fetching configs
     #data = Configuration("/Users/rlopezso/PycharmProjects/akam/venv/include/list", prop, activations)
     #data.get_rules(True)
-    data.get_rules(False)
+    data.get_rules(True)
     #audit_config()
     print(len(data.configurations))
     #print(data.configurations)
