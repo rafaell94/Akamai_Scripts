@@ -1,7 +1,6 @@
 """Report potentially applicable origins for property hostnames.
 
-Fetches hostnames and JSON rules via the Configuration pipeline; the
-SR/SS/OHD audit and report steps are present but disabled.
+Fetches hostnames and JSON rules via the Configuration pipeline.
 """
 import argparse
 import configparser
@@ -11,7 +10,6 @@ import os
 import re
 import shutil
 import sys
-import traceback
 import warnings
 from datetime import datetime
 
@@ -22,11 +20,8 @@ warnings.filterwarnings(
 )
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
-from core.adv_mdt_parsing import AdvMdtParsing
 from core.property import Property
 from core.configurations import Configuration
-from concurrent.futures import ThreadPoolExecutor
-from tqdm import tqdm
 
 data = None
 
