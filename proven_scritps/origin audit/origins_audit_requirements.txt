@@ -1,0 +1,6 @@
+# Dependencies for origins_audit.py and its local core imports.
+click
+edgegrid-python
+lxml
+requests
+tqdm
