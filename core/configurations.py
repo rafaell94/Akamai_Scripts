@@ -131,7 +131,6 @@ class Configuration:
                 self.logfile.write(str(datetime.now()) + ":  Fetching groups in account. Attempt #" + str(counter + 1) + " of " + str(self.retries) + " \n")
                 counter += 1
                 response = self.prop.get_groups()
-
                 if not isinstance(response, Exception):
                     json_result = response.json()
                     if response.status_code == 200:
@@ -171,7 +170,6 @@ class Configuration:
                 #   counter = 4
                 # else:
                 response = self.prop.get_properties_in_group(group)
-
                 if not isinstance(response, Exception) and response is not None:
                     json_result = response.json()
                     if response.status_code == 200:
@@ -236,6 +234,78 @@ class Configuration:
         except Exception as e:
             ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
             self.logfile.write(str(datetime.now()) + ":  Unrecognized Error occured, check details below. ----- " + ex + "\n")
+
+    def get_hostnames_in_config_versions(self):
+        """Fetch version metadata for every configuration concurrently.
+
+        Maps ``get_properties_helper`` over ``self.configurations`` using a
+        ThreadPoolExecutor with a tqdm progress bar.
+        """
+        try:
+            if self.configurations is not None:
+                # start multithreading execution
+                with ThreadPoolExecutor(max_workers=self.max_threads) as executor:
+                    # tqdm helps printing the progress bar
+                    # the function get_property is iterated by the groups list
+                    list(tqdm(executor.map(self.get_hostnames_in_config_versions_helper, self.configurations, timeout=600),
+                              total=len(self.configurations),
+                              desc="Fetching hostnames per configuration for " + str(len(self.configurations)) + " configurations",
+                              unit_scale=True))
+            else:
+                self.logfile.write(str(datetime.now()) + ": There are no configurations to fetch the info for\n")
+        except Exception as e:
+            ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
+            self.logfile.write(str(datetime.now()) + ":  Error occurred while fetching the configurations info, please check below for more details. ----- " + ex + "\n")
+
+    def get_hostnames_in_config_versions_helper(self, config):
+        """Fetch hostnames for each configuration in the list.
+
+        Iterates over ``self.configurations`` and populates the hostnames
+        for each configuration based on its version metadata.
+        """
+        try:
+            hosts_result = []
+            if config["prod_Version"] is not None:
+                version = config["prod_Version"]
+            elif config["stg_Version"] is not None:
+                version = config["stg_Version"]
+            else:
+                version = config["latest_Version"]
+            counter = 0
+            while counter < self.retries:
+                self.logfile.write(str(datetime.now()) + ":  Fetching hostnames in property " + config["propertyName"] + ". Attempt #" + str(counter + 1) + " of " + str(self.retries) + " \n")
+                counter += 1
+                response = None    
+                response = self.prop.get_hostnames_per_version(config['propertyId'], version, config['contractId'], config['groupId'])
+                if not isinstance(response, Exception) and response is not None:
+                    json_result = response.json()
+                    if response.status_code == 200:
+                        counter = self.retries
+                        if "hostnames" in json_result and "items" in json_result["hostnames"]:
+                            hostnames = json_result["hostnames"]["items"]
+                            if hostnames is not None:
+                                for host in hostnames:
+                                    if self.debug:
+                                        if self.max > 0:
+                                            hosts_result.append(host["cnameFrom"])
+                                            self.max = self.max - 1;
+                                    else:
+                                        hosts_result.append(host["cnameFrom"])
+                            else:
+                                self.logfile.write(str(datetime.now()) + ": No hostnames found in property " + config["propertyName"] + " version " + version + "\n")
+                        else:
+                            self.logfile.write(str(datetime.now()) + ": No hostnames found in property -1" + config["propertyName"] + " version " + version + "\n")
+                    else:
+                        self.logfile.write(
+                            str(datetime.now()) + ": Error occurred fetching the hostnames in property " + config["propertyName"] + "\n")
+                elif response is None:
+                    self.logfile.write(str(datetime.now()) + ":  Debug mode activated \n")
+                else:
+                    ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
+            conf['hostnames'] = hosts_result  # Replace with actual hostnames
+        except Exception as e:
+            ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
+            self.logfile.write(str(datetime.now()) + ":  Fetching hostnames failed for " + config['propertyName'] + ". ----- " + ex + "\n")
 
     def prepare_conf(self, conf_name, account_id=None, contract_id=None, group_id=None, property_id=None, latest_ver=0,
                      prod_ver=0, stg_ver=0):
