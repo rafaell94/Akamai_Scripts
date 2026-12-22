@@ -1,10 +1,12 @@
-"""Script that bulk-downloads property rule trees (XML and JSON) to disk.
+"""Report potentially applicable origins for property hostnames.
 
-Fetches each account configuration's rules via the Configuration pipeline;
-the SR/SS/OHD audit and report steps are present but disabled.
+Fetches hostnames and JSON rules via the Configuration pipeline; the
+SR/SS/OHD audit and report steps are present but disabled.
 """
+import csv
 import json
 import os
+import re
 import sys
 import traceback
 import warnings
@@ -23,6 +25,128 @@ from concurrent.futures import ThreadPoolExecutor
 from tqdm import tqdm
 
 data = None
+
+def hostname_criterion_matches(criterion, hostname):
+    """Return True, False, or None when a criterion cannot be resolved."""
+    if criterion.get("name") != "hostname":
+        return None
+    if "*" in hostname or "?" in hostname:
+        return None
+    options = criterion.get("options", {})
+    values = options.get("values")
+    operator = options.get("matchOperator")
+    if not isinstance(values, list) or operator not in ("IS_ONE_OF", "IS_NOT_ONE_OF"):
+        return None
+    matched = False
+    uncertain = False
+    for value in values:
+        if not isinstance(value, str) or "{{" in value or "}}" in value:
+            uncertain = True
+            continue
+        pattern = re.escape(value).replace(r"\*", ".*").replace(r"\?", ".")
+        if re.fullmatch(pattern, hostname, flags=re.IGNORECASE):
+            matched = True
+            break
+    if not matched and uncertain:
+        return None
+    return matched if operator == "IS_ONE_OF" else not matched
+
+
+def rule_matches_hostname(rule, hostname):
+    criteria = rule.get("criteria", [])
+    if not criteria:
+        return True
+    results = [hostname_criterion_matches(criterion, hostname) for criterion in criteria]
+    mode = rule.get("criteriaMustSatisfy")
+    if mode == "all":
+        return False if False in results else None if None in results else True
+    if mode == "any":
+        return True if True in results else None if None in results else False
+    return None
+
+
+def origin_report_rows(rule, hostnames, path=(), criteria_path=()):
+    """Yield candidate origin rows with the full inherited rule conditions."""
+    path = (*path, rule["name"])
+    criteria = rule.get("criteria", [])
+    if criteria:
+        criteria_path = (*criteria_path, {
+            "rule": rule["name"],
+            "criteriaMustSatisfy": rule.get("criteriaMustSatisfy"),
+            "criteria": criteria,
+        })
+
+    applicable = []
+    for hostname, parent_uncertain in hostnames:
+        match = rule_matches_hostname(rule, hostname)
+        if match is not False:
+            applicable.append((hostname, parent_uncertain or match is None))
+    if not applicable:
+        return
+
+    for behavior in rule.get("behaviors", []):
+        if behavior.get("name") != "origin":
+            continue
+        options = behavior["options"]
+        if options.get("originType") == "NET_STORAGE":
+            origin = options.get("netStorage", {}).get("downloadDomainName")
+        else:
+            origin = options.get("hostname")
+        if origin is None or origin == "":
+            origin = ""
+            origin_status = "not configured"
+        elif not isinstance(origin, str):
+            raise ValueError("Invalid origin hostname in rule " + " / ".join(path))
+        elif "{{" in origin or "}}" in origin:
+            origin_status = "variable"
+        else:
+            origin_status = "configured"
+        for hostname, is_uncertain in applicable:
+            yield (hostname, origin, origin_status, "conditional" if is_uncertain else "hostname match",
+                   " / ".join(path), json.dumps(criteria_path, ensure_ascii=False))
+
+    for child in rule.get("children", []):
+        yield from origin_report_rows(child, applicable, path, criteria_path)
+
+
+def remove_overridden_origins(rows):
+    """Keep candidates after the last definite match for each hostname."""
+    rows = list(rows)
+    last_definite = {
+        row[0]: index
+        for index, row in enumerate(rows)
+        if row[3] == "hostname match"
+    }
+    return [
+        row for index, row in enumerate(rows)
+        if index >= last_definite.get(row[0], 0)
+    ]
+
+
+def create_origin_report(configurations, output_path):
+    """Write candidate hostname/origin mappings for downloaded rule trees."""
+    rows = []
+    for configuration in configurations:
+        version_type = configuration["base_version_type"]
+        if configuration[version_type] is None or configuration[version_type] == 0:
+            continue
+        name = configuration["propertyName"]
+        if "hostnames" not in configuration:
+            raise ValueError("Hostnames were not fetched for configuration " + name)
+        json_path = configuration.get(version_type + "_json")
+        if not json_path:
+            raise ValueError("Rules were not fetched for configuration " + name)
+        with open(json_path, encoding="utf-8") as file:
+            rules = json.load(file)["rules"]
+        hostnames = [(hostname, False) for hostname in configuration["hostnames"]]
+        for row in remove_overridden_origins(origin_report_rows(rules, hostnames)):
+            rows.append((name, *row))
+
+    with open(output_path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(("configuration", "hostname", "origin hostname", "origin status", "match",
+                         "rule path", "inherited criteria"))
+        writer.writerows(rows)
 
 def look_for_rule(configuration):
     """Initialize the audit lists and scan the production rule-tree JSON.
@@ -216,25 +340,24 @@ def create_report():
 
 
 def main(args):
-    """Bulk-download rule trees for all account configurations.
-
-    The audit and report steps are commented out; only the rule download and
-    configuration count are executed.
+    """Download rule trees and report potential origins per hostname.
 
     Args:
         args: Unused.
     """
     global data
-    prop = Property("~/.edgerc", "F-AC-4964243:1-2RBL", "STATEFARM")
+    prop = Property("~/.edgerc", "1-1F42:1-2RBL", "VANGUARD")
     activations = []
     #Bulk fetchign configs
     data = Configuration("",prop,activations, True, None, 5)
     data.get_hostnames_in_config_versions()
     data.get_rules(True)
+    create_origin_report(data.configurations, os.path.join(data.config_json_folder, "origins_report.csv"))
     #audit_config()
    # print(len(data.configurations))
     #print(data.configurations)
     #create_report()
 
 
-main('')
+if __name__ == "__main__":
+    main('')

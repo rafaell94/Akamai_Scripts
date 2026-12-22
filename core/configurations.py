@@ -264,14 +264,14 @@ class Configuration:
         for each configuration based on its version metadata.
         """
         try:
+            config.pop("hostnames", None)
             hosts_result = []
-            if config["prod_Version"] is not None:
-                version = config["prod_Version"]
-            elif config["stg_Version"] is not None:
-                version = config["stg_Version"]
-            else:
-                version = config["latest_Version"]
+            version = config[config["base_version_type"]]
+            if version is None or version == 0:
+                config["hostnames"] = hosts_result
+                return
             counter = 0
+            fetched = False
             while counter < self.retries:
                 self.logfile.write(str(datetime.now()) + ":  Fetching hostnames in property " + config["propertyName"] + ". Attempt #" + str(counter + 1) + " of " + str(self.retries) + " \n")
                 counter += 1
@@ -283,7 +283,8 @@ class Configuration:
                         counter = self.retries
                         if "hostnames" in json_result and "items" in json_result["hostnames"]:
                             hostnames = json_result["hostnames"]["items"]
-                            if hostnames is not None:
+                            if isinstance(hostnames, list):
+                                fetched = True
                                 for host in hostnames:
                                     if self.debug:
                                         if self.max > 0:
@@ -302,7 +303,8 @@ class Configuration:
                     self.logfile.write(str(datetime.now()) + ":  Debug mode activated \n")
                 else:
                     ex = ''.join(traceback.format_exception(None, response, response.__traceback__))
-            conf['hostnames'] = hosts_result  # Replace with actual hostnames
+            if fetched:
+                config['hostnames'] = hosts_result
         except Exception as e:
             ex = ''.join(traceback.format_exception(None, e, e.__traceback__))
             self.logfile.write(str(datetime.now()) + ":  Fetching hostnames failed for " + config['propertyName'] + ". ----- " + ex + "\n")
