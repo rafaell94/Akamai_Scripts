@@ -11,8 +11,8 @@ account's properties, versions, hostnames, and rule trees. From the repository
 root, install this script's dependencies in a virtual environment:
 
 ```bash
-python3 -m venv .venv-origins
-source .venv-origins/bin/activate
+python3 -m venv "$HOME/venvs/origins-audit"
+source "$HOME/venvs/origins-audit/bin/activate"
 python -m pip install -r "proven_scritps/origin audit/origins_audit_requirements.txt"
 ```
 
@@ -54,7 +54,7 @@ This check does not verify that credentials are valid or have API permissions.
 
 ## Report
 
-The script prints the report path and writes
+The script prints the absolute report path and writes
 `data/logs/<run-timestamp>/origins_report_YYYYMMDD_HHMMSS.csv`, relative to the
 working directory. The CSV contains:
 

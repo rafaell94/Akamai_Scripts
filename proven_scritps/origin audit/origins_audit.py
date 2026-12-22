@@ -184,7 +184,7 @@ def main(argv=None):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     report_path = os.path.join(data.config_json_folder, f"origins_report_{timestamp}.csv")
     create_origin_report(data.configurations, report_path)
-    print(f"Report written to: {report_path}")
+    print(f"Report written to: {os.path.abspath(report_path)}")
     shutil.rmtree(os.path.join(data.config_json_folder, "config_json"))
 
 
